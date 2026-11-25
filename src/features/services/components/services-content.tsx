@@ -38,8 +38,9 @@ export default function ServicesContent() {
                 alt="Technical illustration of an office-building cutaway with structural steel, concrete, blueprints, measuring equipment, takeoff documents and a construction schedule"
                 width={1586}
                 height={992}
-                priority
-                sizes="(max-width: 870px) 100vw, 52vw"
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 870px) 100vw, (max-width: 1260px) 48vw, 550px"
                 quality={80}
                 draggable={false}
                 className="shero-graphic-image"

@@ -1,6 +1,5 @@
 "use client";
 import { useRef, useState } from "react";
-import Link from "next/link";
 import { useInquiry } from "@/features/inquiries/hooks/use-inquiry";
 import { useModalFocus } from "@/features/inquiries/hooks/use-modal-focus";
 export default function ContactForm() {

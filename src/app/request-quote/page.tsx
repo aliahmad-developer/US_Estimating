@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 /** The existing QuoteForm retains all validation and submission behavior. */
 export default function RequestQuotePage() {
   return (
-    <PageShell className="route-quote">
+    <PageShell className="route-quote" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Request a Quote", path: "/request-quote" }]}>
       <QuoteContent />
     </PageShell>
   );

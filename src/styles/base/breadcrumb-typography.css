@@ -1,0 +1,55 @@
+/* One breadcrumb type role for every PageShell route.
+ *
+ * Route styles still own foreground colors so light and dark heroes retain
+ * their intended contrast. Position remains in breadcrumb-alignment.css.
+ * The declarations that route bundles historically redefine are important so
+ * navigation order and CSS chunking cannot change the rendered type role. */
+#main-content nav[aria-label="Breadcrumb"] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 10px !important;
+  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--us-type-breadcrumb, 0.875rem) !important;
+  font-weight: 650 !important;
+  line-height: 20px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  overflow-wrap: anywhere;
+}
+
+/* The trade detail's CSS Module has an ID-scoped legacy line-height. */
+#main-content #trade-detail nav[aria-label="Breadcrumb"] {
+  line-height: 20px !important;
+}
+
+#main-content nav[aria-label="Breadcrumb"] a {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: 650 !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  text-decoration: none;
+}
+
+#main-content nav[aria-label="Breadcrumb"] [aria-current="page"] {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: 700 !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+#main-content nav[aria-label="Breadcrumb"] a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  #main-content nav[aria-label="Breadcrumb"] {
+    gap: 7px !important;
+    font-size: var(--us-type-breadcrumb, 0.8125rem) !important;
+  }
+}

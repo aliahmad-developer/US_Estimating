@@ -8,6 +8,7 @@ import {
   serviceDefinitions,
 } from "@/features/services/service-definitions";
 import { pageMetadata } from "@/lib/seo";
+import { canonicalUrl } from "@/lib/seo-policy";
 import "@/features/services/service-detail.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -35,9 +36,25 @@ export default async function ServicePage({ params }: Props) {
   const service = getServiceDefinition(slug);
   if (!service) notFound();
 
+  const serviceUrl = canonicalUrl(`/services/${service.slug}`);
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${serviceUrl}#service`,
+    name: service.title,
+    serviceType: service.title,
+    description: service.metaDescription,
+    url: serviceUrl,
+    provider: { "@id": "https://usestimating.com/#business" },
+  };
+
   return (
-    <PageShell className={`route-service-${service.slug}`}>
+    <PageShell className={`route-service-${service.slug}`} breadcrumbs={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: service.title, path: `/services/${service.slug}` }]}>
       <ServiceDetail service={service} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }}
+      />
     </PageShell>
   );
 }

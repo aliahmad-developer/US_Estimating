@@ -297,7 +297,7 @@ export default function TestimonialsContent() {
         <div className="container utr-container">
           <div className="utr-cta-panel">
             <div className="utr-cta-copy">
-              <span>Let's discuss the scope</span>
+              <span>Let&apos;s discuss the scope</span>
               <h2 id="utr-cta-title">Have drawings ready for your next bid?</h2>
               <p>Send us your project details and documents. We’ll review the scope and prepare a proposal for your approval.</p>
             </div>

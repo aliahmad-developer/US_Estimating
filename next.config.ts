@@ -67,6 +67,17 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/index.html", destination: "/", permanent: true },
+      // Exact URLs verified on the previous PHP website; never wildcard-redirect unknown pages.
+      { source: "/index.php", destination: "/", permanent: true },
+      { source: "/about.php", destination: "/about", permanent: true },
+      { source: "/contact.php", destination: "/contact", permanent: true },
+      { source: "/constructioncostestiomation.php", destination: "/services/construction-cost-estimating", permanent: true },
+      { source: "/quantitytakeoff.php", destination: "/services/quantity-takeoff", permanent: true },
+      { source: "/scheduling.php", destination: "/services/construction-scheduling", permanent: true },
+      { source: "/planning.php", destination: "/services/construction-planning", permanent: true },
+      { source: "/worksample.php", destination: "/work-samples", permanent: true },
+      { source: "/testimonials.php", destination: "/testimonials", permanent: true },
+      { source: "/estimatingfee.php", destination: "/request-quote", permanent: true },
     ];
   },
 };

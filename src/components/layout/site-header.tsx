@@ -13,11 +13,11 @@ const services = [
 ] as const;
 
 const links = [
-  ["Trades", "/trades", true, Layers3],
-  ["Projects", "/projects", true, Building2],
-  ["Work Samples", "/work-samples", false, FileSpreadsheet],
-  ["About", "/about", true, Info],
-  ["Contact", "/contact", false, Mail],
+  ["Trades", "/trades", Layers3],
+  ["Projects", "/projects", Building2],
+  ["Work Samples", "/work-samples", FileSpreadsheet],
+  ["About", "/about", Info],
+  ["Contact", "/contact", Mail],
 ] as const;
 
 export default function SiteHeader() {
@@ -136,19 +136,20 @@ export default function SiteHeader() {
       const y = Math.max(0, window.scrollY);
       const diff = y - scrollState.current.lastY;
       const hasKeyboardFocus = keyboardMode.current && node.contains(document.activeElement);
-      node.dataset.scrolled = String(y > 16);
+      const scrolled = String(y > 16);
+      if (node.dataset.scrolled !== scrolled) node.dataset.scrolled = scrolled;
       if (y < 100 || openState.current.menuOpen || openState.current.servicesOpen || hasKeyboardFocus) {
-        node.dataset.hidden = "false";
+        if (node.dataset.hidden !== "false") node.dataset.hidden = "false";
         scrollState.current.down = 0;
         scrollState.current.up = 0;
       } else if (diff > 1) {
         scrollState.current.down += diff;
         scrollState.current.up = 0;
-        if (scrollState.current.down > 48) node.dataset.hidden = "true";
+        if (scrollState.current.down > 48 && node.dataset.hidden !== "true") node.dataset.hidden = "true";
       } else if (diff < -1) {
         scrollState.current.up -= diff;
         scrollState.current.down = 0;
-        if (scrollState.current.up > 20) node.dataset.hidden = "false";
+        if (scrollState.current.up > 20 && node.dataset.hidden !== "false") node.dataset.hidden = "false";
       }
       scrollState.current.lastY = y;
     };
@@ -193,7 +194,7 @@ export default function SiteHeader() {
     <header ref={header} id="site-header" data-hidden="false" data-scrolled="false"
       className="global-header fixed inset-x-0 top-0 z-[90] h-[76px] border-b border-[#d9e3eb]/85 bg-white/95 backdrop-blur-lg transition-transform duration-300 data-[hidden=true]:-translate-y-full data-[scrolled=true]:shadow-[0_12px_36px_rgba(16,44,73,.08)]">
       <div className="shell-container flex h-full items-center justify-between gap-5">
-        <Link href="/" className="global-brand flex shrink-0 items-center gap-3 text-[#153b5a]">
+        <Link href="/" prefetch={false} className="global-brand flex shrink-0 items-center gap-3 text-[#153b5a]">
           <span className="sr-only">US Estimating home</span>
           <span aria-hidden="true" className="grid size-10 place-items-center rounded-lg border-2 border-[#245b85] text-[14px] font-extrabold tracking-[-.03em]">US</span>
           <span aria-hidden="true" className="global-brand-copy flex flex-col leading-tight"><strong className="text-[17px] font-extrabold tracking-[-.025em]">US ESTIMATING</strong><small className="mt-[3px] text-[9px] font-bold uppercase tracking-[.15em] text-[#6f8799]">Construction Services</small></span>
@@ -234,13 +235,13 @@ export default function SiteHeader() {
               </div>
             </div>}
           </div>
-          {links.map(([label, href, connected]) => <Link key={href} href={href}
-            prefetch={connected ? undefined : false}
+          {links.map(([label, href]) => <Link key={href} href={href}
+            prefetch={false}
             aria-current={pathname === href ? "page" : undefined}
             className="global-nav-link">{label}</Link>)}
         </nav>
         <div className="global-header-actions flex shrink-0 items-center gap-3">
-          <Link ref={quoteAction} href="/request-quote" prefetch={false} aria-label="Get a project quote"
+          <Link ref={quoteAction} href="/request-quote" prefetch={false} aria-label="Get a Quote"
             className="global-quote-cta inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#f3a150] px-4 text-[12px] font-extrabold text-[#183149] shadow-[0_8px_22px_rgba(219,126,46,.18)] transition-[transform,background-color] duration-200 hover:-translate-y-[1px] hover:bg-[#ffb46c] sm:px-5">
             <span className="global-quote-label"><span className="global-quote-prefix">Get a </span>Quote</span>
             <ArrowUpRight className="global-quote-arrow" size={16} aria-hidden="true" />
@@ -275,9 +276,9 @@ export default function SiteHeader() {
             </Link>)}
           </div>
         </div>
-        {links.map(([label, href, connected, Icon]) => <Link className="global-mobile-link" key={href} href={href}
+        {links.map(([label, href, Icon]) => <Link className="global-mobile-link" key={href} href={href}
           aria-current={pathname === href ? "page" : undefined}
-          prefetch={connected ? undefined : false}>
+          prefetch={false}>
           <Icon className="global-mobile-link-icon" size={19} strokeWidth={1.8} aria-hidden="true" />
           <span>{label}</span>
         </Link>)}

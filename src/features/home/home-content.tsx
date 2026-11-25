@@ -69,7 +69,7 @@ export default function HomeContent() {
                   fetchPriority="high"
                   fill
                   loading="eager"
-                  quality={82}
+                  quality={75}
                   sizes="(max-width: 870px) calc(100vw - 38px), (max-width: 1280px) 48vw, 590px"
                   src={"/visuals/estimating-desk.webp"}
                 />

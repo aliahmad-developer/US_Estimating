@@ -11,6 +11,7 @@ expected_pages = {
     "page.tsx",
     "about/page.tsx",
     "contact/page.tsx",
+    "privacy/page.tsx",
     "projects/page.tsx",
     "request-quote/page.tsx",
     "services/page.tsx",
@@ -18,6 +19,7 @@ expected_pages = {
     "testimonials/page.tsx",
     "trades/page.tsx",
     "trades/[slug]/page.tsx",
+    "work-samples/page.tsx",
 }
 actual_pages = {page.relative_to(app).as_posix() for page in app.rglob("page.tsx")}
 assert actual_pages == expected_pages, (

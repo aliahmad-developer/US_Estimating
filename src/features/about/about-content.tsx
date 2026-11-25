@@ -92,7 +92,10 @@ export default function AboutContent() {
                   className={"studio-technical-img"}
                   decoding={"async"}
                   draggable={false}
-                  loading={"lazy"}
+                  loading="eager"
+                  fetchPriority="high"
+                  width={900}
+                  height={650}
                   src={"/visuals/takeoff-plan.svg"}
                 />
                 <span className={"studio-photo-label"}>

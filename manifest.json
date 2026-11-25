@@ -1,0 +1,454 @@
+{
+  "baseline": {
+    "src/proxy.ts": "c64139f74835c34a8f10fdf699ef27a1faa897bcefd1c306af7686e41656e50a",
+    "src/app/template.tsx": "a56ecddf31c191a31fdcc4495aa246c6dbd22320b19d918c0ec4ef1fd850b56f",
+    "src/app/favicon.ico": "255e90c2efc1c37f386d9f1ee22b45a13a0050d5626dc55466f38ea6d3b3db04",
+    "src/app/loading.tsx": "9cf4898456cccfcc3503353c4b3932c0f5886b8891d18fbf50d16a6d5709b5e0",
+    "src/app/page.tsx": "e974852f336f876a3e04709d0a3d91a661888b60676133ac46bdf8620b56f155",
+    "src/app/layout.tsx": "ca6a52f400189cc14b84f16ea58b467ccd2b23dc1c7ab1b548e912692e04c139",
+    "src/app/globals.css": "8eb1b48bb21e42529442e0d07d1b10ac48b120fe1cb83304acdf21d3af60264a",
+    "src/app/sitemap.ts": "fb653727ff0d3ec6bfa7f7cdb0355249933e8366410623013ce8e5dd4457f0b5",
+    "src/app/robots.ts": "4e647435f059de51400eccdef27177f9857cc4781230799aec63892747df868c",
+    "src/app/not-found.tsx": "89b1f14b22f797d183430558cc7fff9701807f7fe78090a1d85eb134c931a938",
+    "src/lib/supabase.ts": "f6e4e81cc01f0f2f88d53c713ce95f25f3c17ac27a686e6c32651e3173181676",
+    "src/lib/seo.ts": "a0ce24df6da0aa353e7bf7e4c7869303dfbb57e91cbd479e28879992930b0e6c",
+    "src/lib/seo-policy.ts": "8d2524b336911f344c8e4307bb683291a05f81c7904d8ee3a653f2aa38ca1b58",
+    "src/features/work-samples/work-samples-viewer.tsx": "4759d517914244ecebbbe9a8d050954b59b8f1aa92350cf974542e923254b3db",
+    "src/features/work-samples/samples-content.tsx": "9ac97d6cb07761623cc6d7ead947e771543df72b34eb141c3d9d06db91b26f35",
+    "src/features/about/about-content.tsx": "791c7aef1ebb3e9d2065b9a081667b88cd56fc4123d9d86cdd02361ce3ee09ba",
+    "src/features/inquiries/quote-refinements.css": "3d038a628743325acd7af3a7bf3c67da0c8e907d7bd104ca43f876b99e7b388f",
+    "src/features/inquiries/quote-content.tsx": "75125eff56dd41789d966ff7318f9c50b0f490b7ccae00efca6664e3cb76ee31",
+    "src/features/inquiries/contact-content.tsx": "b9c685a71d98d68dedbe9f7e770377cd0aba7cd5f5a8bce993b613dfe959710d",
+    "src/features/testimonials/testimonials-content.tsx": "027968a275b7517bfceb08d06329652febdd82dc31a9e1227474efa0f4ddc525",
+    "src/features/testimonials/testimonials.css": "afa8e06e59612cb49247f50f6dff2ea1a8358ac85e498db250f1af730b574162",
+    "src/features/home/homepage-mobile.css": "c6c9a9fe10da07ba4b93ace8f4e6c0f0640437f7d4572779857dd1ffc0116c08",
+    "src/features/home/home-content.tsx": "acdaba7679298be2e0b04ccbb88cdf921c44a48d91e76892ac0b3db2f920132a",
+    "src/features/services/services-overview.css": "2291c03a8fc29502e13a4359746c7a8a8d0c3379359861dc1b3f041c937734a4",
+    "src/features/services/service-detail.css": "69017b7de7caa22f5e47d55059498f1a641121f257baad01a54d4b1c6116e7e8",
+    "src/features/services/service-definitions.ts": "f3283c1faccdcc428f7bf618e6003d5cea45d9a59780db25819f86baa12554b1",
+    "src/features/projects/projects-content.tsx": "817cd10415f527546a5f842291568497fcee8ec1d66fe67eb36eb3993977490d",
+    "src/features/projects/portfolio.ts": "c80700eff6530139e52d164878d1c3c9dd2535d615aefac412cd8e326c9b7f9b",
+    "src/features/trades/trades-content-responsive.css": "d95132b46a9c2147c1ff7974f22eaa4ec78e79e01dc7b76019e07a7dc704d299",
+    "src/features/trades/data/trade-scope-summary.ts": "2b64b870eda8ee8945b03e9475d26986cebb60db1687a67e78b6ce7abb180bff",
+    "src/features/trades/data/trade-detail-content.ts": "5a4acae6b542fdc7daab65c8f65c9835e1b5f5c75030fcf0dccea15845473ca5",
+    "src/features/trades/data/trade-artwork-path.ts": "118155cdc35176922b6df24428c16f8e26a4d26afcd4037011e3a5bfc7fc36c7",
+    "src/features/trades/data/trades.ts": "3d5aea86a32b3e4baa979389db15be528ad89fe3286d37bc89b92c038bd018e1",
+    "src/features/trades/components/trades-content.tsx": "82b54cfe67bb551c23a4280de7ddc130cf4757f25bc45859dd26c1b43e7a5e0b",
+    "src/features/trades/components/trade-material-artwork.tsx": "14280a33d1a98e02a2ecdb738ded23102acd7eb59c4831b02f7a0ae40274f059",
+    "src/features/services/components/services-content.tsx": "97b9f08f82e323a081fa78179a06f77f732b0b0e3da412a817dc096f47db1fa1",
+    "src/features/services/components/service-detail.tsx": "691930b50ce3fb5150c56743091428b631fd373c3b45c7ebe2796106b8a23d99",
+    "src/features/services/components/service-artwork.tsx": "66fd5d97bd7fefc7715d90478b0b0568ff11f7c5b799d18330166d468d1f6400",
+    "src/features/services/components/service-showcase-carousel.tsx": "de165d2a147e62e44811c67ec86ee8533835fa915ca417358341093baa9f8201",
+    "src/features/home/components/service-grid.tsx": "bcb85552e1942259d391a59a13d3b679316665e056f0a869ef3192a6982fafb9",
+    "src/features/home/components/samples-gallery.tsx": "2aa3ada53f032c3a5cb644ddc68edb67cab0eff2c478d8c443f594559fcf48b9",
+    "src/features/home/components/process-timeline.tsx": "dbb611aa9b560ef14785d8450f633a0912e99196d325c4c71abed8ebd3e90631",
+    "src/features/inquiries/components/quote-form.tsx": "9389bc798e0c6fbaaad20a74f7aa118d7e53efa71261cbf712178c050c51e5c8",
+    "src/features/inquiries/components/contact-form.tsx": "b8f2b9fbad22d510f96352d62396813df4b9eec274385bf740f68ddc7ac83273",
+    "src/features/inquiries/server/inquiry-validation.ts": "1bee3725d92289823f8dc924747e3c9f9d20272715068a01bc8fb653020a8da4",
+    "src/features/inquiries/server/inquiry-email.ts": "c54433b60b8e220e21615d3b5ca1a60a37483a522147f23360e7c8dd843dbd17",
+    "src/features/inquiries/hooks/use-inquiry.ts": "1c6554cc7a0524b4d70373162f26e967822df5d45646dc16b68df13ae5b41c7b",
+    "src/features/inquiries/hooks/use-modal-focus.ts": "656ae941f2b436a6ea2c90f53560d6993a8c74741436723ec84bf28203b22285",
+    "src/components/layout/site-footer.tsx": "daf8f77a457449fd87fc84109c0ceb300e47dd8d2e89dd71e20d77584d9a7424",
+    "src/components/layout/page-shell.tsx": "122080b3dfc0c7f4b0983c678b0068c77bdebb156c8a21cac9e82f9f48a806b6",
+    "src/components/layout/site-header.tsx": "f692741aee3e05029cfcbcffd3131c8916258bc3bff78726951b6a371129ae87",
+    "src/components/ui/tool-brand.tsx": "9abf456e6b93f734e8e4d8f1ac35a18eb1f92fcc408e9720883ef54f0e4d39ef",
+    "src/components/effects/reveal-effects.tsx": "a62e839dceea6415bb6e38e6a924e4a67ed377e9cdc8ce8d6b620e36361e0f94",
+    "src/app/privacy/privacy.css": "524f68ad3edb274ad19625521759e546ecefeed572cc7a49150f8a9357c3f8db",
+    "src/app/privacy/page.tsx": "6cd0e221a75667ad1226d27c85350dc21d6bdda932ada08c03fc542cc7fb681d",
+    "src/app/work-samples/page.tsx": "8c1966328500d4bc098989504adb9558549500af7a71279ac5520deefd5b8184",
+    "src/app/work-samples/work-samples.css": "cbdbb868a2e9f4cb4588e749990c97b5854c998b2fd6687f65e00e717c4bb45f",
+    "src/app/about/page.tsx": "44d9374c243a459f7537bf135887976ebeef1ba37d997b7ceced07c2a2ee760c",
+    "src/app/testimonials/page.tsx": "fac79a8889ae36faf9050a0cef8d37e80844b596fda469f5a77601509534b909",
+    "src/app/services/page.tsx": "3e1ad85fbbf138bea11ea01b020a96a15311106e2be8dba305fd21a6b18b26d0",
+    "src/app/contact/page.tsx": "e8f71e1b0ee8687297031515f097cb8e117cd78398002445ee829c131ef935f7",
+    "src/app/projects/page.tsx": "0b4d2605d968ee8e6207fd8fea619d864aac8440c7702b99410a53fedfd69523",
+    "src/app/request-quote/page.tsx": "bf5fa4108fe935bc707f5fb87d2cb288e5f809bbe49b8673014a931a0939c618",
+    "src/app/trades/page.tsx": "505204789c4c649e5956078de159ec2732335d0a98cc57b335891fa56edcc946",
+    "src/app/trades/[slug]/page.tsx": "13a2b818ff7042a21072e0249742a3845770676a5fe2f26d11c9da1e9c112e17",
+    "src/app/trades/[slug]/trade-detail.module.css": "237ba5a846584d3d18f2413cfb85b8585a5a3379b781b7db3dd02e788efba414",
+    "src/app/services/[slug]/page.tsx": "762e06f52a799dcd1b2ad235ba2eeaeb390a35568a97a831dd8185c0dde4131b",
+    "src/styles/base/breadcrumb-alignment.css": "944c48ae8982924047e0b155b64869f0e3c074132f654c2083ff1dd98831e101",
+    "src/styles/base/site-navigation.css": "e909eb5c09d168b96d11350cb0fe632c8d16a4f85397482b31cd5909346897f0",
+    "src/styles/base/directory-hero-refinement.css": "f447a4b6c7a22d498988b88ae1f10e5f678fb7a9c20aebec648628f42c68b49e",
+    "src/styles/base/inner-page-typography.css": "33759c29f7bc750d198598c3082a8b31c9f4d06f0203279d6c5d097f7736e221",
+    "src/styles/base/audit-contrast.css": "70f82282f373b63cfa2906648b3b9745079f2df34c63e6a2a6f0d76838c537d8",
+    "src/styles/routes/quote.css": "9e75cd6e89d1827e052b4c1ca08554ead64ef349ca47bdebe602f0133a6fbb0c",
+    "src/styles/routes/about.css": "7f173d3a4006d652b8a674f93ad19d9080c3e8cf75e41428843909385bd50de9",
+    "src/styles/routes/contact.css": "179fc7e4f66889e30df927bd7c547c067aa0b05c30cbae37ea3a16394546c6a3",
+    "src/styles/routes/service-quantity-takeoff.css": "32e84f4cb15076bbb84db46fcde098c60a2899dbe566ef8e8c545bfc16b07563",
+    "src/styles/routes/trades.css": "7e1f6467db67d2408ca4d8725ed6180b01d28231cbba9288fda15d155cf08f26",
+    "src/styles/routes/service-construction-cost-estimating.css": "5b347de499f22aca0034216dd9b9904483afb9c227976664b0af0622e63ca703",
+    "src/styles/routes/trade-detail.css": "8f2d11a03be7e2f2a08f8e998b0d7633b98a61c665d0bc1d3c146c2ab178ee34",
+    "src/styles/routes/projects.css": "3a06d577c5ee345ed40dd84e881522d86ffd10491c5398bbe715d63dbd428e47",
+    "src/styles/routes/services.css": "1e426d9f8b4a4acc993eb09076d8ce24ac58d4bec8a574c00385cba5de1767af",
+    "src/styles/routes/samples.css": "f610ab6be872ea6dbe98341c9219a3a226bc4cd36c252be75fd817f536fb0358",
+    "src/styles/routes/service-construction-planning.css": "ab51cb468c5c66a440d055f73fc50327a6a14bf3d178e0848a82bab6b6c1f4a3",
+    "src/styles/routes/home.css": "7393a613aa320b26ce1daf14dad27a7e6367263a40e621f6bd53214bf6023ccf",
+    "src/styles/routes/service-construction-scheduling.css": "2652d224ae30738f8b3c3f924c2255554d85f9c447710d74349316a392852665",
+    "src/styles/routes/testimonials.css": "500a429ac73ccaac2837175b9f39d75098cf24914e791614a26103ed01531a86",
+    "next.config.ts": "a12e9f28b55eda1b709dff5a918f42e5bd8a2cfce3b7d0a92a6ac57819c9c42b"
+  },
+  "changed": {
+    "src/app/globals.css": {
+      "before": "8eb1b48bb21e42529442e0d07d1b10ac48b120fe1cb83304acdf21d3af60264a",
+      "after": "0e9a80eb0bff04baefafb1022ed906524db604794f59a3bd76e11e25b9b4891f"
+    },
+    "src/components/layout/site-header.tsx": {
+      "before": "f692741aee3e05029cfcbcffd3131c8916258bc3bff78726951b6a371129ae87",
+      "after": "d04159c504a3a6720b745b75033e33886a22ed9e621a5026492c29da0d5b0b88"
+    },
+    "src/components/layout/site-footer.tsx": {
+      "before": "daf8f77a457449fd87fc84109c0ceb300e47dd8d2e89dd71e20d77584d9a7424",
+      "after": "8c2f3d4dd12cc9424be874ecb46e377e0c28d3b29bedf0c3b4123d0884413e48"
+    },
+    "src/components/effects/reveal-effects.tsx": {
+      "before": "a62e839dceea6415bb6e38e6a924e4a67ed377e9cdc8ce8d6b620e36361e0f94",
+      "after": "41c160333e78fc91d518a840e803e79d6f3dba4fb8d6e4374192cc598954c0dc"
+    },
+    "src/features/home/home-content.tsx": {
+      "before": "acdaba7679298be2e0b04ccbb88cdf921c44a48d91e76892ac0b3db2f920132a",
+      "after": "772b65a966c79c5c026164a65b7877da6f5e7a4b43415fee66f7dbeb12bc88f0"
+    },
+    "src/components/layout/page-shell.tsx": {
+      "before": "122080b3dfc0c7f4b0983c678b0068c77bdebb156c8a21cac9e82f9f48a806b6",
+      "after": "fd8f29175783ed31a47f6a318b71155a58432610926cd7ded4497cf96da6a38f"
+    },
+    "src/app/about/page.tsx": {
+      "before": "44d9374c243a459f7537bf135887976ebeef1ba37d997b7ceced07c2a2ee760c",
+      "after": "7871966637f5dfdaac98e137f55863b6c855b989491dd37ce69ba35a4f8f9016"
+    },
+    "src/app/contact/page.tsx": {
+      "before": "e8f71e1b0ee8687297031515f097cb8e117cd78398002445ee829c131ef935f7",
+      "after": "4d6e6d6e3a3886b913a99336fd5be78414f26eecbef7f5f7380d578e2851d3e0"
+    },
+    "src/app/privacy/page.tsx": {
+      "before": "6cd0e221a75667ad1226d27c85350dc21d6bdda932ada08c03fc542cc7fb681d",
+      "after": "1f586fd7823685a07ee64296a06817e71abde0488fa0b405b228bac84c875cf7"
+    },
+    "src/app/request-quote/page.tsx": {
+      "before": "bf5fa4108fe935bc707f5fb87d2cb288e5f809bbe49b8673014a931a0939c618",
+      "after": "735c565448db5d87a9f4a0fd85b01bc1fcca3fd80ae923df27631cc54781b7c0"
+    },
+    "src/app/services/page.tsx": {
+      "before": "3e1ad85fbbf138bea11ea01b020a96a15311106e2be8dba305fd21a6b18b26d0",
+      "after": "229c9716c220b16bd5c2b66bb45e927bd8a64175397f32a47ef49d1bafc17ac8"
+    },
+    "src/app/testimonials/page.tsx": {
+      "before": "fac79a8889ae36faf9050a0cef8d37e80844b596fda469f5a77601509534b909",
+      "after": "350316e1ef8342486fe76c3e04e2eda2d994d708bdd5a62f2771c82185a66247"
+    },
+    "src/app/trades/page.tsx": {
+      "before": "505204789c4c649e5956078de159ec2732335d0a98cc57b335891fa56edcc946",
+      "after": "4e4375c50d83bd9bb00a4c47dc55e1a4f392189bfbf086d702576adad59528f4"
+    },
+    "src/app/work-samples/page.tsx": {
+      "before": "8c1966328500d4bc098989504adb9558549500af7a71279ac5520deefd5b8184",
+      "after": "b4f5342d71bb1804f6ea52683f3511daf3596194b804f4aa146e712e7d7c0733"
+    },
+    "src/app/services/[slug]/page.tsx": {
+      "before": "762e06f52a799dcd1b2ad235ba2eeaeb390a35568a97a831dd8185c0dde4131b",
+      "after": "68cf98dba418b90ad428f00fd57111ee667727e14e10dc872c98dc3884d9edc7"
+    },
+    "src/app/trades/[slug]/page.tsx": {
+      "before": "13a2b818ff7042a21072e0249742a3845770676a5fe2f26d11c9da1e9c112e17",
+      "after": "0b469f1d2f269da694c397fa5137ad10c3e653de47a6e190a300f39f2b2a5374"
+    },
+    "next.config.ts": {
+      "before": "a12e9f28b55eda1b709dff5a918f42e5bd8a2cfce3b7d0a92a6ac57819c9c42b",
+      "after": "7a3db8c39fcb8e44d373ed5ef6eda52a4118d5286b73e3875654f7d494e38374"
+    }
+  },
+  "unimportedLegacyStyles": {
+    "src/styles/routes/quote.css": "9e75cd6e89d1827e052b4c1ca08554ead64ef349ca47bdebe602f0133a6fbb0c",
+    "src/styles/routes/about.css": "7f173d3a4006d652b8a674f93ad19d9080c3e8cf75e41428843909385bd50de9",
+    "src/styles/routes/contact.css": "179fc7e4f66889e30df927bd7c547c067aa0b05c30cbae37ea3a16394546c6a3",
+    "src/styles/routes/service-quantity-takeoff.css": "32e84f4cb15076bbb84db46fcde098c60a2899dbe566ef8e8c545bfc16b07563",
+    "src/styles/routes/trades.css": "7e1f6467db67d2408ca4d8725ed6180b01d28231cbba9288fda15d155cf08f26",
+    "src/styles/routes/service-construction-cost-estimating.css": "5b347de499f22aca0034216dd9b9904483afb9c227976664b0af0622e63ca703",
+    "src/styles/routes/trade-detail.css": "8f2d11a03be7e2f2a08f8e998b0d7633b98a61c665d0bc1d3c146c2ab178ee34",
+    "src/styles/routes/projects.css": "3a06d577c5ee345ed40dd84e881522d86ffd10491c5398bbe715d63dbd428e47",
+    "src/styles/routes/services.css": "1e426d9f8b4a4acc993eb09076d8ce24ac58d4bec8a574c00385cba5de1767af",
+    "src/styles/routes/samples.css": "f610ab6be872ea6dbe98341c9219a3a226bc4cd36c252be75fd817f536fb0358",
+    "src/styles/routes/service-construction-planning.css": "ab51cb468c5c66a440d055f73fc50327a6a14bf3d178e0848a82bab6b6c1f4a3",
+    "src/styles/routes/home.css": "7393a613aa320b26ce1daf14dad27a7e6367263a40e621f6bd53214bf6023ccf",
+    "src/styles/routes/service-construction-scheduling.css": "2652d224ae30738f8b3c3f924c2255554d85f9c447710d74349316a392852665",
+    "src/styles/routes/testimonials.css": "500a429ac73ccaac2837175b9f39d75098cf24914e791614a26103ed01531a86"
+  },
+  "normalized": {
+    "src/proxy.ts": {
+      "before": "c64139f74835c34a8f10fdf699ef27a1faa897bcefd1c306af7686e41656e50a"
+    },
+    "src/app/template.tsx": {
+      "before": "a56ecddf31c191a31fdcc4495aa246c6dbd22320b19d918c0ec4ef1fd850b56f"
+    },
+    "src/app/loading.tsx": {
+      "before": "9cf4898456cccfcc3503353c4b3932c0f5886b8891d18fbf50d16a6d5709b5e0"
+    },
+    "src/app/page.tsx": {
+      "before": "e974852f336f876a3e04709d0a3d91a661888b60676133ac46bdf8620b56f155"
+    },
+    "src/app/layout.tsx": {
+      "before": "ca6a52f400189cc14b84f16ea58b467ccd2b23dc1c7ab1b548e912692e04c139"
+    },
+    "src/app/globals.css": {
+      "before": "8eb1b48bb21e42529442e0d07d1b10ac48b120fe1cb83304acdf21d3af60264a",
+      "after": "0e9a80eb0bff04baefafb1022ed906524db604794f59a3bd76e11e25b9b4891f"
+    },
+    "src/app/sitemap.ts": {
+      "before": "fb653727ff0d3ec6bfa7f7cdb0355249933e8366410623013ce8e5dd4457f0b5"
+    },
+    "src/app/robots.ts": {
+      "before": "4e647435f059de51400eccdef27177f9857cc4781230799aec63892747df868c"
+    },
+    "src/app/not-found.tsx": {
+      "before": "89b1f14b22f797d183430558cc7fff9701807f7fe78090a1d85eb134c931a938"
+    },
+    "src/lib/supabase.ts": {
+      "before": "f6e4e81cc01f0f2f88d53c713ce95f25f3c17ac27a686e6c32651e3173181676"
+    },
+    "src/lib/seo.ts": {
+      "before": "a0ce24df6da0aa353e7bf7e4c7869303dfbb57e91cbd479e28879992930b0e6c"
+    },
+    "src/lib/seo-policy.ts": {
+      "before": "8d2524b336911f344c8e4307bb683291a05f81c7904d8ee3a653f2aa38ca1b58"
+    },
+    "src/features/work-samples/work-samples-viewer.tsx": {
+      "before": "4759d517914244ecebbbe9a8d050954b59b8f1aa92350cf974542e923254b3db"
+    },
+    "src/features/work-samples/samples-content.tsx": {
+      "before": "9ac97d6cb07761623cc6d7ead947e771543df72b34eb141c3d9d06db91b26f35"
+    },
+    "src/features/about/about-content.tsx": {
+      "before": "791c7aef1ebb3e9d2065b9a081667b88cd56fc4123d9d86cdd02361ce3ee09ba"
+    },
+    "src/features/inquiries/quote-refinements.css": {
+      "before": "3d038a628743325acd7af3a7bf3c67da0c8e907d7bd104ca43f876b99e7b388f"
+    },
+    "src/features/inquiries/quote-content.tsx": {
+      "before": "75125eff56dd41789d966ff7318f9c50b0f490b7ccae00efca6664e3cb76ee31"
+    },
+    "src/features/inquiries/contact-content.tsx": {
+      "before": "b9c685a71d98d68dedbe9f7e770377cd0aba7cd5f5a8bce993b613dfe959710d"
+    },
+    "src/features/testimonials/testimonials-content.tsx": {
+      "before": "027968a275b7517bfceb08d06329652febdd82dc31a9e1227474efa0f4ddc525"
+    },
+    "src/features/testimonials/testimonials.css": {
+      "before": "afa8e06e59612cb49247f50f6dff2ea1a8358ac85e498db250f1af730b574162"
+    },
+    "src/features/home/homepage-mobile.css": {
+      "before": "c6c9a9fe10da07ba4b93ace8f4e6c0f0640437f7d4572779857dd1ffc0116c08"
+    },
+    "src/features/home/home-content.tsx": {
+      "before": "acdaba7679298be2e0b04ccbb88cdf921c44a48d91e76892ac0b3db2f920132a",
+      "after": "772b65a966c79c5c026164a65b7877da6f5e7a4b43415fee66f7dbeb12bc88f0"
+    },
+    "src/features/services/services-overview.css": {
+      "before": "2291c03a8fc29502e13a4359746c7a8a8d0c3379359861dc1b3f041c937734a4"
+    },
+    "src/features/services/service-detail.css": {
+      "before": "69017b7de7caa22f5e47d55059498f1a641121f257baad01a54d4b1c6116e7e8"
+    },
+    "src/features/services/service-definitions.ts": {
+      "before": "f3283c1faccdcc428f7bf618e6003d5cea45d9a59780db25819f86baa12554b1"
+    },
+    "src/features/projects/projects-content.tsx": {
+      "before": "817cd10415f527546a5f842291568497fcee8ec1d66fe67eb36eb3993977490d"
+    },
+    "src/features/projects/portfolio.ts": {
+      "before": "c80700eff6530139e52d164878d1c3c9dd2535d615aefac412cd8e326c9b7f9b"
+    },
+    "src/features/trades/trades-content-responsive.css": {
+      "before": "d95132b46a9c2147c1ff7974f22eaa4ec78e79e01dc7b76019e07a7dc704d299"
+    },
+    "src/features/trades/data/trade-scope-summary.ts": {
+      "before": "2b64b870eda8ee8945b03e9475d26986cebb60db1687a67e78b6ce7abb180bff"
+    },
+    "src/features/trades/data/trade-detail-content.ts": {
+      "before": "5a4acae6b542fdc7daab65c8f65c9835e1b5f5c75030fcf0dccea15845473ca5"
+    },
+    "src/features/trades/data/trade-artwork-path.ts": {
+      "before": "118155cdc35176922b6df24428c16f8e26a4d26afcd4037011e3a5bfc7fc36c7"
+    },
+    "src/features/trades/data/trades.ts": {
+      "before": "3d5aea86a32b3e4baa979389db15be528ad89fe3286d37bc89b92c038bd018e1"
+    },
+    "src/features/trades/components/trades-content.tsx": {
+      "before": "82b54cfe67bb551c23a4280de7ddc130cf4757f25bc45859dd26c1b43e7a5e0b"
+    },
+    "src/features/trades/components/trade-material-artwork.tsx": {
+      "before": "14280a33d1a98e02a2ecdb738ded23102acd7eb59c4831b02f7a0ae40274f059"
+    },
+    "src/features/services/components/services-content.tsx": {
+      "before": "97b9f08f82e323a081fa78179a06f77f732b0b0e3da412a817dc096f47db1fa1"
+    },
+    "src/features/services/components/service-detail.tsx": {
+      "before": "691930b50ce3fb5150c56743091428b631fd373c3b45c7ebe2796106b8a23d99"
+    },
+    "src/features/services/components/service-artwork.tsx": {
+      "before": "66fd5d97bd7fefc7715d90478b0b0568ff11f7c5b799d18330166d468d1f6400"
+    },
+    "src/features/services/components/service-showcase-carousel.tsx": {
+      "before": "de165d2a147e62e44811c67ec86ee8533835fa915ca417358341093baa9f8201"
+    },
+    "src/features/home/components/service-grid.tsx": {
+      "before": "bcb85552e1942259d391a59a13d3b679316665e056f0a869ef3192a6982fafb9"
+    },
+    "src/features/home/components/samples-gallery.tsx": {
+      "before": "2aa3ada53f032c3a5cb644ddc68edb67cab0eff2c478d8c443f594559fcf48b9"
+    },
+    "src/features/home/components/process-timeline.tsx": {
+      "before": "dbb611aa9b560ef14785d8450f633a0912e99196d325c4c71abed8ebd3e90631"
+    },
+    "src/features/inquiries/components/quote-form.tsx": {
+      "before": "9389bc798e0c6fbaaad20a74f7aa118d7e53efa71261cbf712178c050c51e5c8"
+    },
+    "src/features/inquiries/components/contact-form.tsx": {
+      "before": "b8f2b9fbad22d510f96352d62396813df4b9eec274385bf740f68ddc7ac83273"
+    },
+    "src/features/inquiries/server/inquiry-validation.ts": {
+      "before": "1bee3725d92289823f8dc924747e3c9f9d20272715068a01bc8fb653020a8da4"
+    },
+    "src/features/inquiries/server/inquiry-email.ts": {
+      "before": "c54433b60b8e220e21615d3b5ca1a60a37483a522147f23360e7c8dd843dbd17"
+    },
+    "src/features/inquiries/hooks/use-inquiry.ts": {
+      "before": "1c6554cc7a0524b4d70373162f26e967822df5d45646dc16b68df13ae5b41c7b"
+    },
+    "src/features/inquiries/hooks/use-modal-focus.ts": {
+      "before": "656ae941f2b436a6ea2c90f53560d6993a8c74741436723ec84bf28203b22285"
+    },
+    "src/components/layout/site-footer.tsx": {
+      "before": "daf8f77a457449fd87fc84109c0ceb300e47dd8d2e89dd71e20d77584d9a7424",
+      "after": "8c2f3d4dd12cc9424be874ecb46e377e0c28d3b29bedf0c3b4123d0884413e48"
+    },
+    "src/components/layout/page-shell.tsx": {
+      "before": "122080b3dfc0c7f4b0983c678b0068c77bdebb156c8a21cac9e82f9f48a806b6",
+      "after": "fd8f29175783ed31a47f6a318b71155a58432610926cd7ded4497cf96da6a38f"
+    },
+    "src/components/layout/site-header.tsx": {
+      "before": "f692741aee3e05029cfcbcffd3131c8916258bc3bff78726951b6a371129ae87",
+      "after": "d04159c504a3a6720b745b75033e33886a22ed9e621a5026492c29da0d5b0b88"
+    },
+    "src/components/ui/tool-brand.tsx": {
+      "before": "9abf456e6b93f734e8e4d8f1ac35a18eb1f92fcc408e9720883ef54f0e4d39ef"
+    },
+    "src/components/effects/reveal-effects.tsx": {
+      "before": "a62e839dceea6415bb6e38e6a924e4a67ed377e9cdc8ce8d6b620e36361e0f94",
+      "after": "41c160333e78fc91d518a840e803e79d6f3dba4fb8d6e4374192cc598954c0dc"
+    },
+    "src/app/privacy/privacy.css": {
+      "before": "524f68ad3edb274ad19625521759e546ecefeed572cc7a49150f8a9357c3f8db"
+    },
+    "src/app/privacy/page.tsx": {
+      "before": "6cd0e221a75667ad1226d27c85350dc21d6bdda932ada08c03fc542cc7fb681d",
+      "after": "1f586fd7823685a07ee64296a06817e71abde0488fa0b405b228bac84c875cf7"
+    },
+    "src/app/work-samples/page.tsx": {
+      "before": "8c1966328500d4bc098989504adb9558549500af7a71279ac5520deefd5b8184",
+      "after": "b4f5342d71bb1804f6ea52683f3511daf3596194b804f4aa146e712e7d7c0733"
+    },
+    "src/app/work-samples/work-samples.css": {
+      "before": "cbdbb868a2e9f4cb4588e749990c97b5854c998b2fd6687f65e00e717c4bb45f"
+    },
+    "src/app/about/page.tsx": {
+      "before": "44d9374c243a459f7537bf135887976ebeef1ba37d997b7ceced07c2a2ee760c",
+      "after": "7871966637f5dfdaac98e137f55863b6c855b989491dd37ce69ba35a4f8f9016"
+    },
+    "src/app/testimonials/page.tsx": {
+      "before": "fac79a8889ae36faf9050a0cef8d37e80844b596fda469f5a77601509534b909",
+      "after": "350316e1ef8342486fe76c3e04e2eda2d994d708bdd5a62f2771c82185a66247"
+    },
+    "src/app/services/page.tsx": {
+      "before": "3e1ad85fbbf138bea11ea01b020a96a15311106e2be8dba305fd21a6b18b26d0",
+      "after": "229c9716c220b16bd5c2b66bb45e927bd8a64175397f32a47ef49d1bafc17ac8"
+    },
+    "src/app/contact/page.tsx": {
+      "before": "e8f71e1b0ee8687297031515f097cb8e117cd78398002445ee829c131ef935f7",
+      "after": "4d6e6d6e3a3886b913a99336fd5be78414f26eecbef7f5f7380d578e2851d3e0"
+    },
+    "src/app/projects/page.tsx": {
+      "before": "6f6f93a6e8c9f0b3206d0daa7dd988c28a8696f2aa9281344ed103f9ac30bcde"
+    },
+    "src/app/request-quote/page.tsx": {
+      "before": "bf5fa4108fe935bc707f5fb87d2cb288e5f809bbe49b8673014a931a0939c618",
+      "after": "735c565448db5d87a9f4a0fd85b01bc1fcca3fd80ae923df27631cc54781b7c0"
+    },
+    "src/app/trades/page.tsx": {
+      "before": "505204789c4c649e5956078de159ec2732335d0a98cc57b335891fa56edcc946",
+      "after": "4e4375c50d83bd9bb00a4c47dc55e1a4f392189bfbf086d702576adad59528f4"
+    },
+    "src/app/trades/[slug]/page.tsx": {
+      "before": "13a2b818ff7042a21072e0249742a3845770676a5fe2f26d11c9da1e9c112e17",
+      "after": "0b469f1d2f269da694c397fa5137ad10c3e653de47a6e190a300f39f2b2a5374"
+    },
+    "src/app/trades/[slug]/trade-detail.module.css": {
+      "before": "237ba5a846584d3d18f2413cfb85b8585a5a3379b781b7db3dd02e788efba414"
+    },
+    "src/app/services/[slug]/page.tsx": {
+      "before": "762e06f52a799dcd1b2ad235ba2eeaeb390a35568a97a831dd8185c0dde4131b",
+      "after": "68cf98dba418b90ad428f00fd57111ee667727e14e10dc872c98dc3884d9edc7"
+    },
+    "src/styles/base/breadcrumb-alignment.css": {
+      "before": "944c48ae8982924047e0b155b64869f0e3c074132f654c2083ff1dd98831e101"
+    },
+    "src/styles/base/site-navigation.css": {
+      "before": "e909eb5c09d168b96d11350cb0fe632c8d16a4f85397482b31cd5909346897f0"
+    },
+    "src/styles/base/directory-hero-refinement.css": {
+      "before": "f447a4b6c7a22d498988b88ae1f10e5f678fb7a9c20aebec648628f42c68b49e"
+    },
+    "src/styles/base/inner-page-typography.css": {
+      "before": "33759c29f7bc750d198598c3082a8b31c9f4d06f0203279d6c5d097f7736e221"
+    },
+    "src/styles/base/audit-contrast.css": {
+      "before": "70f82282f373b63cfa2906648b3b9745079f2df34c63e6a2a6f0d76838c537d8"
+    },
+    "src/styles/routes/quote.css": {
+      "before": "9e75cd6e89d1827e052b4c1ca08554ead64ef349ca47bdebe602f0133a6fbb0c"
+    },
+    "src/styles/routes/about.css": {
+      "before": "7f173d3a4006d652b8a674f93ad19d9080c3e8cf75e41428843909385bd50de9"
+    },
+    "src/styles/routes/contact.css": {
+      "before": "179fc7e4f66889e30df927bd7c547c067aa0b05c30cbae37ea3a16394546c6a3"
+    },
+    "src/styles/routes/service-quantity-takeoff.css": {
+      "before": "32e84f4cb15076bbb84db46fcde098c60a2899dbe566ef8e8c545bfc16b07563"
+    },
+    "src/styles/routes/trades.css": {
+      "before": "7e1f6467db67d2408ca4d8725ed6180b01d28231cbba9288fda15d155cf08f26"
+    },
+    "src/styles/routes/service-construction-cost-estimating.css": {
+      "before": "5b347de499f22aca0034216dd9b9904483afb9c227976664b0af0622e63ca703"
+    },
+    "src/styles/routes/trade-detail.css": {
+      "before": "8f2d11a03be7e2f2a08f8e998b0d7633b98a61c665d0bc1d3c146c2ab178ee34"
+    },
+    "src/styles/routes/projects.css": {
+      "before": "3a06d577c5ee345ed40dd84e881522d86ffd10491c5398bbe715d63dbd428e47"
+    },
+    "src/styles/routes/services.css": {
+      "before": "1e426d9f8b4a4acc993eb09076d8ce24ac58d4bec8a574c00385cba5de1767af"
+    },
+    "src/styles/routes/samples.css": {
+      "before": "f610ab6be872ea6dbe98341c9219a3a226bc4cd36c252be75fd817f536fb0358"
+    },
+    "src/styles/routes/service-construction-planning.css": {
+      "before": "ab51cb468c5c66a440d055f73fc50327a6a14bf3d178e0848a82bab6b6c1f4a3"
+    },
+    "src/styles/routes/home.css": {
+      "before": "7393a613aa320b26ce1daf14dad27a7e6367263a40e621f6bd53214bf6023ccf"
+    },
+    "src/styles/routes/service-construction-scheduling.css": {
+      "before": "2652d224ae30738f8b3c3f924c2255554d85f9c447710d74349316a392852665"
+    },
+    "src/styles/routes/testimonials.css": {
+      "before": "500a429ac73ccaac2837175b9f39d75098cf24914e791614a26103ed01531a86"
+    },
+    "next.config.ts": {
+      "before": "a12e9f28b55eda1b709dff5a918f42e5bd8a2cfce3b7d0a92a6ac57819c9c42b",
+      "after": "7a3db8c39fcb8e44d373ed5ef6eda52a4118d5286b73e3875654f7d494e38374"
+    }
+  }
+}

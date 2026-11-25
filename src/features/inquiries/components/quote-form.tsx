@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { createPortal } from "react-dom";
 import { useInquiry } from "@/features/inquiries/hooks/use-inquiry";
 const MAX_BYTES = 4 * 1024 * 1024;

@@ -1,0 +1,22 @@
+/* Audit fixes: change only the foreground of reported low-contrast labels.
+ * No spacing, typography, visibility, layout or motion changes. */
+.route-about .work-audiences .top-ornament,
+.route-about .work-audiences .audience-kind {
+  color: #566f81;
+}
+.route-about .work-audiences .audience-no {
+  color: #b94d19;
+}
+.route-services .services-additional .s-section-head > p {
+  color: #586e80;
+}
+.route-services .trade-teaser-visual > .teaser-header {
+  color: #496c86;
+}
+.route-services .trade-teaser-visual > .teaser-header > span {
+  color: #b34f19;
+}
+.route-services .trade-teaser-visual > div:not(.teaser-header) > span,
+.route-services .trade-teaser-visual > div > small {
+  color: #566f81;
+}

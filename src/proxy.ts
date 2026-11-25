@@ -7,7 +7,14 @@ import { isIndexablePage, SITE_URL } from "./lib/seo-policy";
  * Never use Proxy as the sole authorization check for private data.
  */
 export function proxy(request: NextRequest) {
-  const { hostname, pathname } = request.nextUrl;
+  const { pathname } = request.nextUrl;
+  // nextUrl can reflect the internal server address behind a reverse proxy.
+  // The HTTP Host header is the public request host and is safe here because
+  // it is compared only against the two exact hosts we recognize.
+  const hostname = (request.headers.get("host") ?? request.nextUrl.hostname)
+    .trim()
+    .toLowerCase()
+    .replace(/:\d+$/, "");
 
   // Canonicalize www; preserve path and query string.
   if (
@@ -25,7 +32,11 @@ export function proxy(request: NextRequest) {
 
   // Only approved pages on the production canonical hostname are indexable.
   // Keep held-back pages crawlable to expose X-Robots-Tag to search engines.
-  if (hostname !== "usestimating.com" || !isIndexablePage(pathname)) {
+  if (
+    process.env.NODE_ENV !== "production" ||
+    hostname !== new URL(SITE_URL).hostname ||
+    !isIndexablePage(pathname)
+  ) {
     response.headers.set("X-Robots-Tag", "noindex, follow");
   }
 

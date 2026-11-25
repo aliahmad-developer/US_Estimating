@@ -1,0 +1,12 @@
+{
+  "/index.php": "/",
+  "/about.php": "/about",
+  "/contact.php": "/contact",
+  "/constructioncostestiomation.php": "/services/construction-cost-estimating",
+  "/quantitytakeoff.php": "/services/quantity-takeoff",
+  "/scheduling.php": "/services/construction-scheduling",
+  "/planning.php": "/services/construction-planning",
+  "/worksample.php": "/work-samples",
+  "/testimonials.php": "/testimonials",
+  "/estimatingfee.php": "/request-quote"
+}

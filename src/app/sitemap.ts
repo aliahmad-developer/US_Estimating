@@ -1,26 +1,20 @@
 import type { MetadataRoute } from "next";
-import { generateStaticParams as generateTradeParams } from "./trades/[slug]/page";
 import {
   canonicalUrl,
   isIndexablePage,
   PUBLISHED_STATIC_PATHS,
+  PUBLISHED_TRADE_PATHS,
 } from "@/lib/seo-policy";
 
 /**
  * Only published, canonical URLs belong in the sitemap.
- * Trade-detail URLs come from the same route params used by the mounted pages;
- * no separate/hand-maintained trade slug array is introduced.
+ * Trade-detail URLs come from the same registry used by the dynamic route.
  */
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const tradeParams = await generateTradeParams();
-  const tradePaths = tradeParams
-    .map(({ slug }) => `/trades/${slug}`)
+export default function sitemap(): MetadataRoute.Sitemap {
+  const paths = [...new Set<string>([...PUBLISHED_STATIC_PATHS, ...PUBLISHED_TRADE_PATHS])]
     .filter(isIndexablePage);
-
-  const paths = [...new Set<string>([...PUBLISHED_STATIC_PATHS, ...tradePaths])];
 
   return paths.map((path) => ({
     url: canonicalUrl(path),
-    // Do not invent lastModified timestamps. Add only from real content revisions.
   }));
 }

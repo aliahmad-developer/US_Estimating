@@ -206,4 +206,4 @@ export const trades: readonly Trade[] = [
   },
 ];
 
-export const tradeHref = (trade: Trade) => `/trades/${trade.slug}/`;
+export const tradeHref = (trade: Trade) => `/trades/${trade.slug}`;

@@ -104,9 +104,9 @@ export default function ServiceShowcaseCarousel() {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    if (!("IntersectionObserver" in window)) {
-      setVisible(true);
-      return;
+    if (typeof IntersectionObserver === "undefined") {
+      const frame = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(frame);
     }
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
       threshold: 0.25,
@@ -194,7 +194,7 @@ export default function ServiceShowcaseCarousel() {
           style={{ transform: `translate3d(-${position * 100}%,0,0)`, transition: motionEnabled ? undefined : "none" }}
         >
           {slides.map(({ service, sourceIndex, clone, key }) => (
-            <article
+            <div
               className="sov-slide"
               key={key}
               role="group"
@@ -226,7 +226,7 @@ export default function ServiceShowcaseCarousel() {
                   draggable={false}
                 />
               </div>
-            </article>
+            </div>
           ))}
         </div>
       </div>

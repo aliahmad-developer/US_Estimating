@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const trade = trades.find((item) => item.slug === slug);
   const content = getTradeDetailContent(slug);
-  if (!trade || !content) return {};
+  if (!trade || !content) return { robots: { index: false, follow: true } };
   const description = `${trade.name}: explore typical measured scope, project documents and quantity takeoff deliverables. Scope varies by drawings and project requirements.`;
   return pageMetadata({
     title: `${trade.name} — Construction Takeoffs & Estimating`,
@@ -43,13 +43,13 @@ export default async function TradeDetailPage({ params }: Props) {
   });
 
   return (
-    <PageShell className="route-trade-detail">
+    <PageShell className="route-trade-detail" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Trades", path: "/trades" }, { name: trade.name, path: tradeHref(trade) }]}>
       <main className={styles.page} id="trade-detail">
         <div className={styles.container}>
           <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
             <Link href="/" prefetch={false}>Home</Link>
             <span className={styles.crumbDivider} aria-hidden="true">/</span>
-            <Link href="/trades/" prefetch={false}>Trades</Link>
+            <Link href="/trades" prefetch={false}>Trades</Link>
             <span className={styles.crumbDivider} aria-hidden="true">/</span>
             <span aria-current="page">{trade.name}</span>
           </nav>
@@ -127,7 +127,7 @@ export default async function TradeDetailPage({ params }: Props) {
                 <h2 id="related-trades-heading">Related trades</h2>
                 <p>Other construction scopes commonly considered alongside this work.</p>
               </div>
-              <Link href="/trades/" prefetch={false} className={styles.backLink}>Browse all trades <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link href="/trades" prefetch={false} className={styles.backLink}>Browse all trades <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
             <div className={styles.relatedGrid}>
               {related.map((item) => (

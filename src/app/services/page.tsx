@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ServicesPage() {
   return (
-    <PageShell className="route-services">
+    <PageShell className="route-services" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]}>
       <ServicesContent />
     </PageShell>
   );

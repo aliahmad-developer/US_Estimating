@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 /** Mount the existing Contact page without duplicating its header or footer. */
 export default function ContactPage() {
   return (
-    <PageShell className="route-contact">
+    <PageShell className="route-contact" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]}>
       <ContactContent />
     </PageShell>
   );

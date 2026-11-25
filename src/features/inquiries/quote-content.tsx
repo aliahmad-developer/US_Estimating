@@ -45,7 +45,7 @@ export default function QuoteContent() {
               </span>
             </div>
             <p className="form-intro">
-              Share a few project details and your plans. We'll review the
+              Share a few project details and your plans. We&apos;ll review the
               documents before quoting.
             </p>
             <div className="quote-context">
@@ -116,7 +116,7 @@ export default function QuoteContent() {
               <div className="rail-note">
                 <h4>No published fixed fee</h4>
                 <p>
-                  Quotes are tailored to the project's scope and drawings, with
+                  Quotes are tailored to the project&apos;s scope and drawings, with
                   no obligation to proceed. Custom breakdowns and formats can
                   be discussed before approval.
                 </p>

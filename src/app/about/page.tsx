@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <PageShell className="route-about page-about">
+    <PageShell className="route-about page-about" breadcrumbs={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]}>
       <AboutContent />
       <RevealEffects route="about" />
     </PageShell>

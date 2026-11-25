@@ -3,6 +3,8 @@ import "@/styles/base/site-navigation.css";
 import "@/styles/base/breadcrumb-alignment.css";
 import "@/styles/base/directory-hero-refinement.css";
 import "@/styles/base/inner-page-typography.css";
+import "@/styles/base/breadcrumb-typography.css";
+import "@/styles/base/audit-contrast.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import SiteHeader from "@/components/layout/site-header";
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
   creator: "US Estimating",
   publisher: "US Estimating",
   category: "Construction services",
-  referrer: "origin-when-cross-origin",
+  referrer: "strict-origin-when-cross-origin",
   formatDetection: { email: false, address: false, telephone: false },
   robots: {
     index: true,
@@ -69,6 +71,7 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": "https://usestimating.com/#business",
   name: "US Estimating",
   url: "https://usestimating.com",
   email: "mf@usestimating.com",
@@ -94,7 +97,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c") }}
         />
         <a className="skip-to-content" href="#main-content">
           Skip to content

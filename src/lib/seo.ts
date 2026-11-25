@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalUrl, isIndexablePage } from "@/lib/seo-policy";
 
 const socialImage = {
   url: "/visuals/estimating-desk.webp",
@@ -21,11 +22,14 @@ export function pageMetadata({
   index = true,
 }: PageMetadataOptions): Metadata {
   const fullTitle = `${title} | US Estimating`;
+  const canonical = canonicalUrl(path);
+  // An explicit opt-out remains authoritative; metadata cannot publish a staged route.
+  const indexable = index && isIndexablePage(path);
   return {
     title: { absolute: fullTitle },
     description,
-    alternates: { canonical: path },
-    robots: index
+    alternates: { canonical },
+    robots: indexable
       ? {
           index: true,
           follow: true,
@@ -37,11 +41,11 @@ export function pageMetadata({
             "max-video-preview": -1,
           },
         }
-      : { index: false, follow: false, noarchive: true },
+      : { index: false, follow: true, googleBot: { index: false, follow: true } },
     openGraph: {
       title: fullTitle,
       description,
-      url: path,
+      url: canonical,
       type: "website",
       siteName: "US Estimating",
       locale: "en_US",

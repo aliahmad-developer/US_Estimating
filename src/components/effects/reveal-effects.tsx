@@ -53,17 +53,25 @@ export default function RevealEffects({ route }: { route: RevealRoute }) {
       }
     }
 
-    const story = root.querySelector<HTMLElement>("[data-scroll-story]");
-    const hero = root.querySelector<HTMLElement>(".hero");
+    // About has reveal observers but no homepage scroll-story.
+    const story = route === "home" ? root.querySelector<HTMLElement>("[data-scroll-story]") : null;
+    const hero = story ? root.querySelector<HTMLElement>(".hero") : null;
     const narrowViewport = window.matchMedia("(max-width: 870px)");
-    let animationScheduled = false;
+    let frame = 0;
+    const chapters = story ? [...story.querySelectorAll("[data-story-chapter]")] : [];
+    const current = story?.querySelector(".story-progress-current");
+    let lastChapter = -1;
+    const write = (element: HTMLElement, name: string, value: number) => {
+      const next = value.toFixed(3);
+      if (element.style.getPropertyValue(name) !== next) element.style.setProperty(name, next);
+    };
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
     function updateStory() {
-      animationScheduled = false;
+      frame = 0;
       if (!story || !hero) return;
       if (narrowViewport.matches || reducedMotion.matches) {
-        hero.style.removeProperty("--hero-p");
+        if (hero.style.getPropertyValue("--hero-p")) hero.style.removeProperty("--hero-p");
         return;
       }
 
@@ -71,7 +79,6 @@ export default function RevealEffects({ route }: { route: RevealRoute }) {
       const heroProgress = clamp(
         (window.scrollY - hero.offsetTop) / Math.max(hero.offsetHeight, 1),
       );
-      hero.style.setProperty("--hero-p", heroProgress.toFixed(3));
 
       const rect = story.getBoundingClientRect();
       const range = Math.max(story.offsetHeight - viewportHeight, 1);
@@ -81,36 +88,36 @@ export default function RevealEffects({ route }: { route: RevealRoute }) {
         clamp((progress - 0.2) / 0.18) * clamp((0.82 - progress) / 0.18);
       const thirdStage = clamp((progress - 0.63) / 0.21);
 
-      story.style.setProperty("--story-progress", progress.toFixed(3));
-      story.style.setProperty("--stage-one", firstStage.toFixed(3));
-      story.style.setProperty("--stage-two", secondStage.toFixed(3));
-      story.style.setProperty("--stage-three", thirdStage.toFixed(3));
+      // All geometry reads above precede DOM writes.
+      write(hero, "--hero-p", heroProgress);
+      write(story, "--story-progress", progress);
+      write(story, "--stage-one", firstStage);
+      write(story, "--stage-two", secondStage);
+      write(story, "--stage-three", thirdStage);
 
       const activeChapter = progress < 0.33 ? 0 : progress < 0.74 ? 1 : 2;
-      story
-        .querySelectorAll("[data-story-chapter]")
-        .forEach((element, index) =>
+      if (activeChapter !== lastChapter) {
+        chapters.forEach((element, index) =>
           element.classList.toggle("is-active", index === activeChapter),
         );
-      const current = story.querySelector(".story-progress-current");
-      if (current) {
-        current.textContent = `${String(activeChapter + 1).padStart(2, "0")} / 03`;
+        if (current) current.textContent = `${String(activeChapter + 1).padStart(2, "0")} / 03`;
+        lastChapter = activeChapter;
       }
     }
 
     const scheduleStoryUpdate = () => {
-      if (animationScheduled) return;
-      animationScheduled = true;
-      window.requestAnimationFrame(updateStory);
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateStory);
     };
 
     if (story && hero) {
       window.addEventListener("scroll", scheduleStoryUpdate, { passive: true });
       window.addEventListener("resize", scheduleStoryUpdate, { passive: true });
-      updateStory();
+      scheduleStoryUpdate();
     }
 
     return () => {
+      if (frame) window.cancelAnimationFrame(frame);
       revealObserver?.disconnect();
       processObserver?.disconnect();
       window.removeEventListener("scroll", scheduleStoryUpdate);
