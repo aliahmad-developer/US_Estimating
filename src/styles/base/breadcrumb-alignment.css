@@ -1,0 +1,98 @@
+/* Breadcrumb alignment — shared top rhythm for pages with breadcrumbs.
+ * The persistent navbar is fixed at 76px. Each breadcrumb begins 24px
+ * beneath it on desktop/tablet and 16px beneath it on narrow screens.
+ * Existing breadcrumbs and their route semantics remain unchanged.
+ * Loaded after globals.css; deliberately limited to the first hero area.
+ */
+:root {
+  --site-fixed-header-height: 76px;
+  --site-breadcrumb-clearance: 24px;
+  --site-breadcrumb-top: calc(var(--site-fixed-header-height) + var(--site-breadcrumb-clearance));
+}
+
+/* Services directory and About use nested top padding. Keep the media
+ * composition and the other sides of their hero spacing intact. */
+.route-services .shero,
+.route-about .intro {
+  padding-top: var(--site-fixed-header-height) !important;
+}
+.route-services .shero-copy,
+.route-about .intro-copy {
+  padding-top: var(--site-breadcrumb-clearance) !important;
+}
+
+/* About's intro grid vertically centers its copy by default, moving its
+ * breadcrumb down according to the illustration height. Align copy to the
+ * start without disturbing the illustration column. */
+.route-about .intro-copy {
+  align-self: start !important;
+}
+
+/* Page heroes whose breadcrumbs are the first item inside the section. */
+.route-contact .inner-hero,
+.route-quote .inner-hero,
+.route-quote .page-quote .inner-hero,
+.route-request-quote .inner-hero,
+.route-request-quote .page-quote .inner-hero,
+:is(.route-service-construction-cost-estimating,
+    .route-service-quantity-takeoff,
+    .route-service-construction-scheduling,
+    .route-service-construction-planning) .editorial-hero.service-hero {
+  padding-top: var(--site-breadcrumb-top) !important;
+}
+
+/* Detail illustrations and copy were vertically centered as a pair; that
+ * allowed the breadcrumb to drift with image/text height. Anchor both
+ * columns to their top instead. The illustration still stays subordinate
+ * to the content, a little below the breadcrumb. */
+@media (min-width: 1021px) {
+  :is(.route-service-construction-cost-estimating,
+      .route-service-quantity-takeoff,
+      .route-service-construction-scheduling,
+      .route-service-construction-planning) .editorial-hero .editorial-grid {
+    align-items: start !important;
+  }
+  :is(.route-service-construction-cost-estimating,
+      .route-service-quantity-takeoff,
+      .route-service-construction-scheduling,
+      .route-service-construction-planning) .editorial-hero .architecture-art.service-art {
+    margin-top: 25px !important;
+  }
+}
+
+/* Tablet hero text has its own 16px top padding in V2.3; prevent it from
+ * adding an extra offset while preserving the bottom padding and overlay. */
+@media (max-width: 1020px) {
+  :is(.route-service-construction-cost-estimating,
+      .route-service-quantity-takeoff,
+      .route-service-construction-scheduling,
+      .route-service-construction-planning) .editorial-hero .editorial-copy {
+    padding-top: 0 !important;
+  }
+}
+
+/* Directory and detail pages already reserve navbar height at page level.
+ * Only normalize the additional breadcrumb space; do not add a second
+ * header-height offset. */
+.route-projects .pv6-breadcrumb {
+  margin-top: var(--site-breadcrumb-clearance) !important;
+}
+.route-trades .tv12-breadcrumbs,
+.route-trade-detail nav[aria-label="Breadcrumb"] {
+  padding-top: var(--site-breadcrumb-clearance) !important;
+}
+
+/* Common vertical rhythm; text can still wrap naturally on narrow screens. */
+:is(.route-services, .route-about, .route-contact, .route-quote,
+    .route-request-quote, .route-service-construction-cost-estimating,
+    .route-service-quantity-takeoff, .route-service-construction-scheduling,
+    .route-service-construction-planning) .design-breadcrumb,
+.route-projects .pv6-breadcrumb,
+.route-trades .tv12-breadcrumbs,
+.route-trade-detail nav[aria-label="Breadcrumb"] {
+  line-height: 20px;
+}
+
+@media (max-width: 700px) {
+  :root { --site-breadcrumb-clearance: 16px; }
+}

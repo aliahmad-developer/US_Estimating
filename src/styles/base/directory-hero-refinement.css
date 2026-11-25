@@ -1,0 +1,338 @@
+/* Shared editorial refinement — Projects / Trades / Services directory.
+ * Import after globals.css and breadcrumb-alignment.css.
+ * This intentionally does not affect individual trade/service detail pages.
+ */
+
+/* One breadcrumb reading style across the three directories. Keep the
+ * previously established vertical position, labels, and link semantics. */
+.route-projects .pv6-breadcrumb,
+.route-trades .tv12-page .tv12-breadcrumbs,
+.route-services .shero .design-breadcrumb {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: #536d80;
+  gap: 10px;
+}
+.route-projects .pv6-breadcrumb a,
+.route-trades .tv12-page .tv12-breadcrumbs a,
+.route-services .shero .design-breadcrumb a {
+  color: #205d80;
+  font-weight: 650;
+  text-decoration: none;
+}
+.route-projects .pv6-breadcrumb [aria-current],
+.route-trades .tv12-page .tv12-breadcrumbs [aria-current],
+.route-services .shero .design-breadcrumb [aria-current] {
+  color: #173b55;
+  font-weight: 700;
+}
+.route-projects .pv6-breadcrumb a:hover,
+.route-trades .tv12-page .tv12-breadcrumbs a:hover,
+.route-services .shero .design-breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Projects uses the same display-weight/scale family as its neighboring
+ * directories, not the lighter editorial variant. */
+.route-projects .pv6-intro h1 {
+  color: #13354e;
+  font-size: clamp(42px, 4.7vw, 68px);
+  font-weight: 850;
+  line-height: 1.035;
+  letter-spacing: -.034em;
+}
+.route-projects .pv6-intro p {
+  color: #526f83;
+  font-size: clamp(15px, 1.16vw, 17px);
+  line-height: 1.6;
+}
+
+/* Trades: an editorial spread rather than a tall centered row with a
+ * detached bordered image. Copy begins shortly below the breadcrumb. */
+.route-trades .tv6-hero {
+  overflow: hidden;
+  background: #f8fbfd;
+}
+.route-trades .tv6-hero .tv6-hero-layout {
+  position: relative;
+  min-height: 0;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(20px, 3.2vw, 54px);
+  padding-block: clamp(16px, 2vw, 28px) clamp(25px, 3vw, 44px);
+}
+.route-trades .tv6-hero .tv6-hero-copy {
+  min-width: 0;
+  padding: clamp(8px, 1.5vw, 20px) 0 0;
+}
+.route-trades .tv6-hero .tv6-hero-art--blueprint {
+  position: relative;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1.62;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 96%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 96%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.route-trades .tv6-hero .tv6-hero-art--blueprint img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Services overview: remove the boxed-photo treatment and align visual
+ * with the copy on the same baseline, with no forced minimum hero height. */
+.route-services .shero {
+  overflow: hidden;
+  background: #f8fbfd;
+}
+.route-services .shero .shero-grid {
+  position: relative;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  align-items: start;
+  gap: clamp(22px, 3vw, 54px);
+  min-height: 0;
+}
+.route-services .shero .shero-copy {
+  min-width: 0;
+  padding-bottom: clamp(34px, 4vw, 62px);
+}
+.route-services .shero .shero-wayfinding {
+  margin-top: clamp(20px, 2vw, 28px);
+  padding-top: 0;
+}
+.route-services .shero .shero-graphic--image {
+  margin: var(--site-breadcrumb-clearance, 24px) 0 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 1.59;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  background: transparent;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 96%, transparent),
+    linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 96%, transparent),
+    linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.route-services .shero .shero-graphic--image .shero-graphic-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Smaller displays: image and text share a single hero area rather than
+ * two stacked screen-height blocks. Gradient coverage is purely visual;
+ * the original semantic image and copy remain in the DOM. */
+@media (max-width: 900px) {
+  .route-trades .tv6-hero .tv6-hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    isolation: isolate;
+    min-height: 0;
+    padding-block: clamp(16px, 2.5vw, 28px) 36px;
+  }
+  .route-trades .tv6-hero .tv6-hero-copy {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 570px);
+    padding: 4px 0 clamp(105px, 17vw, 180px);
+  }
+  .route-trades .tv6-hero .tv6-hero-art--blueprint {
+    position: absolute;
+    z-index: 0;
+    inset: auto -6% -20px auto;
+    width: min(78%, 620px);
+    height: min(400px, 100%);
+    aspect-ratio: auto;
+    margin: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+    pointer-events: none;
+  }
+  .route-trades .tv6-hero .tv6-hero-layout::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 -8% 0 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #f8fbfd 0%, rgba(248,251,253,.98) 30%, rgba(248,251,253,.83) 55%, rgba(248,251,253,.05) 100%);
+  }
+}
+
+@media (max-width: 870px) {
+  .route-services .shero .shero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    isolation: isolate;
+    min-height: 0;
+    gap: 0;
+  }
+  .route-services .shero .shero-copy {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 660px);
+    padding-bottom: clamp(115px, 16vw, 175px);
+  }
+  .route-services .shero .shero-graphic--image {
+    position: absolute;
+    z-index: 0;
+    inset: auto -8% -16px auto;
+    width: min(90%, 670px);
+    height: min(410px, 90%);
+    margin: 0;
+    aspect-ratio: auto;
+    max-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    pointer-events: none;
+  }
+  .route-services .shero .shero-grid::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 -9% 0 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #f8fbfd 0%, rgba(248,251,253,.97) 30%, rgba(248,251,253,.78) 62%, rgba(248,251,253,.05) 100%);
+  }
+}
+
+@media (max-width: 620px) {
+  .route-projects .pv6-intro h1 {
+    font-size: clamp(32px, 8.5vw, 42px);
+    line-height: 1.06;
+  }
+  .route-projects .pv6-intro p {
+    font-size: 15px;
+  }
+  .route-trades .tv12-page .tv12-breadcrumbs,
+  .route-projects .pv6-breadcrumb,
+  .route-services .shero .design-breadcrumb {
+    font-size: 13px;
+  }
+  .route-trades .tv6-hero .tv6-hero-layout {
+    padding-block: 17px 22px;
+  }
+  .route-trades .tv6-hero .tv6-hero-copy {
+    width: 100%;
+    padding: 0 0 clamp(78px, 19vw, 118px);
+  }
+  .route-trades .tv6-hero .tv6-hero-art--blueprint {
+    inset: auto -20% -10px auto;
+    width: 117%;
+    height: min(300px, 66%);
+    object-fit: contain;
+  }
+  .route-trades .tv6-hero .tv6-hero-layout::after {
+    inset: 0 -23% 0 -1px;
+    background: linear-gradient(180deg, #f8fbfd 0%, rgba(248,251,253,.99) 28%, rgba(248,251,253,.93) 54%, rgba(248,251,253,.63) 78%, rgba(248,251,253,.06) 100%);
+  }
+  .route-services .shero .shero-copy {
+    padding-bottom: clamp(102px, 22vw, 142px);
+  }
+  .route-services .shero .shero-graphic--image {
+    inset: auto -22% -16px auto;
+    width: 121%;
+    height: min(300px, 62%);
+  }
+  .route-services .shero .shero-grid::after {
+    inset: 0 -26% 0 0;
+    background: linear-gradient(180deg, #f8fbfd 0%, rgba(248,251,253,.99) 27%, rgba(248,251,253,.93) 53%, rgba(248,251,253,.62) 78%, rgba(248,251,253,.03) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-trades .tv6-hero .tv6-hero-art--blueprint,
+  .route-services .shero .shero-graphic--image { animation: none !important; transition: none !important; }
+}
+
+/* V3 — Two hero scales, without viewport-filling inner pages.
+ * The home hero is intentionally the larger storytelling composition and
+ * keeps its existing route-owned height rules. The OTHER page heroes use
+ * the compact editorial scale below. "Compact" is a target, not a fixed
+ * height: content may grow if a title wraps or the visitor zooms.
+ *
+ * Projects has no standalone intro illustration: its FEATURED PROJECT is
+ * the visual. Never reserve a dummy hero-sized block above that image.
+ * The three breadcrumb baselines remain owned by breadcrumb-alignment.css.
+ */
+:root {
+  --site-inner-hero-target: clamp(340px, 25vw, 386px);
+}
+
+@media (min-width: 901px) {
+  /* Keep the featured-project image adjacent to the heading. The previous
+     300px+ minimum produced a blank hero and pushed the visual below the fold. */
+  .route-projects .pv6-intro {
+    min-block-size: 0;
+    align-items: flex-end;
+    padding-block: clamp(18px, 1.8vw, 24px) clamp(22px, 2.2vw, 30px);
+  }
+
+  .route-trades .tv6-hero {
+    min-block-size: var(--site-inner-hero-target);
+  }
+  .route-trades .tv6-hero .tv6-hero-layout {
+    min-block-size: 0;
+    padding-block: clamp(10px, 1.3vw, 18px) clamp(18px, 2vw, 27px);
+    align-items: center;
+  }
+  .route-trades .tv6-hero .tv6-hero-art--blueprint {
+    max-block-size: min(284px, 26vw);
+  }
+
+  /* The Services title is longer; reduce excess typography and margins,
+     never constrain it with overflow:hidden or a hard hero height. */
+  .route-services .shero {
+    min-block-size: calc(var(--site-fixed-header-height, 76px) + var(--site-inner-hero-target));
+  }
+  .route-services .shero .shero-grid {
+    min-block-size: var(--site-inner-hero-target);
+    align-items: start;
+  }
+  .route-services .shero .shero-copy {
+    padding-bottom: clamp(18px, 2vw, 28px);
+  }
+  .route-services .shero h1 {
+    font-size: clamp(39px, 3.65vw, 55px);
+    margin-block: 14px 16px;
+    line-height: 1.07;
+    letter-spacing: -.045em;
+  }
+  .route-services .shero .shero-graphic--image {
+    max-block-size: 284px;
+  }
+}
+
+/* Content-led phone and tablet layouts: never force a short intro to fill
+   the screen, and never move imagery back into a separate tall row. */
+@media (max-width: 900px) {
+  .route-projects .pv6-intro,
+  .route-trades .tv6-hero,
+  .route-services .shero {
+    min-block-size: 0;
+  }
+}

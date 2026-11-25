@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import PageShell from "@/components/layout/page-shell";
+import ServiceDetail from "@/features/services/components/service-detail";
+import {
+  getServiceDefinition,
+  serviceDefinitions,
+} from "@/features/services/service-definitions";
+import { pageMetadata } from "@/lib/seo";
+import "@/features/services/service-detail.css";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return serviceDefinitions.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const service = getServiceDefinition(slug);
+  if (!service) return { robots: { index: false, follow: false } };
+
+  return pageMetadata({
+    title: service.title,
+    description: service.metaDescription,
+    path: `/services/${service.slug}`,
+  });
+}
+
+export default async function ServicePage({ params }: Props) {
+  const { slug } = await params;
+  const service = getServiceDefinition(slug);
+  if (!service) notFound();
+
+  return (
+    <PageShell className={`route-service-${service.slug}`}>
+      <ServiceDetail service={service} />
+    </PageShell>
+  );
+}

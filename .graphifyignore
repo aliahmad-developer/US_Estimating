@@ -1,0 +1,8 @@
+# Architecture graphs focus on source relationships, not static media files.
+public/brand-logos/
+public/images/
+public/visuals/
+
+# Generated local state is never architecture input.
+chrome-review-*/
+*.tsbuildinfo

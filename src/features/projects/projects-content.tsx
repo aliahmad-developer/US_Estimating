@@ -1,0 +1,56 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { useCallback, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, ClipboardCheck } from 'lucide-react';
+import { portfolioRecords } from '@/features/projects/portfolio';
+export default function ProjectsContent() {
+  const [index, setIndex] = useState(0);
+  const touchStart = useRef<number | null>(null);
+  const project = portfolioRecords[index];
+  const move = useCallback((delta: number) => {
+    setIndex(previous => (previous + delta + portfolioRecords.length) % portfolioRecords.length);
+  }, []);
+
+  return <main className="pv6-page" id="top">
+    <div className="pv6-wrap">
+      <nav className="pv6-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={14}/><span aria-current="page">Projects</span></nav>
+      <header className="pv6-intro">
+        <div><h1>Projects we&apos;re <em>proud to support.</em></h1><p>Buildings tell the story. Our estimating work helps make the decisions behind them clearer.</p></div>
+        <Link href="/request-quote" className="pv6-intro-link">Plan your next project <ArrowUpRight size={17}/></Link>
+      </header>
+
+      <section className="pv6-feature" aria-label="Featured project" onTouchStart={event => {touchStart.current = event.touches[0]?.clientX ?? null;}} onTouchEnd={event => {
+        if(touchStart.current===null) return;
+        const dx = (event.changedTouches[0]?.clientX ?? touchStart.current) - touchStart.current;
+        touchStart.current = null;
+        if(Math.abs(dx)>65) move(dx<0?1:-1);
+      }}>
+        <div className={`pv6-media ${project.id==='commercial'?'is-wide':'is-portrait'}`}>
+          {portfolioRecords.map((item,i)=><div key={item.id} className={`pv6-image-layer ${i===index?'is-current':''}`} aria-hidden={i!==index}>
+            <Image src={item.visual} alt={i===index?item.visualAlt:""} fill priority={i===0} sizes="(max-width: 850px) 100vw, 60vw" quality={80} draggable={false} className={item.id==='commercial'?'pv6-image-wide':'pv6-image-portrait'}/>
+          </div>)}
+          <span className="pv6-photo-label">{project.sector} / {project.kind}</span>
+          <span className="pv6-photo-rule" aria-hidden="true"/>
+        </div>
+        <div className="pv6-information">
+          <div className="pv6-information-top"><span>PROJECT PORTFOLIO</span><span>FEATURED PROJECT</span></div>
+          <div key={project.id} className="pv6-current-copy">
+            <h2>{project.title}</h2>
+            <p className="pv6-headline">{project.headline}</p>
+            <p className="pv6-narrative">{project.narrative}</p>
+            <div className="pv6-value"><span>Construction value</span><strong>${project.projectValueMillions.toFixed(1)}<em>M</em></strong><small>USD · Construction value</small></div>
+            <div className="pv6-contribution"><span><ClipboardCheck size={17}/> OUR ESTIMATING CONTRIBUTION</span><p>{project.contribution}</p></div>
+          </div>
+          <div className="pv6-information-bottom">
+            <div className="pv6-progress" aria-hidden="true">{portfolioRecords.map((item,i)=><span key={item.id} className={i===index?'is-current':''}/>)}</div>
+            <div className="pv6-controls"><button type="button" onClick={()=>move(-1)} aria-label="Previous project"><ArrowLeft size={20}/></button><button type="button" onClick={()=>move(1)} aria-label="Next project"><ArrowRight size={20}/></button></div>
+          </div>
+        </div>
+      </section>
+      <div className="pv6-footnote"><Link href="/request-quote">Discuss a similar project <ArrowUpRight size={16}/></Link></div>
+      <span className="sr-only" role="status" aria-live="polite">Project {index+1}: {project.title}</span>
+    </div>
+  </main>;
+}

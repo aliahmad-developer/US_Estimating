@@ -1,0 +1,524 @@
+/*
+ * Trades V12.3 — no-overlay category navigation.
+ * Replace the V11 stylesheet; do not append this file to the old styles.
+ * Shared site navbar/hero/typography remain owned by the existing global CSS.
+ */
+.tv12-page {
+  --tv12-ink: #163b54;
+  --tv12-body: #496477;
+  --tv12-stroke: #d2e1e9;
+  --tv12-orange: #a45119;
+  --tv12-focus: #c46b1e;
+  --tv12-gutter: clamp(13px, 1.3vw, 18px);
+}
+
+.tv12-page .tv12-directory .tv6-wrap {
+  max-width: 1480px;
+  min-width: 0;
+}
+.tv12-page .tv12-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px 26px;
+  min-width: 0;
+}
+.tv12-page .tv12-bar > div:first-child { min-width: 0; }
+.tv12-page .tv12-bar h2 { margin-bottom: 6px; }
+.tv12-page .tv12-bar p { margin: 0; color: var(--tv12-body); }
+.tv12-page .tv12-search {
+  display: flex;
+  align-items: center;
+  flex: 0 1 360px;
+  width: 100%;
+  min-width: min(260px, 100%);
+  min-height: 48px;
+  padding: 0 3px 0 15px;
+  gap: 9px;
+  border: 1px solid #b8cfde;
+  border-radius: 11px;
+  color: #346581;
+  background: #fff;
+  transition: border-color .18s, box-shadow .18s;
+}
+.tv12-page .tv12-search:focus-within {
+  border-color: #477b9d;
+  box-shadow: 0 0 0 3px rgba(60,119,157,.15);
+}
+.tv12-page .tv12-search > svg { flex: none; }
+.tv12-page .tv12-search input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  height: 46px;
+  padding: 0;
+  color: var(--tv12-ink);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  font: inherit;
+  font-size: 1rem;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.tv12-page .tv12-search input::-webkit-search-cancel-button,
+.tv12-page .tv12-search input::-webkit-search-decoration { display: none; -webkit-appearance: none; }
+.tv12-page .tv12-search input::placeholder { color: #526c7e; opacity: 1; }
+.tv12-page .tv12-search-clear {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #2b536c;
+  cursor: pointer;
+}
+.tv12-page .tv12-search-clear:hover { background: #edf4f8; }
+.tv12-page .tv12-search-clear:focus-visible { outline: 3px solid var(--tv12-focus); outline-offset: -3px; }
+
+/* Scroll without overlay controls. Clipped next chip and passive dots reveal overflow.
+   Phone icons use the all-six-visible grid defined below. */
+.tv12-page .tv12-category-nav {
+  display: block;
+  min-width: 0;
+  margin-top: 17px;
+}
+.tv12-page .tv12-rail-window {
+  width: 100%;
+  min-width: 0;
+}
+.tv12-page .tv12-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.tv12-page .tv12-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  min-width: 0;
+  padding: 3px 4px 4px;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tv12-page .tv12-tabs::-webkit-scrollbar { display: none; }
+.tv12-page .tv12-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 auto;
+  min-width: max-content;
+  min-height: 46px;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid var(--tv12-stroke);
+  border-radius: 10px;
+  color: #284f66;
+  background: #f7fafc;
+  font-size: .9rem;
+  font-weight: 670;
+  white-space: nowrap;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: background .17s, border-color .17s, color .17s;
+}
+.tv12-page .tv12-tab svg { flex: none; }
+.tv12-page .tv12-tab.is-active {
+  border-color: var(--tv12-ink);
+  color: #fff;
+  background: var(--tv12-ink);
+}
+.tv12-page .tv12-tab:focus-visible { outline: 3px solid var(--tv12-focus); outline-offset: -3px; }
+/* Passive pagination clue: never sits on top of controls or takes focus. */
+.tv12-page .tv12-rail-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 12px;
+  margin-top: 5px;
+  pointer-events: none;
+}
+.tv12-page .tv12-rail-dot {
+  display: block;
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: #b4c6d2;
+  transition: width .16s ease, background .16s ease;
+}
+.tv12-page .tv12-rail-dot.is-active {
+  width: 19px;
+  background: var(--tv12-ink);
+}
+@media (hover:hover) and (pointer:fine) {
+  .tv12-page .tv12-tab:hover:not(.is-active) { background: #eaf3f8; border-color: #95b6c8; }
+}
+
+.tv12-page .tv12-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px 22px;
+  margin: 24px 0 15px;
+}
+.tv12-page .tv12-section-heading h3 { margin-bottom: 5px; }
+.tv12-page .tv12-section-heading p { color: var(--tv12-body); margin: 0; line-height: 1.45; }
+.tv12-page .tv12-section-heading > span {
+  flex: none;
+  color: var(--tv12-orange);
+  font-size: .9rem;
+  font-weight: 760;
+  white-space: nowrap;
+}
+
+/* Stable grid independent of the number of visible trades.
+   Columns respond only to available viewport width. Incomplete rows remain
+   left-aligned and use the same column tracks as full rows. */
+.tv12-page .tv12-material-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  justify-content: start;
+  gap: var(--tv12-gutter);
+  width: 100%;
+  max-width: 1296px;
+  min-width: 0;
+  margin-inline: 0;
+}
+.tv12-page .tv12-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  overflow: hidden;
+  border: 1px solid var(--tv12-stroke);
+  border-radius: 13px;
+  color: var(--tv12-ink);
+  background: #fff;
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.tv12-page .tv12-card-media {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 15 / 7;
+  background: #eff5f8;
+  border-bottom: 1px solid #e3edf2;
+  overflow: hidden;
+}
+.tv12-page .tv12-image-frame { position: absolute; display: block; inset: 0; }
+.tv12-page .tv12-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .22s ease;
+}
+.tv12-page .tv12-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+  padding: 15px 17px 18px;
+}
+.tv12-page .tv12-card-category {
+  color: #50697b;
+  font-size: .74rem;
+  line-height: 1.2;
+  letter-spacing: .055em;
+  font-weight: 760;
+  text-transform: uppercase;
+}
+.tv12-page .tv12-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  gap: 12px;
+}
+.tv12-page .tv12-card-title {
+  color: var(--tv12-ink);
+  font-size: clamp(1.06rem, 1.13vw, 1.18rem);
+  line-height: 1.28;
+  letter-spacing: -.012em;
+  font-weight: 770;
+  overflow-wrap: break-word;
+}
+.tv12-page .tv12-card-arrow {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid #dfebf0;
+  color: var(--tv12-orange);
+  background: #f5f9fb;
+  transition: color .18s, background .18s, transform .18s;
+}
+.tv12-page .tv12-card-detail {
+  display: block;
+  color: var(--tv12-body);
+  font-size: .92rem;
+  line-height: 1.48;
+  font-weight: 440;
+  overflow-wrap: break-word;
+}
+.tv12-page .tv12-card:focus-visible,
+.tv12-page .tv12-bottom a:focus-visible { outline: 3px solid var(--tv12-focus); outline-offset: 3px; }
+@media (hover:hover) and (pointer:fine) {
+  .tv12-page .tv12-card:hover {
+    transform: translateY(-3px);
+    border-color: #92b6c9;
+    box-shadow: 0 12px 30px -18px rgba(15,55,77,.45);
+  }
+  .tv12-page .tv12-card:hover .tv12-card-title { text-decoration: underline; text-underline-offset: 3px; }
+  .tv12-page .tv12-card:hover .tv12-card-arrow { background: #faede2; transform: translate(2px,-2px); }
+  .tv12-page .tv12-card:hover .tv12-image { transform: scale(1.018); }
+}
+.tv12-page .tv12-empty {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  border: 1px dashed #bed1dc;
+  border-radius: 13px;
+  color: var(--tv12-ink);
+  text-align: center;
+  background: #f9fbfc;
+}
+.tv12-page .tv12-empty p { color: var(--tv12-body); margin: 0; }
+.tv12-page .tv12-empty button {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 15px;
+  border: 1px solid #b4cbda;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--tv12-ink);
+  font: inherit;
+  font-weight: 680;
+  cursor: pointer;
+}
+.tv12-page .tv12-empty button:focus-visible { outline: 3px solid var(--tv12-focus); outline-offset: 2px; }
+
+/* Keep the quote journey present but not more prominent than the trade list. */
+.tv12-page .tv12-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 26px;
+  margin-top: 30px;
+  padding: 22px clamp(17px, 3vw, 30px);
+  border: 1px solid #d6e5ec;
+  border-radius: 14px;
+  background: #f5f9fb;
+}
+.tv12-page .tv12-bottom strong { color: var(--tv12-ink); font-size: 1.05rem; }
+.tv12-page .tv12-bottom p { margin: 5px 0 0; color: var(--tv12-body); font-size: .94rem; line-height: 1.45; }
+.tv12-page .tv12-bottom a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  flex: 0 0 auto;
+  gap: 9px;
+  padding: 0 18px;
+  border-radius: 10px;
+  color: #fff;
+  background: #155071;
+  font-weight: 730;
+  text-decoration: none;
+  transition: background .17s, transform .17s;
+}
+@media (hover:hover) and (pointer:fine) {
+  .tv12-page .tv12-bottom a:hover { background: #0e405e; transform: translateY(-1px); }
+}
+
+@media (min-width: 640px) and (max-width: 1099px) {
+  .tv12-page .tv12-material-grid {
+    max-width: 880px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tv12-page .tv12-bar { align-items: stretch; }
+}
+
+@media (max-width: 639px) {
+  .tv12-page { --tv12-gutter: 12px; }
+  .tv12-page .tv12-bar { flex-direction: column; align-items: stretch; }
+  .tv12-page .tv12-search { flex: none; min-width: 0; max-width: none; margin-top: 6px; }
+  .tv12-page .tv12-search input { font-size: 1rem; }
+  /* Six genuine icon buttons fit side-by-side on 320px phones. No native
+     selector, scroll rail, extra row, or hidden off-screen categories. */
+  .tv12-page .tv12-category-nav { display: block; margin-top: 12px; }
+  .tv12-page .tv12-rail-pagination { display: none; }
+  .tv12-page .tv12-rail-window { width: 100%; }
+  .tv12-page .tv12-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    overflow: visible;
+    width: 100%;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+  .tv12-page .tv12-tab {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0;
+    gap: 0;
+    border-radius: 9px;
+    scroll-snap-align: none;
+  }
+  .tv12-page .tv12-tab-label { display: none; }
+  .tv12-page .tv12-tab svg { width: 21px; height: 21px; }
+  .tv12-page .tv12-tab.is-active { box-shadow: inset 0 -3px 0 #ed9c49; }
+  .tv12-page .tv12-section-heading { align-items: flex-start; margin: 20px 0 13px; }
+  .tv12-page .tv12-section-heading h3 { font-size: 1.32rem; }
+  .tv12-page .tv12-section-heading p { font-size: .86rem; }
+  .tv12-page .tv12-section-heading > span { font-size: .79rem; margin-top: 5px; }
+  /* A compact two-column catalogue: full artwork width, no miniature crops.
+     Long trade names remain visible and cards in a row share a height. */
+  .tv12-page .tv12-material-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+    gap: 11px;
+  }
+  .tv12-page .tv12-card-media { aspect-ratio: 15 / 7; }
+  .tv12-page .tv12-card-content { padding: 11px 12px 13px; gap: 7px; }
+  .tv12-page .tv12-title-row { align-items: flex-start; gap: 6px; }
+  .tv12-page .tv12-card-title { font-size: 1.125rem; line-height: 1.26; }
+  .tv12-page .tv12-card-detail { font-size: .9375rem; line-height: 1.42; }
+  .tv12-page .tv12-card-arrow { display: none; }
+  .tv12-page .tv12-bottom { align-items: stretch; margin-top: 23px; padding: 18px; }
+  .tv12-page .tv12-bottom a { width: 100%; }
+}
+@media (max-width: 365px) {
+  .tv12-page .tv12-section-heading { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv12-page .tv12-card,
+  .tv12-page .tv12-card-arrow,
+  .tv12-page .tv12-image,
+  .tv12-page .tv12-bottom a,
+  .tv12-page .tv12-search,
+  .tv12-page .tv12-tab { transition: none !important; transform: none !important; }
+  .tv12-page .tv12-tabs { scroll-behavior: auto; }
+  .tv12-page .tv12-rail-dot { transition: none; }
+}
+
+/* Extremely narrow phones: use a short horizontal row rather than
+   squeezing construction illustrations and long titles into 140px cards. */
+@media (max-width: 359px) {
+  .tv12-page .tv12-material-grid { grid-template-columns: minmax(0, 1fr); }
+  .tv12-page .tv12-card {
+    display: grid;
+    grid-template-columns: minmax(0, 43%) minmax(0, 1fr);
+    min-height: 116px;
+  }
+  .tv12-page .tv12-card-media {
+    height: 100%;
+    min-height: 116px;
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid #e3edf2;
+  }
+  .tv12-page .tv12-image { object-fit: contain; }
+  .tv12-page .tv12-card-content { justify-content: center; padding: 9px 11px; }
+  .tv12-page .tv12-card-title { font-size: 1rem; }
+  .tv12-page .tv12-card-detail { font-size: .83rem; }
+  .tv12-page .tv12-card-arrow { display: none; }
+}
+
+/* Icon-only phone navigation needs a visible group name. The results heading
+   provides that label without reintroducing a second large control. */
+@media (max-width: 639px) {
+  .tv12-page .tv12-section-heading[data-searching="false"] { margin: 16px 0 12px; }
+  .tv12-page .tv12-section-heading h3 { margin-bottom: 3px; }
+}
+/* A compact explanatory affordance appears only on hover/focus and does not
+   push any content, change card heights or add new client JS. */
+@media (hover:hover) and (pointer:fine) {
+  .tv12-page .tv12-card-arrow { position: relative; }
+  .tv12-page .tv12-card-arrow::after {
+    content: attr(data-hint);
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    z-index: 3;
+    padding: 5px 9px;
+    border-radius: 6px;
+    color: #fff;
+    background: #153b54;
+    font-size: .78rem;
+    font-weight: 650;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s ease;
+  }
+  .tv12-page .tv12-card:hover .tv12-card-arrow::after,
+  .tv12-page .tv12-card:focus-visible .tv12-card-arrow::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv12-page .tv12-card-arrow::after { transition: none !important; }
+}
+
+/* Mid-sized screens: category labels remain beside their icons. */
+@media (min-width: 640px) and (max-width: 799px) {
+  .tv12-page .tv12-tab { gap: 6px; padding-inline: 11px; }
+}
+
+/* Route ancestry is Home / Trades; building-system categories are filters, not routes.
+   Keep this directly above the hero without a second navigation band. */
+.tv12-page .tv12-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-top: 18px;
+  color: #526b7d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.tv12-page .tv12-breadcrumbs a { color: #235e84; font-weight: 720; text-decoration: none; }
+.tv12-page .tv12-breadcrumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tv12-page .tv12-breadcrumbs [aria-current] { color: #173d59; font-weight: 760; }
+.tv12-page .tv12-breadcrumbs a:focus-visible { outline: 3px solid #a75220; outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 680px) {
+  .tv12-page .tv12-breadcrumbs { gap: 7px; padding-top: 12px; font-size: 11px; }
+}

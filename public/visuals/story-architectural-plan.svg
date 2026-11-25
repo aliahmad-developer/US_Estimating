@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-labelledby="pTitle pDesc">
+<title id="pTitle">Architectural floor plan with measured dimensions</title><desc id="pDesc">An architectural plan measuring 36 by 24 feet, with partition walls, windows, doors, and dimension strings.</desc>
+<defs>
+ <pattern id="fine" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ccdce3" stroke-width=".55" opacity=".55"/></pattern>
+ <pattern id="major" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#b7cbd7" stroke-width=".7" opacity=".55"/></pattern>
+ <filter id="shadow"><feDropShadow dx="2" dy="10" stdDeviation="13" flood-color="#1d4358" flood-opacity=".13"/></filter>
+ <marker id="dimension" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 8L8 0" stroke="#dc8c41" stroke-width="1.2"/></marker>
+</defs>
+<rect width="900" height="650" fill="#e3edf0"/>
+<g filter="url(#shadow)"><rect x="26" y="19" width="848" height="612" fill="#fcfdfb" stroke="#c8d6de" stroke-width="2"/></g>
+<rect x="43" y="36" width="814" height="578" fill="url(#fine)"/><rect x="43" y="36" width="814" height="578" fill="url(#major)"/>
+<g stroke="#aec3ce" stroke-width="1.2" fill="none"><path d="M62 64h42m-21-21v42M796 64h42m-21-21v42M62 576h42m-21-21v42M796 576h42m-21-21v42"/></g>
+<!-- Wall poche: the measured 36' x 24' rectangle is 540 x 360 drawing units. -->
+<g stroke="#1c4d68" fill="none" stroke-linejoin="miter">
+ <rect x="170" y="180" width="540" height="360" stroke-width="13"/>
+ <rect x="180" y="190" width="520" height="340" stroke="#e3edf0" stroke-width="1.6"/>
+ <path d="M350 182V293 M350 340V536 M530 182V346 M530 393V536" stroke-width="9"/>
+ <path d="M175 356H298 M337 356H350 M356 356H477 M515 356H530 M536 356H654 M688 356H707" stroke-width="8"/>
+</g>
+<!-- Openings, door jambs and their swing arcs. -->
+<g fill="none" stroke="#2e819d" stroke-width="2.1">
+ <path d="M350 340l-46-1M304 339a46 46 0 0 1 46-46"/>
+ <path d="M530 393l44 1M574 394a44 44 0 0 0-44-44"/>
+ <path d="M298 356v-55M298 301a55 55 0 0 1 55 55"/>
+ <path d="M477 356v-48M477 308a48 48 0 0 1 48 48"/>
+ <path d="M654 356v-53M654 303a53 53 0 0 1 53 53"/>
+ <path d="M405 540v-57M405 483a57 57 0 0 1 57 57"/>
+</g>
+<!-- Architectural window blocks on exterior wall. -->
+<g stroke="#f9fbfb" stroke-width="13"><path d="M231 180h80 M577 180h72M170 415v67 M710 228v67"/></g>
+<g stroke="#317f9e" stroke-width="3.4"><path d="M231 180h80 M577 180h72M170 415v67 M710 228v67"/></g>
+<g stroke="#4a91af" stroke-width="1.2"><path d="M231 174h80M577 174h72M164 415v67M716 228v67"/></g>
+<!-- Material/program furniture is deliberately subtle; the plan remains legible. -->
+<g fill="none" stroke="#abc1cd" stroke-width="1.8"><rect x="202" y="232" width="92" height="49"/><rect x="212" y="242" width="73" height="29"/><rect x="389" y="222" width="88" height="57"/><rect x="554" y="445" width="108" height="44"/><rect x="210" y="408" width="81" height="70"/><path d="M229 419h42m-42 16h42M393 440h79m-79 14h61"/></g>
+<!-- room annotations are drawing data, not graphic overlays -->
+<g font-family="Arial,Helvetica,sans-serif" fill="#5d8497" letter-spacing="1.7" font-size="11" font-weight="700" text-anchor="middle"><text x="260" y="323">101</text><text x="442" y="324">102</text><text x="620" y="323">103</text><text x="261" y="506">104</text><text x="440" y="507">105</text><text x="620" y="512">106</text></g>
+<!-- Datum and physically located horizontal dimensions. -->
+<g stroke="#d38337" stroke-width="1.6" fill="none" stroke-linecap="square">
+ <path d="M170 179V92 M710 179V92M170 102H710"/><path d="m165 107 10-10M705 107l10-10"/>
+ <path d="M170 543v38 M350 543v38M530 543v38M710 543v38 M170 570H710"/><path d="m165 575 10-10 M345 575l10-10M525 575l10-10M705 575l10-10"/>
+ <path d="M171 180H104 M171 540H104M116 180V540"/><path d="m111 185 10-10m-10 370 10-10"/>
+</g>
+<g fill="#ba692d" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" text-anchor="middle"><text x="440" y="91">36'-0&quot;</text><text x="260" y="594">12'-0&quot;</text><text x="440" y="594">12'-0&quot;</text><text x="620" y="594">12'-0&quot;</text><text transform="rotate(-90 98 360)" x="98" y="360">24'-0&quot;</text></g>
+<g font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#537c94"><text x="62" y="122" letter-spacing="2" font-weight="700">A1.01</text><text x="63" y="138" font-size="9">FLOOR PLAN</text><text x="740" y="568" font-size="10">N</text><path d="M744 535l-7 23h14z" stroke="#477993" fill="#477993"/></g>
+</svg>

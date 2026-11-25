@@ -1,0 +1,156 @@
+/* US Estimating — Shared typography roles for inner pages.
+ * Import after breadcrumb-alignment.css and directory-hero-refinement.css.
+ * Keep the homepage's intentionally larger campaign typography untouched.
+ * Existing route-specific layouts, artwork, and section spacing are preserved.
+ */
+:root {
+  --us-type-hero: clamp(2.5rem, 3.9vw, 3.75rem); /* 40–60px */
+  --us-type-section: clamp(1.875rem, 2.65vw, 2.5rem); /* 30–40px */
+  --us-type-card: 1.125rem; /* 18px */
+  --us-type-hero-copy: 1.0625rem; /* 17px */
+  --us-type-body: 1rem; /* 16px */
+  --us-type-compact: .9375rem; /* 15px */
+  --us-type-breadcrumb: .875rem; /* 14px */
+  --us-type-label: .75rem; /* 12px */
+}
+
+/* Use the site's existing sans face. Do not introduce font requests or weights. */
+:is(.route-projects, .route-trades, .route-services, .route-trade-detail,
+    .route-about, .route-contact, .route-quote, .route-request-quote,
+    .route-service-construction-cost-estimating, .route-service-quantity-takeoff,
+    .route-service-construction-scheduling, .route-service-construction-planning) {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+/* Level 1: Page titles. The four service details, trade details and directories
+ * share a scale; the homepage hero deliberately uses a different scale. */
+.route-projects .pv6-intro h1,
+.route-trades .tv6-hero h1,
+.route-services .shero h1,
+.route-trade-detail #trade-detail h1,
+.route-about .intro h1,
+.route-contact .inner-hero h1,
+.route-quote .inner-hero h1,
+.route-request-quote .inner-hero h1,
+:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
+    .route-service-construction-scheduling, .route-service-construction-planning)
+  .editorial-hero .editorial-copy h1 {
+  font-size: var(--us-type-hero) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.034em !important;
+  font-weight: 850;
+  text-wrap: balance;
+}
+
+/* Level 2: Section titles, including the directory's semantic h3 section
+ * label. These are intentionally smaller than page titles. */
+.route-projects .pv6-page section h2,
+.route-trades .tv12-bar h2,
+.route-trades .tv12-section-heading h3,
+.route-services :is(.s-section-head, .trade-teaser, .service-close) h2,
+.route-trade-detail #trade-detail section h2,
+.route-about section h2,
+.route-contact section h2,
+.route-quote section h2,
+.route-request-quote section h2,
+:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
+    .route-service-construction-scheduling, .route-service-construction-planning)
+  :is(.service-explainer, .service-process, .related-areas) h2 {
+  font-size: var(--us-type-section) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.028em !important;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+/* Level 3: Lists, editorial card titles, service steps and trade scope items. */
+.route-trades .tv12-card-title,
+.route-trade-detail #trade-detail section h3,
+.route-trade-detail #trade-detail #related-trades a strong,
+.route-services :is(.service-path-item strong, .cap-row h3),
+:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
+    .route-service-construction-scheduling, .route-service-construction-planning)
+  .service-step-grid h3 {
+  font-size: var(--us-type-card) !important;
+  line-height: 1.32 !important;
+  letter-spacing: -.012em;
+  font-weight: 760;
+}
+
+/* Leads: the introductory paragraph directly supporting the primary h1. */
+.route-projects .pv6-intro p,
+.route-trades .tv6-hero .tv6-hero-copy > p,
+.route-services .shero .shero-copy > p,
+.route-trade-detail #trade-detail section[aria-labelledby="trade-detail-title"] p,
+.route-contact .inner-hero > .container > p,
+.route-quote .inner-hero > .container > p,
+.route-request-quote .inner-hero > .container > p,
+:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
+    .route-service-construction-scheduling, .route-service-construction-planning)
+  .editorial-hero .editorial-copy > p {
+  font-size: var(--us-type-hero-copy) !important;
+  line-height: 1.63 !important;
+  text-wrap: pretty;
+}
+
+/* Regular readable text in informational sections. Avoid changing nav,
+ * buttons, micro-labels or the compact descriptions inside cards. */
+.route-trades :is(.tv12-bar, .tv12-section-heading) p,
+.route-services :is(.s-section-head, .trade-teaser-layout, .service-close-panel) p,
+.route-trade-detail #trade-detail :is(#trade-scope, #trade-deliverables, #related-trades) p,
+.route-trade-detail #trade-detail #trade-deliverables li,
+:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
+    .route-service-construction-scheduling, .route-service-construction-planning)
+  :is(.service-explainer, .service-process, .related-areas) p {
+  font-size: var(--us-type-body) !important;
+  line-height: 1.65 !important;
+  text-wrap: pretty;
+}
+
+/* Dense card descriptions are a secondary role, but must be consistent. */
+.route-trades .tv12-card-detail,
+.route-trade-detail #trade-detail #trade-scope h3 + p,
+.route-trade-detail #trade-detail #related-trades a span span,
+.route-services .cap-row p,
+.route-services .service-path-item small,
+:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
+    .route-service-construction-scheduling, .route-service-construction-planning)
+  .service-step-grid article p {
+  font-size: var(--us-type-compact) !important;
+  line-height: 1.55 !important;
+}
+
+/* Breadcrumbs are navigational metadata, NOT ordinary body paragraphs. */
+.route-projects .pv6-breadcrumb,
+.route-trades .tv12-page .tv12-breadcrumbs,
+.route-services .shero .design-breadcrumb,
+.route-trade-detail #trade-detail nav[aria-label="Breadcrumb"],
+:is(.route-about, .route-contact, .route-quote, .route-request-quote,
+    .route-service-construction-cost-estimating, .route-service-quantity-takeoff,
+    .route-service-construction-scheduling, .route-service-construction-planning)
+  .design-breadcrumb {
+  font-size: var(--us-type-breadcrumb) !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Micro-headings are a true small-text role. Keep content such as route count
+ * or measurement labels consistent without inflating it to body copy size. */
+.route-trades .tv6-kicker,
+.route-services .shero-marker,
+.route-services .s-meta,
+:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
+    .route-service-construction-scheduling, .route-service-construction-planning)
+  :is(.eyebrow, .small-eyebrow) {
+  font-size: var(--us-type-label) !important;
+  line-height: 1.4 !important;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --us-type-hero: clamp(2.2rem, 8.8vw, 2.7rem); /* 35–43px */
+    --us-type-section: clamp(1.625rem, 6vw, 1.875rem); /* 26–30px */
+    --us-type-hero-copy: 1rem; /* 16px */
+    --us-type-breadcrumb: .8125rem; /* 13px */
+  }
+}

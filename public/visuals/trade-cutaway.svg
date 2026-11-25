@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" role="img" aria-label="Construction building section illustrating structure, envelope, interiors and mechanical systems">
+<defs><pattern id="gr" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="#c7dbeb" fill="none" stroke-width=".8"/></pattern><pattern id="b" width="21" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H21M0 12H21M10 0V12M0 6H10M21 6H10" stroke="#8a9eae" stroke-width=".7" fill="none"/></pattern></defs>
+<rect width="840" height="560" fill="#f9fbfb"/><rect width="840" height="560" fill="url(#gr)"/>
+<rect x="25" y="26" width="790" height="508" fill="none" stroke="#a6c6d9" stroke-width="1.4"/>
+<text x="44" y="57" fill="#1d4865" font-family="Arial" font-size="15" font-weight="bold">SECTION A—A</text><text x="44" y="76" fill="#567d96" font-family="Arial" font-size="10" letter-spacing="2">BUILDING SYSTEMS / TAKEOFF REFERENCE</text>
+<path d="M123 447H683V467H123Z" fill="#adb9c1" stroke="#384f60" stroke-width="2"/><path d="M158 468h485l-30 35H183z" fill="#e8e1d5" stroke="#8294a0" stroke-width="2"/>
+<path d="M160 447V195H648V447" fill="none" stroke="#536a7b" stroke-width="15"/>
+<path d="M160 195 400 98 648 195" fill="none" stroke="#435c70" stroke-width="15" stroke-linejoin="miter"/>
+<path d="M162 208 400 112 646 208Z" fill="#d3d5d2" stroke="#455d6f" stroke-width="2"/><path d="M180 212H629V445H180Z" fill="#fff" opacity=".83"/>
+<path d="M335 212V445M491 212V445M180 317H630" stroke="#5c717d" stroke-width="11"/>
+<rect x="350" y="235" width="123" height="65" fill="#b6dbe8" stroke="#395b70" stroke-width="5"/><path d="M412 235V300" stroke="#49697c" stroke-width="3"/>
+<path d="M180 210h154v105H180z" fill="url(#b)" opacity=".65"/><path d="M195 337H320V445H195z" fill="#e2c79a" stroke="#5f6a6b" stroke-width="2"/><path d="M197 360H320M197 390H320M197 420H320" stroke="#c08e50" stroke-width="3"/>
+<path d="M500 235H620V290H500z" fill="#dce4e7" stroke="#5b6f79" stroke-width="3"/><path d="M500 252H620M530 235V290M562 235V290M592 235V290" stroke="#7b98a7" stroke-width="1"/>
+<path d="M505 326h98v65h-98z" fill="#fcdf88" stroke="#b8872d" stroke-width="2"/><path d="M514 334h80v49h-80z" fill="none" stroke="#b8872d" stroke-width="1.4"/>
+<path d="M508 414H615" fill="none" stroke="#d47b41" stroke-width="9"/><path d="M549 414v-66" fill="none" stroke="#d47b41" stroke-width="7"/><circle cx="549" cy="348" r="9" fill="#fff" stroke="#cf7d3b" stroke-width="3"/>
+<g stroke="#355d7b" stroke-width="1.6" fill="none"><path d="M400 93V50H696"/><path d="M645 210H754"/><path d="M615 414H754"/><path d="M320 374H80"/><path d="M182 465H80"/></g>
+<g font-family="Arial" fill="#163c5b" font-size="13" font-weight="bold"><text x="696" y="43" text-anchor="end">01  ROOF ASSEMBLY</text><text x="750" y="204" text-anchor="end">02  ENVELOPE</text><text x="750" y="408" text-anchor="end">03  MEP</text><text x="74" y="368">04  FINISHES</text><text x="74" y="459">05  STRUCTURE</text></g>
+<rect x="400" y="486" width="397" height="32" fill="#fff" stroke="#bbd0de"/><text x="411" y="506" fill="#476f8a" font-size="11" font-family="Arial" letter-spacing="1">CLASSIFY BY SYSTEM  •  MEASURE BY TRADE</text>
+</svg>
