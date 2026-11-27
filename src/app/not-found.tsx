@@ -50,7 +50,7 @@ export default function NotFound() {
             >
               <Link
                 href="/"
-                className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#143c5a] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_25px_-18px_rgba(20,60,90,0.8)] transition-[background-color,transform] duration-200 hover:bg-[#245c7c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c7c] min-[420px]:w-auto"
+                data-ui-press="button" className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#143c5a] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_25px_-18px_rgba(20,60,90,0.8)] transition-[background-color,transform,scale] duration-200 hover:bg-[#245c7c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c7c] min-[420px]:w-auto"
               >
                 <ArrowLeft
                   aria-hidden="true"
@@ -61,7 +61,7 @@ export default function NotFound() {
 
               <Link
                 href="/work-samples"
-                className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-[#b7cbd7] bg-white/80 px-6 py-3 text-sm font-bold text-[#173b57] transition-[border-color,background-color] duration-200 hover:border-[#739db4] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c7c] min-[420px]:w-auto"
+                data-ui-press="button" className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-[#b7cbd7] bg-white/80 px-6 py-3 text-sm font-bold text-[#173b57] transition-[border-color,background-color,scale] duration-200 hover:border-[#739db4] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c7c] min-[420px]:w-auto"
               >
                 View work samples
                 <ArrowUpRight

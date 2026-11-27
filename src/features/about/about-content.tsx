@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- This technical plan is an SVG and should not be rasterized. */
 import Link from "next/link";
 import {
+  ArrowRight,
   Check,
   CircleCheck,
   FileSpreadsheet,
@@ -300,21 +301,12 @@ export default function AboutContent() {
                 </p>
               </div>
               <Link
-                className={"button button-primary"}
+                className={"button button-primary"} data-ui-press="button"
                 href={"/work-samples"}
                 prefetch={false}
               >
                 {"View Work Samples\n              "}
-                <svg
-                  aria-hidden={"true"}
-                  className={"arrow-ico"}
-                  fill={"none"}
-                  stroke={"currentColor"}
-                  strokeWidth={"2"}
-                  viewBox={"0 0 24 24"}
-                >
-                  <path d={"M4 12h16m-7-7 7 7-7 7"}></path>
-                </svg>
+                <ArrowRight className="arrow-ico" size={18} strokeWidth={1.8} aria-hidden="true" />
               </Link>
             </div>
           </div>

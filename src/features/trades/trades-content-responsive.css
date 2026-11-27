@@ -139,7 +139,7 @@
   white-space: nowrap;
   cursor: pointer;
   scroll-snap-align: start;
-  transition: background .17s, border-color .17s, color .17s;
+  transition: background .17s, border-color .17s, color .17s, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 .tv12-page .tv12-tab svg { flex: none; }
 .tv12-page .tv12-tab.is-active {
@@ -220,7 +220,7 @@
   background: #fff;
   text-decoration: none;
   isolation: isolate;
-  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 .tv12-page .tv12-card-media {
   position: relative;
@@ -362,7 +362,7 @@
   background: #155071;
   font-weight: 730;
   text-decoration: none;
-  transition: background .17s, transform .17s;
+  transition: background .17s, transform .17s, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 @media (hover:hover) and (pointer:fine) {
   .tv12-page .tv12-bottom a:hover { background: #0e405e; transform: translateY(-1px); }

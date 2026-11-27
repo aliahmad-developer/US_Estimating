@@ -51,7 +51,7 @@ export default function WorkSamplesPage() {
           </div>
         </header>
         <WorkSamplesViewer />
-        <section className="ws-closing"><div className="ws-wrap ws-closing-inner"><div><p className="ws-eyebrow">LET’S REVIEW YOUR SCOPE</p><h2>Need an estimate for your project?</h2><p>Send your drawings and requirements to request a tailored proposal.</p></div><Link href="/request-quote" prefetch={false}>Request a Quote <ArrowUpRight size={18} aria-hidden="true"/></Link></div></section>
+        <section className="ws-closing"><div className="ws-wrap ws-closing-inner"><div><p className="ws-eyebrow">LET’S REVIEW YOUR SCOPE</p><h2>Need an estimate for your project?</h2><p>Send your drawings and requirements to request a tailored proposal.</p></div><Link href="/request-quote" prefetch={false} data-ui-press="button">Request a Quote <ArrowUpRight size={18} aria-hidden="true"/></Link></div></section>
       </main>
     </PageShell>
   );

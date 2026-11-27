@@ -133,7 +133,7 @@ export default async function TradeDetailPage({ params }: Props) {
             </div>
             <div className={styles.relatedGrid}>
               {related.map((item) => (
-                <Link key={item.slug} href={tradeHref(item)} prefetch={false} className={styles.relatedCard}>
+                <Link key={item.slug} href={tradeHref(item)} prefetch={false} className={styles.relatedCard} data-ui-press="card">
                   <span className={styles.relatedVisual}>
                     <ImageLoadingPlaceholder />
                     <Image

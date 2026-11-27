@@ -28,12 +28,12 @@ export default function HomeContent() {
               </p>
               <div className={"hero-actions"}>
                 <Link
-                  className={"button button-primary hero-primary"}
+                  className={"button button-primary hero-primary"} data-ui-press="button"
                   href={"/request-quote"}
                   prefetch={false}
                 >
                   {"Start with a quote "}
-                  <span aria-hidden={"true"}></span>
+                  <ArrowRight className="arrow-ico" size={18} strokeWidth={1.8} aria-hidden="true" />
                 </Link>
                 <Link
                   className={"hero-text-link"}
@@ -41,15 +41,7 @@ export default function HomeContent() {
                   prefetch={false}
                 >
                   {"View Work Samples\n                "}
-                  <svg
-                    className={"arrow-ico"}
-                    fill={"none"}
-                    stroke={"currentColor"}
-                    strokeWidth={"2"}
-                    viewBox={"0 0 24 24"}
-                  >
-                    <path d={"M4 12h16m-7-7 7 7-7 7"}></path>
-                  </svg>
+                  <ArrowRight className="arrow-ico" size={18} strokeWidth={1.8} aria-hidden="true" />
                 </Link>
               </div>
               <div className={"hero-aside"}>
@@ -214,7 +206,7 @@ export default function HomeContent() {
                 <div className={"story-permanent-action"}>
                   <Link href={"/work-samples"} prefetch={false}>
                     {"Explore document examples "}
-                    <span aria-hidden={"true"}></span>
+                    <span aria-hidden="true" className="site-inline-icon site-action-icon"><ArrowRight size={16} strokeWidth={1.8} /></span>
                   </Link>
                 </div>
               </div>
@@ -341,7 +333,7 @@ export default function HomeContent() {
                 prefetch={false}
               >
                 {"View document examples "}
-                <span aria-hidden={"true"}></span>
+                <span aria-hidden="true" className="site-inline-icon site-action-icon"><ArrowRight size={16} strokeWidth={1.8} /></span>
               </Link>
             </div>
           </div>
@@ -442,7 +434,7 @@ export default function HomeContent() {
             <div className={"sample-foot"}>
               <Link href={"/work-samples"} prefetch={false}>
                 {"View the sample library "}
-                <span aria-hidden={"true"}></span>
+                <span aria-hidden="true" className="site-inline-icon site-action-icon"><ArrowRight size={16} strokeWidth={1.8} /></span>
               </Link>
             </div>
           </div>
@@ -552,20 +544,12 @@ export default function HomeContent() {
                 </p>
               </div>
               <Link
-                className={"button button-primary"}
+                className={"button button-primary"} data-ui-press="button"
                 href={"/request-quote"}
                 prefetch={false}
               >
                 {"Send Project Details\n              "}
-                <svg
-                  className={"arrow-ico"}
-                  fill={"none"}
-                  stroke={"currentColor"}
-                  strokeWidth={"2"}
-                  viewBox={"0 0 24 24"}
-                >
-                  <path d={"M4 12h16m-7-7 7 7-7 7"}></path>
-                </svg>
+                <ArrowRight className="arrow-ico" size={18} strokeWidth={1.8} aria-hidden="true" />
               </Link>
             </div>
           </div>

@@ -77,7 +77,7 @@
   border-radius: 13px;
   color: var(--td-ink);
   background: #fff;
-  transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 .relatedCard:hover, .relatedCard:focus-visible {
   background: #f8fbfd;

@@ -212,7 +212,7 @@ export default function ServiceShowcaseCarousel() {
                   <p>Typical deliverables</p>
                   <ul>{service.outputs.map((item) => <li key={item}>{item}</li>)}</ul>
                 </div>
-                <Link href={`/services/${service.slug}`} className="sov-slide-link" prefetch={false}>
+                <Link href={`/services/${service.slug}`} className="sov-slide-link" data-ui-press="button" prefetch={false}>
                   {service.action} <ArrowUpRight size={19} aria-hidden="true" />
                 </Link>
               </div>
@@ -233,7 +233,7 @@ export default function ServiceShowcaseCarousel() {
         </div>
       </div>
       <div className="sov-carousel-controls" aria-label="Carousel navigation">
-        <button type="button" className="sov-carousel-arrow" aria-label="Previous service" onClick={() => step(-1)}>
+        <button type="button" className="sov-carousel-arrow" data-ui-press="button" aria-label="Previous service" onClick={() => step(-1)}>
           <ChevronLeft size={20} aria-hidden="true" />
         </button>
         <div className="sov-carousel-dots" role="group" aria-label="Select a service">
@@ -243,12 +243,12 @@ export default function ServiceShowcaseCarousel() {
               key={service.slug}
               aria-label={`Show ${service.title} (${index + 1} of ${services.length})`}
               aria-current={active === index ? "step" : undefined}
-              className={`sov-carousel-dot${active === index ? " is-active" : ""}`}
+              className={`sov-carousel-dot${active === index ? " is-active" : ""}`} data-ui-press="button"
               onClick={() => select(index)}
             ><span aria-hidden="true" /></button>
           ))}
         </div>
-        <button type="button" className="sov-carousel-arrow" aria-label="Next service" onClick={() => step(1)}>
+        <button type="button" className="sov-carousel-arrow" data-ui-press="button" aria-label="Next service" onClick={() => step(1)}>
           <ChevronRight size={20} aria-hidden="true" />
         </button>
       </div>

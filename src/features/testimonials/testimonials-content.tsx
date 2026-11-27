@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 
@@ -98,22 +99,8 @@ const accounts: readonly ClientAccount[] = [
 const pad = (value: number) => String(value).padStart(2, "0");
 
 function ArrowIcon({ direction = "right" }: { direction?: "left" | "right" }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="23"
-      height="23"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={direction === "left" ? "utr-arrow-left" : undefined}
-    >
-      <path d="M4 12h16M13 5l7 7-7 7" />
-    </svg>
-  );
+  const Icon = direction === "left" ? ArrowLeft : ArrowRight;
+  return <Icon size={23} strokeWidth={1.8} aria-hidden="true" />;
 }
 
 export default function TestimonialsContent() {
@@ -278,10 +265,10 @@ export default function TestimonialsContent() {
               </div>
               <p className="utr-gesture-hint">Swipe, drag, or use the arrows</p>
               <div className="utr-nav-buttons">
-                <button type="button" onClick={() => move(-1)} aria-label="Previous client account">
+                <button type="button" data-ui-press="button" onClick={() => move(-1)} aria-label="Previous client account">
                   <ArrowIcon direction="left" />
                 </button>
-                <button type="button" onClick={() => move(1)} aria-label="Next client account">
+                <button type="button" data-ui-press="button" onClick={() => move(1)} aria-label="Next client account">
                   <ArrowIcon />
                 </button>
               </div>
@@ -302,7 +289,7 @@ export default function TestimonialsContent() {
               <p>Send us your project details and documents. We’ll review the scope and prepare a proposal for your approval.</p>
             </div>
             <div className="utr-cta-links">
-              <Link href="/request-quote" prefetch={false} className="utr-cta-button">
+              <Link href="/request-quote" prefetch={false} className="utr-cta-button" data-ui-press="button">
                 Request a project quote <ArrowIcon />
               </Link>
               <Link href="/contact" prefetch={false} className="utr-cta-textlink">

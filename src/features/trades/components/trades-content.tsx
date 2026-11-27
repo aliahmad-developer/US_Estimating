@@ -170,7 +170,7 @@ export default function TradesContent() {
                 enterKeyHint="search"
               />
               {query.length > 0 && (
-                <button className="tv12-search-clear" type="button" onClick={() => setQuery('')} aria-label="Clear trade search">
+                <button className="tv12-search-clear" data-ui-press="button" type="button" onClick={() => setQuery('')} aria-label="Clear trade search">
                   <X size={19} aria-hidden="true" />
                 </button>
               )}
@@ -186,7 +186,7 @@ export default function TradesContent() {
                   return (
                     <button
                       type="button"
-                      className={`tv12-tab ${active ? 'is-active' : ''}`}
+                      className={`tv12-tab ${active ? 'is-active' : ''}`} data-ui-press="button"
                       key={item.id}
                       aria-pressed={active}
                       aria-label={item.label}
@@ -226,7 +226,7 @@ export default function TradesContent() {
               <Link
                 key={trade.slug}
                 href={tradeHref(trade)}
-                className="tv12-card"
+                className="tv12-card" data-ui-press="card"
                 aria-labelledby={`trade-title-${trade.slug}`}
                 aria-describedby={`trade-scope-${trade.slug}`}
               >
@@ -235,7 +235,7 @@ export default function TradesContent() {
                   {searching && <span className="tv12-card-category">{groupNames.get(trade.group)}</span>}
                   <span className="tv12-title-row">
                     <strong className="tv12-card-title" id={`trade-title-${trade.slug}`}>{trade.name}</strong>
-                    <span className="tv12-card-arrow" data-hint="View scope"><ArrowUpRight size={18} strokeWidth={2.1} aria-hidden="true" /></span>
+                    <span className="tv12-card-arrow" data-hint="View scope"><ArrowUpRight size={18} strokeWidth={1.8} aria-hidden="true" /></span>
                   </span>
                   <span className="tv12-card-detail" id={`trade-scope-${trade.slug}`}>{getTradeScopeSummary(trade.slug, trade.detail)}</span>
                 </span>
@@ -246,7 +246,7 @@ export default function TradesContent() {
                 <Search aria-hidden="true" size={24} />
                 <strong>No trades match this search.</strong>
                 <p>Try a material or system, such as rebar, glazing, or HVAC.</p>
-                <button type="button" onClick={() => setQuery('')}>Clear search</button>
+                <button type="button" data-ui-press="button" onClick={() => setQuery('')}>Clear search</button>
               </div>
             )}
           </div>
@@ -256,7 +256,7 @@ export default function TradesContent() {
               <strong>Estimating more than one trade?</strong>
               <p>Share your drawings and scope so we can review the takeoff requirements together.</p>
             </div>
-            <Link href="/request-quote">Request a quote <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link href="/request-quote" data-ui-press="button">Request a quote <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>

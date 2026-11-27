@@ -75,7 +75,7 @@
   font-size: 12px;
   font-weight: 650;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 .copy svg { flex: none; }
 .copy:hover { background: #edf4f8; }

@@ -182,7 +182,7 @@ function TabStrip({ active, onChange, idPrefix }: { active: Sheet; onChange: (sh
   return (
     <div className="ws-sheet-tabs" role="tablist" aria-label="Worksheet tabs">
       {sheets.map(({ key, label }, index) => (
-        <button key={key} type="button" role="tab" id={`${idPrefix}-${key}-tab`} aria-controls={`${idPrefix}-panel`} aria-selected={active === key} tabIndex={active === key ? 0 : -1} onClick={() => onChange(key)} onKeyDown={(event) => onTabKeyDown(event, index)}>{label}</button>
+        <button data-ui-press="button" key={key} type="button" role="tab" id={`${idPrefix}-${key}-tab`} aria-controls={`${idPrefix}-panel`} aria-selected={active === key} tabIndex={active === key ? 0 : -1} onClick={() => onChange(key)} onKeyDown={(event) => onTabKeyDown(event, index)}>{label}</button>
       ))}
     </div>
   );
@@ -290,15 +290,15 @@ export default function WorkSamplesViewer() {
             <aside className="ws-library" aria-label="Sample library">
               <div className="ws-library-heading"><h3>Select a sample</h3><p>Browse available examples</p></div>
               <div className="ws-category-filters" aria-label="Sample categories">
-                <button type="button" aria-pressed={group === "general"} onClick={() => setGroup("general")}>General</button>
-                <button type="button" aria-pressed={group === "division"} onClick={() => setGroup("division")}>Divisions</button>
+                <button data-ui-press="button" type="button" aria-pressed={group === "general"} onClick={() => setGroup("general")}>General</button>
+                <button data-ui-press="button" type="button" aria-pressed={group === "division"} onClick={() => setGroup("division")}>Divisions</button>
               </div>
               <div className="ws-search"><Search size={17} aria-hidden="true"/><label className="ws-sr-only" htmlFor="ws-search-input">Find a sample</label><input id="ws-search-input" type="search" placeholder="Find a sample" value={query} onChange={(event) => setQuery(event.target.value)} autoComplete="off"/></div>
               <div className="ws-list-meta" aria-live="polite">{visibleSamples.length} {visibleSamples.length === 1 ? "sample" : "samples"} available</div>
               <div className="ws-library-list" aria-label="Available work samples">
                 {visibleSamples.length === 0 && <p className="ws-empty">No matching examples. Try another search.</p>}
                 {visibleSamples.map((sample) => (
-                  <button className="ws-library-item" key={sample.id} aria-pressed={sample.id === sampleId} type="button" onClick={() => selectSample(sample.id)}>
+                  <button data-ui-press="button" className="ws-library-item" key={sample.id} aria-pressed={sample.id === sampleId} type="button" onClick={() => selectSample(sample.id)}>
                     <span className="ws-library-item-icon"><FileSpreadsheet size={19} aria-hidden="true"/></span>
                     <span><strong>{sample.title}</strong><small>{sample.description}</small></span>
                     <ChevronRight size={15} className="ws-library-arrow" aria-hidden="true"/>
@@ -310,8 +310,8 @@ export default function WorkSamplesViewer() {
             <section className="ws-viewer" aria-label="Selected worksheet">
               <div className="ws-viewer-heading"><div><p className="ws-viewer-kicker">{current.group === "general" ? "GENERAL ESTIMATE" : "CONSTRUCTION DIVISION"}</p><h3>{current.title}</h3><p>{current.description}</p></div><span className="ws-read-only">READ-ONLY PREVIEW</span></div>
               <div className="ws-viewer-toolbar">
-                <div className="ws-file-label"><span className="ws-file-icon">X</span><div><strong>{current.id}.xlsx</strong><small>Example workbook · not a client file</small></div></div>
-                <div className="ws-actions"><button type="button" title="Zoom out" aria-label="Zoom out" disabled={zoomIndex === 0} onClick={() => setZoomIndex((value) => Math.max(0, value - 1))}><Minus size={15}/></button><span className="ws-zoom-label">{Math.round(zoom * 100)}%</span><button type="button" title="Zoom in" aria-label="Zoom in" disabled={zoomIndex === zoomValues.length - 1} onClick={() => setZoomIndex((value) => Math.min(zoomValues.length - 1, value + 1))}><Plus size={15}/></button><button ref={openButtonRef} className="ws-fullscreen-button" type="button" onClick={openDialog}><Maximize2 size={15} aria-hidden="true"/><span>Expand</span></button></div>
+                <div className="ws-file-label"><span className="ws-file-icon"><FileSpreadsheet size={19} strokeWidth={1.8} aria-hidden="true" /></span><div><strong>{current.id}.xlsx</strong><small>Example workbook · not a client file</small></div></div>
+                <div className="ws-actions"><button data-ui-press="button" type="button" title="Zoom out" aria-label="Zoom out" disabled={zoomIndex === 0} onClick={() => setZoomIndex((value) => Math.max(0, value - 1))}><Minus size={15} strokeWidth={1.8} aria-hidden="true"/></button><span className="ws-zoom-label">{Math.round(zoom * 100)}%</span><button data-ui-press="button" type="button" title="Zoom in" aria-label="Zoom in" disabled={zoomIndex === zoomValues.length - 1} onClick={() => setZoomIndex((value) => Math.min(zoomValues.length - 1, value + 1))}><Plus size={15} strokeWidth={1.8} aria-hidden="true"/></button><button data-ui-press="button" ref={openButtonRef} className="ws-fullscreen-button" type="button" onClick={openDialog}><Maximize2 size={15} aria-hidden="true"/><span>Expand</span></button></div>
               </div>
               <div className="ws-content-panel" role="tabpanel" id="ws-inline-panel" aria-labelledby={`ws-inline-${sheet}-tab`}><SheetTable sample={current} sheet={sheet} zoom={zoom}/></div>
               <TabStrip active={sheet} onChange={setSheet} idPrefix="ws-inline"/>
@@ -326,7 +326,7 @@ export default function WorkSamplesViewer() {
         onCancel={(event) => { event.preventDefault(); closeDialog(); }}
         onClose={handleDialogClose}
         onClick={(event) => { if (event.target === event.currentTarget) closeDialog(); }}>
-        <div className="ws-dialog-layout"><div className="ws-dialog-header"><div><h2 id="ws-dialog-title">{current.title}</h2><p>Expanded read-only worksheet</p></div><button type="button" onClick={closeDialog} aria-label="Close expanded worksheet"><X size={19} aria-hidden="true"/><span>Close</span></button></div>{isExpanded && <div className="ws-dialog-viewer"><div className="ws-content-panel" role="tabpanel" id="ws-expanded-panel" aria-labelledby={`ws-expanded-${sheet}-tab`}><SheetTable sample={current} sheet={sheet} zoom={zoom}/></div><TabStrip active={sheet} onChange={setSheet} idPrefix="ws-expanded"/></div>}</div>
+        <div className="ws-dialog-layout"><div className="ws-dialog-header"><div><h2 id="ws-dialog-title">{current.title}</h2><p>Expanded read-only worksheet</p></div><button data-ui-press="button" type="button" onClick={closeDialog} aria-label="Close expanded worksheet"><X size={19} aria-hidden="true"/><span>Close</span></button></div>{isExpanded && <div className="ws-dialog-viewer"><div className="ws-content-panel" role="tabpanel" id="ws-expanded-panel" aria-labelledby={`ws-expanded-${sheet}-tab`}><SheetTable sample={current} sheet={sheet} zoom={zoom}/></div><TabStrip active={sheet} onChange={setSheet} idPrefix="ws-expanded"/></div>}</div>
       </dialog>
     </>
   );

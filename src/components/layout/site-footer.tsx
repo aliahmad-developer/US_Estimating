@@ -12,7 +12,7 @@ const links = [
 ] as const;
 
 const interactionClass =
-  "rounded-sm transition-colors duration-200 " +
+  "rounded-sm transition-colors duration-200 motion-reduce:transition-none active:text-[#a34d17] " +
   "hover:text-[#a34d17] hover:underline " +
   "hover:underline-offset-4 " +
   "focus-visible:outline-none focus-visible:ring-2 " +

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FileText, ShieldCheck } from "lucide-react";
 import QuoteForm from "@/features/inquiries/components/quote-form";
 
 export default function QuoteContent() {
@@ -22,9 +23,7 @@ export default function QuoteContent() {
           </p>
           <div className="quote-prep" aria-label="What you need to request a quote">
             <span className="quote-prep-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-                <path d="M8 3h8l4 4v14H4V3zM16 3v5h4M8 13h8M8 17h5" />
-              </svg>
+              <FileText size={20} strokeWidth={1.8} aria-hidden="true" />
             </span>
             <div>
               <strong>Have your project information ready</strong>
@@ -49,10 +48,7 @@ export default function QuoteContent() {
               documents before quoting.
             </p>
             <div className="quote-context">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
+              <ShieldCheck size={18} strokeWidth={1.8} aria-hidden="true" />
               <span>
                 No work begins until you approve our proposal. For general
                 questions, <Link href="/contact" prefetch={false}>contact our team</Link>.

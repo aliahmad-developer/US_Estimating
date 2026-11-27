@@ -52,7 +52,7 @@
   text-align: center;
   cursor: pointer;
   box-shadow: none;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 .actions svg { display: block; flex: 0 0 16px; width: 16px; height: 16px; }
 .actions span { min-width: 0; overflow-wrap: anywhere; }

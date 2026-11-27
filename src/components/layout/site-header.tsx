@@ -202,10 +202,6 @@ export default function SiteHeader() {
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 xl:flex">
           <div ref={servicesGroup} className="global-services-group relative flex items-center"
             onPointerEnter={onServicesHover} onPointerLeave={onServicesLeave}
-            onFocusCapture={() => {
-              // Keyboard users can reach the same menu without requiring hover.
-              if (keyboardMode.current) setServicesOpen(true);
-            }}
             onBlurCapture={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setServicesOpen(false);
             }}>
@@ -215,41 +211,44 @@ export default function SiteHeader() {
               <Link href="/services" prefetch={false}
                 aria-current={pathname === "/services" ? "page" : undefined}
                 onClick={() => setServicesOpen(false)}
+                data-section-active={pathname.startsWith("/services/")}
                 className="global-nav-link">Services</Link>
               <button ref={servicesToggle} type="button" aria-label="Browse service pages"
                 aria-expanded={servicesOpen} aria-controls="global-services-dropdown"
-                onClick={() => setServicesOpen((value) => !value)}
+                onClick={() => setServicesOpen((value) => !value)} data-ui-press="button"
                 className="global-services-chevron grid h-11 w-7 shrink-0 place-items-center rounded-md border-0 bg-transparent p-0 text-[#245b85] transition-colors hover:text-[#a35320] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#245b85]">
                 <ChevronDown aria-hidden="true" size={15} className={servicesOpen ? "rotate-180 transition-transform duration-200" : "transition-transform duration-200"}/>
               </button>
             </div>
-            {servicesOpen && <div className="global-services-dropzone absolute left-0 top-full z-[95] w-[310px] pt-2">
+            <div className="global-services-dropzone absolute left-0 top-full z-[95] w-[310px] pt-2"
+              data-open={servicesOpen} aria-hidden={!servicesOpen} inert={!servicesOpen}>
               <div id="global-services-dropdown" className="overflow-hidden rounded-xl border border-[#dae6ec] bg-white p-2 shadow-[0_22px_60px_rgba(12,42,67,.16)]">
                 <div className="px-3 pb-2 pt-2 text-[10px] font-bold uppercase tracking-[.13em] text-[#617e92]">Professional services</div>
                 {services.map(([label, href, brief]) => <Link key={href} href={href} prefetch={false}
                   aria-current={pathname === href ? "page" : undefined}
                   onClick={() => setServicesOpen(false)}
-                  className="global-service-option flex items-center rounded-lg px-3 py-2 text-[13px] font-semibold text-[#244960] transition-colors hover:bg-[#eff6fa]"><span><strong>{label}</strong><small>{brief}</small></span></Link>)}
+                  data-ui-press="card" className="global-service-option flex items-center rounded-lg px-3 py-2 text-[13px] font-semibold text-[#244960] transition-colors hover:bg-[#eff6fa]"><span><strong>{label}</strong><small>{brief}</small></span></Link>)}
                 <Link href="/services" prefetch={false} onClick={() => setServicesOpen(false)}
-                  className="global-service-option global-service-all mt-1 block rounded-lg bg-[#eff5f8] px-3 py-3 text-[12px] font-bold text-[#1b5177]">All services overview <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                  data-ui-press="card" className="global-service-option global-service-all mt-1 block rounded-lg bg-[#eff5f8] px-3 py-3 text-[12px] font-bold text-[#1b5177]">All services overview <ArrowUpRight size={15} aria-hidden="true" /></Link>
               </div>
-            </div>}
+            </div>
           </div>
           {links.map(([label, href]) => <Link key={href} href={href}
             prefetch={false}
             aria-current={pathname === href ? "page" : undefined}
+            data-section-active={pathname.startsWith(`${href}/`)}
             className="global-nav-link">{label}</Link>)}
         </nav>
         <div className="global-header-actions flex shrink-0 items-center gap-3">
           <Link ref={quoteAction} href="/request-quote" prefetch={false} aria-label="Get a Quote"
-            className="global-quote-cta inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#f3a150] px-4 text-[12px] font-extrabold text-[#183149] shadow-[0_8px_22px_rgba(219,126,46,.18)] transition-[transform,background-color] duration-200 hover:-translate-y-[1px] hover:bg-[#ffb46c] sm:px-5">
+            data-ui-press="button" className="global-quote-cta inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#f3a150] px-4 text-[12px] font-extrabold text-[#183149] shadow-[0_8px_22px_rgba(219,126,46,.18)] transition-[transform,background-color] duration-200 hover:-translate-y-[1px] hover:bg-[#ffb46c] sm:px-5">
             <span className="global-quote-label"><span className="global-quote-prefix">Get a </span>Quote</span>
             <ArrowUpRight className="global-quote-arrow" size={16} aria-hidden="true" />
           </Link>
           <button ref={menuButton} type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen} aria-controls="global-mobile-menu"
             onClick={() => setMenuOpen((value) => !value)}
-            className="grid size-11 place-items-center rounded-lg border border-[#d3e2eb] text-[#1b5177] xl:hidden">
+            data-ui-press="button" className="global-menu-toggle grid size-11 place-items-center rounded-lg border border-[#d3e2eb] text-[#1b5177] xl:hidden">
             {menuOpen ? <X size={21} aria-hidden="true"/> : <Menu size={21} aria-hidden="true"/>}
           </button>
         </div>
@@ -264,7 +263,7 @@ export default function SiteHeader() {
       className="global-mobile-menu fixed right-0 z-[80] bg-[#f8fbfd] xl:hidden">
       <nav className="global-mobile-inner" aria-label="Mobile navigation">
         <div className="global-mobile-services-group">
-          <Link href="/services" prefetch={false} className="global-mobile-services-overview"
+          <Link href="/services" prefetch={false} className="global-mobile-services-overview" data-section-active={pathname.startsWith("/services/")}
             aria-current={pathname === "/services" ? "page" : undefined}>
             <BriefcaseBusiness className="global-mobile-link-icon" size={19} strokeWidth={1.8} aria-hidden="true" />
             <span>Services</span>
@@ -277,6 +276,7 @@ export default function SiteHeader() {
           </div>
         </div>
         {links.map(([label, href, Icon]) => <Link className="global-mobile-link" key={href} href={href}
+          data-section-active={pathname.startsWith(`${href}/`)}
           aria-current={pathname === href ? "page" : undefined}
           prefetch={false}>
           <Icon className="global-mobile-link-icon" size={19} strokeWidth={1.8} aria-hidden="true" />

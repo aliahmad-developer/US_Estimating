@@ -38,10 +38,10 @@ export default function ProjectsContent() {
 
   return <main className="pv6-page" id="top">
     <div className="pv6-wrap">
-      <nav className="pv6-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={14}/><span aria-current="page">Projects</span></nav>
+      <nav className="pv6-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={14} strokeWidth={1.8} aria-hidden="true"/><span aria-current="page">Projects</span></nav>
       <header className="pv6-intro">
         <div><h1>Projects we&apos;re <em>proud to support.</em></h1><p>Buildings tell the story. Our estimating work helps make the decisions behind them clearer.</p></div>
-        <Link href="/request-quote" className="pv6-intro-link">Plan your next project <ArrowUpRight size={17}/></Link>
+        <Link href="/request-quote" className="pv6-intro-link">Plan your next project <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true"/></Link>
       </header>
 
       <section className="pv6-feature" aria-label="Featured project" onTouchStart={event => {touchStart.current = event.touches[0]?.clientX ?? null;}} onTouchEnd={event => {
@@ -65,15 +65,15 @@ export default function ProjectsContent() {
             <p className="pv6-headline">{project.headline}</p>
             <p className="pv6-narrative">{project.narrative}</p>
             <div className="pv6-value"><span>Construction value</span><strong>${project.projectValueMillions.toFixed(1)}<em>M</em></strong><small>USD · Construction value</small></div>
-            <div className="pv6-contribution"><span><ClipboardCheck size={17}/> OUR ESTIMATING CONTRIBUTION</span><p>{project.contribution}</p></div>
+            <div className="pv6-contribution"><span><ClipboardCheck size={17} strokeWidth={1.8} aria-hidden="true"/> OUR ESTIMATING CONTRIBUTION</span><p>{project.contribution}</p></div>
           </div>
           <div className="pv6-information-bottom">
             <div className="pv6-progress" aria-hidden="true">{portfolioRecords.map((item,i)=><span key={item.id} className={i===index?'is-current':''}/>)}</div>
-            <div className="pv6-controls"><button type="button" onClick={()=>move(-1)} aria-label="Previous project"><ArrowLeft size={20}/></button><button type="button" onClick={()=>move(1)} aria-label="Next project"><ArrowRight size={20}/></button></div>
+            <div className="pv6-controls"><button type="button" data-ui-press="button" onClick={()=>move(-1)} aria-label="Previous project"><ArrowLeft size={20} strokeWidth={1.8} aria-hidden="true"/></button><button type="button" data-ui-press="button" onClick={()=>move(1)} aria-label="Next project"><ArrowRight size={20} strokeWidth={1.8} aria-hidden="true"/></button></div>
           </div>
         </div>
       </section>
-      <div className="pv6-footnote"><Link href="/request-quote">Discuss a similar project <ArrowUpRight size={16}/></Link></div>
+      <div className="pv6-footnote"><Link href="/request-quote">Discuss a similar project <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true"/></Link></div>
       <span className="sr-only" role="status" aria-live="polite">{target !== index ? "Loading selected project." : `Project ${index+1}: ${project.title}`}</span>
     </div>
   </main>;

@@ -86,6 +86,7 @@ export default function InquiryErrorDialog({ result, onDismiss, onRetry }: Props
             ref={closeButton}
             type="button"
             className={retryable ? styles.secondary : styles.primary}
+            data-ui-press="button"
             onClick={onDismiss}
             aria-label={retryable ? "Back to form" : undefined}
           >
@@ -97,7 +98,7 @@ export default function InquiryErrorDialog({ result, onDismiss, onRetry }: Props
             <span>{retryable ? "Back" : status === 429 ? "Close" : "Review details"}</span>
           </button>
           {retryable && (
-            <button type="button" className={styles.primary} onClick={onRetry}>
+            <button type="button" className={styles.primary} data-ui-press="button" onClick={onRetry}>
               <RotateCw size={16} strokeWidth={1.8} aria-hidden="true" />
               <span>Try again</span>
             </button>

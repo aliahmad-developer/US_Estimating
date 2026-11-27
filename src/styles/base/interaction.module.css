@@ -3,8 +3,8 @@
 .action,
 :global(#contact-form) .action,
 :global(#quote-form) .action {
-  --interaction-duration: 180ms;
-  --interaction-ease: cubic-bezier(.2, .75, .25, 1);
+  --interaction-duration: var(--ui-feedback-duration, 180ms);
+  --interaction-ease: var(--ui-feedback-ease, cubic-bezier(.2, .75, .25, 1));
   display: inline-flex;
   align-items: center;
   justify-content: center;

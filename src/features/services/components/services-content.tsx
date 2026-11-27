@@ -2,7 +2,7 @@
    Semantic content and illustrations are preserved; forms and navigation are React components. */
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Calculator, ClipboardCheck, ClipboardList, Layers3, LineChart, Monitor, PencilRuler, ShieldCheck } from "lucide-react";
 import ServiceShowcaseCarousel from "@/features/services/components/service-showcase-carousel";
 import ImageLoadingPlaceholder from "@/components/ui/image-loading-placeholder";
 
@@ -96,24 +96,7 @@ export default function ServicesContent() {
             <div className={"cap-grid"}>
               <div className={"cap-row"}>
                 <span aria-hidden={"true"} className={"cap-icon"}>
-                  <svg
-                    aria-hidden={"true"}
-                    fill={"none"}
-                    stroke={"currentColor"}
-                    strokeLinecap={"round"}
-                    strokeLinejoin={"round"}
-                    strokeWidth={"1.65"}
-                    viewBox={"0 0 24 24"}
-                  >
-                    <rect
-                      height={"18"}
-                      rx={"2"}
-                      width={"16"}
-                      x={"4"}
-                      y={"3"}
-                    ></rect>
-                    <path d={"M8 8h8M8 12h8M8 16h3M14 16h2"}></path>
-                  </svg>
+                  <Calculator size={24} strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <h3>{"Budget Estimating"}</h3>
                 <p>
@@ -124,20 +107,7 @@ export default function ServicesContent() {
               </div>
               <div className={"cap-row"}>
                 <span aria-hidden={"true"} className={"cap-icon"}>
-                  <svg
-                    aria-hidden={"true"}
-                    fill={"none"}
-                    stroke={"currentColor"}
-                    strokeLinecap={"round"}
-                    strokeLinejoin={"round"}
-                    strokeWidth={"1.65"}
-                    viewBox={"0 0 24 24"}
-                  >
-                    <path d={"M4 19V5M4 19h16M7 15l4-5 3 2 5-6"}></path>
-                    <circle cx={"7"} cy={"15"} r={"1"}></circle>
-                    <circle cx={"11"} cy={"10"} r={"1"}></circle>
-                    <circle cx={"14"} cy={"12"} r={"1"}></circle>
-                  </svg>
+                  <LineChart size={24} strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <h3>{"Cost Controls"}</h3>
                 <p>
@@ -148,19 +118,7 @@ export default function ServicesContent() {
               </div>
               <div className={"cap-row"}>
                 <span aria-hidden={"true"} className={"cap-icon"}>
-                  <svg
-                    aria-hidden={"true"}
-                    fill={"none"}
-                    stroke={"currentColor"}
-                    strokeLinecap={"round"}
-                    strokeLinejoin={"round"}
-                    strokeWidth={"1.65"}
-                    viewBox={"0 0 24 24"}
-                  >
-                    <path
-                      d={"M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"}
-                    ></path>
-                  </svg>
+                  <Layers3 size={24} strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <h3>{"Value Engineering"}</h3>
                 <p>
@@ -171,19 +129,7 @@ export default function ServicesContent() {
               </div>
               <div className={"cap-row"}>
                 <span aria-hidden={"true"} className={"cap-icon"}>
-                  <svg
-                    aria-hidden={"true"}
-                    fill={"none"}
-                    stroke={"currentColor"}
-                    strokeLinecap={"round"}
-                    strokeLinejoin={"round"}
-                    strokeWidth={"1.65"}
-                    viewBox={"0 0 24 24"}
-                  >
-                    <path
-                      d={"M5 5h14v16H5zM9 3h6v4H9zM9 11h6M9 15h6M9 19h4"}
-                    ></path>
-                  </svg>
+                  <ClipboardList size={24} strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <h3>{"Construction Management"}</h3>
                 <p>
@@ -194,19 +140,7 @@ export default function ServicesContent() {
               </div>
               <div className={"cap-row"}>
                 <span aria-hidden={"true"} className={"cap-icon"}>
-                  <svg
-                    aria-hidden={"true"}
-                    fill={"none"}
-                    stroke={"currentColor"}
-                    strokeLinecap={"round"}
-                    strokeLinejoin={"round"}
-                    strokeWidth={"1.65"}
-                    viewBox={"0 0 24 24"}
-                  >
-                    <path
-                      d={"M4 20h16M6 16 17 5l2 2L8 18l-4 2 2-4zM13 7l4 4"}
-                    ></path>
-                  </svg>
+                  <PencilRuler size={24} strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <h3>{"Construction Designing"}</h3>
                 <p>
@@ -217,19 +151,7 @@ export default function ServicesContent() {
               </div>
               <div className={"cap-row"}>
                 <span aria-hidden={"true"} className={"cap-icon"}>
-                  <svg
-                    aria-hidden={"true"}
-                    fill={"none"}
-                    stroke={"currentColor"}
-                    strokeLinecap={"round"}
-                    strokeLinejoin={"round"}
-                    strokeWidth={"1.65"}
-                    viewBox={"0 0 24 24"}
-                  >
-                    <path
-                      d={"M4 4h10v16H4zM8 9h3M8 13h3M17 4v8l2 2 3-4M17 19h5"}
-                    ></path>
-                  </svg>
+                  <ClipboardCheck size={24} strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <h3>{"Field Inspections & Document Controls"}</h3>
                 <p>
@@ -240,24 +162,7 @@ export default function ServicesContent() {
               </div>
               <div className={"cap-row"}>
                 <span aria-hidden={"true"} className={"cap-icon"}>
-                  <svg
-                    aria-hidden={"true"}
-                    fill={"none"}
-                    stroke={"currentColor"}
-                    strokeLinecap={"round"}
-                    strokeLinejoin={"round"}
-                    strokeWidth={"1.65"}
-                    viewBox={"0 0 24 24"}
-                  >
-                    <rect
-                      height={"13"}
-                      rx={"2"}
-                      width={"18"}
-                      x={"3"}
-                      y={"4"}
-                    ></rect>
-                    <path d={"M8 21h8M12 17v4M8 10l2 2-2 2M12 14h4"}></path>
-                  </svg>
+                  <Monitor size={24} strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <h3>{"Software Consulting"}</h3>
                 <p>
@@ -268,20 +173,7 @@ export default function ServicesContent() {
               </div>
               <div className={"cap-row"}>
                 <span aria-hidden={"true"} className={"cap-icon"}>
-                  <svg
-                    aria-hidden={"true"}
-                    fill={"none"}
-                    stroke={"currentColor"}
-                    strokeLinecap={"round"}
-                    strokeLinejoin={"round"}
-                    strokeWidth={"1.65"}
-                    viewBox={"0 0 24 24"}
-                  >
-                    <path
-                      d={"M12 3 4 7v6c0 5 3 7 8 9 5-2 8-4 8-9V7l-8-4Z"}
-                    ></path>
-                    <path d={"m8 13 3 3 5-6"}></path>
-                  </svg>
+                  <ShieldCheck size={24} strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <h3>{"Expert Witness & Cost Validation"}</h3>
                 <p>
@@ -368,24 +260,12 @@ export default function ServicesContent() {
               </p>
             </div>
             <Link
-              className={"button button-primary"}
+              className={"button button-primary"} data-ui-press="button"
               href={"/request-quote"}
               prefetch={false}
             >
               {"Request a Project Quote\n            "}
-              <svg
-                aria-hidden={"true"}
-                fill={"none"}
-                height={"18"}
-                stroke={"currentColor"}
-                strokeLinecap={"round"}
-                strokeLinejoin={"round"}
-                strokeWidth={"1.8"}
-                viewBox={"0 0 24 24"}
-                width={"18"}
-              >
-                <path d={"M5 12h14m-6-6 6 6-6 6"}></path>
-              </svg>
+              <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" className="site-action-icon" />
             </Link>
           </div>
         </section>

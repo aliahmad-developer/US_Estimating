@@ -171,7 +171,7 @@ img {
   transition:
     transform 0.2s,
     box-shadow 0.2s,
-    background 0.2s;
+    background 0.2s, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 
 .route-about .button-primary {
@@ -1120,7 +1120,7 @@ img {
     transform 0.2s,
     color 0.2s,
     box-shadow 0.2s,
-    border-color 0.2s;
+    border-color 0.2s, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 
 .route-home .button-primary {
@@ -1277,7 +1277,7 @@ img {
   padding: 0;
   transition:
     border-color 0.22s,
-    transform 0.22s;
+    transform 0.22s, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 
 .route-home .sample-large {
@@ -1679,7 +1679,6 @@ img {
   transform: translate3d(0, calc(var(--hero-p) * -20px), 0)
     scale(calc(1 + var(--hero-p) * 0.065));
   transform-origin: 70% 50%;
-  will-change: transform;
 }
 
 .route-home .blueprint-stage {
@@ -1836,7 +1835,6 @@ img {
   transition:
     opacity 0.22s ease,
     transform 0.35s var(--story-ease);
-  will-change: opacity, transform;
 }
 
 .route-home .story-number {
@@ -4036,7 +4034,7 @@ img {
   transition:
     transform 0.2s,
     box-shadow 0.2s,
-    background 0.2s;
+    background 0.2s, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 
 .route-services .button-primary {
@@ -5232,7 +5230,7 @@ body {
   transition:
     transform 260ms var(--motion-out),
     box-shadow 260ms var(--motion-out),
-    border-color 260ms;
+    border-color 260ms, scale var(--ui-press-duration) var(--ui-feedback-ease);
   color: #163750;
 }
 

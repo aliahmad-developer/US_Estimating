@@ -227,7 +227,7 @@ export default function InquirySuccessDialog({ result, onDismiss, kind = "contac
           <p id={descriptionId}>{kind === "quote" ? "Thank you. We’ll review your project details and be in touch." : "Thank you for reaching out. We’ll review your message and be in touch."}</p>
           {reference && (
             <div className={styles.reference}>
-              <button type="button" className={styles.copy} onClick={copyReference}>
+              <button type="button" className={styles.copy} data-ui-press="button" onClick={copyReference}>
                 {copyState === "copied" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
                 <span aria-live="polite">{copyState === "copied" ? "Reference copied" : copyState === "failed" ? "Copy failed · Retry" : "Copy reference"}</span>
               </button>

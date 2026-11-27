@@ -629,21 +629,22 @@
 .route-projects .pv6-controls button {
   display: grid;
   place-items: center;
-  width: 43px;
-  height: 43px;
+  width: 44px;
+  height: 44px;
   background: #f7fafb;
   border: 1px solid #c7dbe6;
   border-radius: 50%;
   color: #174a6c;
   transition:
     background 0.2s,
-    transform 0.2s;
+    transform 0.2s, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 
-.route-projects .pv6-controls button:hover {
-  background: #eaf4f9;
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .route-projects .pv6-controls button:hover { background: #eaf4f9; }
 }
+.route-projects .pv6-controls button:active { background: #dcebf3; }
+.route-projects .pv6-controls button:focus-visible { outline: 2px solid #2e688c; outline-offset: 3px; }
 
 .route-projects .pv6-progress span {
   display: block;
@@ -728,8 +729,8 @@
   }
 
   .route-projects .pv6-controls button {
-    height: 40px;
-    width: 40px;
+    height: 44px;
+    width: 44px;
   }
 }
 

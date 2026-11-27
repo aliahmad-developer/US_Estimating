@@ -60,6 +60,7 @@ export default function ServiceDetail({
                   prefetch={false}
                   aria-current={current ? "page" : undefined}
                   className={current ? "current" : undefined}
+                  data-ui-press="button"
                 >
                   {item.shortTitle}
                 </Link>
@@ -127,7 +128,7 @@ export default function ServiceDetail({
               <h2>Explore related areas.</h2>
               <div className="related-links">
                 {service.related.map((related) => (
-                  <Link key={related.label} href={related.href} prefetch={false}>
+                  <Link key={related.label} href={related.href} prefetch={false} data-ui-press="card">
                     {related.label} <span aria-hidden="true" className="site-inline-icon site-action-icon"><ArrowRight size={17} strokeWidth={1.8} /></span>
                   </Link>
                 ))}
@@ -139,7 +140,7 @@ export default function ServiceDetail({
                 Share the drawings, disciplines or time constraints you are working
                 with. We can review the request and clarify the intended scope.
               </p>
-              <Link className="outro-button" href="/request-quote" prefetch={false}>
+              <Link className="outro-button" data-ui-press="button" href="/request-quote" prefetch={false}>
                 Request a Project Quote <span aria-hidden="true" className="site-inline-icon site-action-icon"><ArrowRight size={17} strokeWidth={1.8} /></span>
               </Link>
             </div>

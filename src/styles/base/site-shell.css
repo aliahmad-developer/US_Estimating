@@ -61,7 +61,7 @@
   line-height: 1;
 }
 .site-inline-icon svg { display: block; flex: none; }
-.site-action-icon { transition: transform 180ms cubic-bezier(.2,.75,.25,1); }
+.site-action-icon { transition: transform var(--ui-feedback-duration) var(--ui-feedback-ease); }
 @media (hover: hover) and (pointer: fine) {
   a:hover .site-action-icon { transform: translateX(2px); }
   a:hover .site-action-icon--down { transform: translateY(2px); }
@@ -71,4 +71,30 @@ a:active .site-action-icon { transform: translateX(0); }
   .site-route-spinner { animation: none; }
   .site-action-icon { transition: none; }
   a:hover .site-action-icon, a:active .site-action-icon { transform: none; }
+}
+
+/* Interaction primitives, explicitly opted into by real controls. Individual
+   scale composes with existing transforms (e.g. arrow lifts and carousels). */
+:root {
+  --ui-feedback-duration: 180ms;
+  --ui-feedback-ease: cubic-bezier(.2,.75,.25,1);
+  --ui-press-duration: 120ms;
+}
+:where([data-ui-press]) {
+  transition: scale var(--ui-press-duration) var(--ui-feedback-ease),
+    background-color var(--ui-feedback-duration) ease,
+    border-color var(--ui-feedback-duration) ease,
+    color var(--ui-feedback-duration) ease;
+}
+:where([data-ui-press]):focus-visible {
+  outline: 2px solid #b96b2d;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-ui-press]:not(:disabled):not([aria-disabled="true"]):active { scale: .98; }
+  [data-ui-press="card"]:not(:disabled):not([aria-disabled="true"]):active { scale: .995; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ui-press] { scale: none !important; transition-duration: 0s !important; }
+  [data-ui-press]:is(:hover, :active) { transform: none !important; translate: none !important; }
 }

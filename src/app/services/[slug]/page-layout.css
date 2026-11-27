@@ -863,7 +863,7 @@
     border: 1px solid transparent;
     white-space: nowrap;
     transition: background 0.18s,
-    border-color 0.18s;
+    border-color 0.18s, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 .route-service-detail .service-routebar-list a:hover {
     background: #ffffff16;
