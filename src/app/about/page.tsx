@@ -1,3 +1,4 @@
+import "./page-layout.css";
 import type { Metadata } from "next";
 import RevealEffects from "@/components/effects/reveal-effects";
 import PageShell from "@/components/layout/page-shell";

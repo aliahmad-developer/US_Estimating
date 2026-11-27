@@ -1,0 +1,870 @@
+/* Route-local visual styles migrated from the accepted Phase 1 cascade.
+   Keep before existing page refinements. Shared tokens and keyframes live in root CSS. */
+
+/* From src/app/globals.css — original relative rule order. */
+.route-projects {
+  --navy: #102c49;
+  --deep: #0c233b;
+  --blue: #1c507f;
+  --blue-strong: #25649e;
+  --orange: #ff8c39;
+  --orange-deep: #cb551b;
+  --canvas: #f7f9fc;
+  --text: #152a3f;
+  --muted: #62778a;
+  --line: #dce5ed;
+  --ease: cubic-bezier(0.23, 0.8, 0.24, 1);
+}
+
+.route-projects {
+  scroll-behavior: smooth;
+}
+
+.route-projects a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.route-projects button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.route-projects a,
+.route-projects button {
+  touch-action: manipulation;
+}
+
+.route-projects a:focus-visible,
+.route-projects button:focus-visible {
+  outline: 3px solid #fa9c4a;
+  outline-offset: 4px;
+}
+
+.route-projects ::selection {
+  background: #cde8fa;
+  color: var(--navy);
+}
+
+.route-projects h1,
+.route-projects h2,
+.route-projects h3 {
+  margin-top: 0;
+}
+
+.route-projects h1,
+.route-projects h2,
+.route-projects h3 {
+  font-family: Cabin, "Segoe UI", Arial, sans-serif;
+}
+
+.route-projects h1 {
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+}
+
+.route-projects h2 {
+  font-size: clamp(34px, 3.4vw, 50px);
+  letter-spacing: -0.047em;
+  line-height: 1.12;
+  margin: 16px 0 18px;
+}
+
+.route-projects h3 {
+  letter-spacing: -0.025em;
+}
+
+.route-projects .button:hover {
+  transform: translateY(-2px);
+}
+
+.route-projects .dropdown::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 0;
+  right: 0;
+  height: 15px;
+}
+
+.route-projects .dropdown a {
+  display: flex;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  align-items: flex-start;
+}
+
+.route-projects .dropdown a:hover,
+.route-projects .dropdown a:focus-visible {
+  background: #f0f6fa;
+}
+
+.route-projects .dropdown a svg {
+  width: 18px;
+  height: 18px;
+  color: var(--blue);
+  flex: none;
+  margin-top: 2px;
+}
+
+.route-projects .dropdown strong {
+  font-size: 12px;
+  display: block;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.route-projects .dropdown small {
+  font-size: 11px;
+  display: block;
+  color: #6e8090;
+  line-height: 1.5;
+}
+
+.route-projects .sheet-row i:nth-child(2) {
+  background: #f2c3a4;
+}
+
+.route-projects .approach-card:nth-child(2) .approach-icon {
+  background: #fff1e6;
+  color: #bd5423;
+}
+
+.route-projects .next-panel h2 {
+  font-size: clamp(25px, 2.5vw, 35px);
+  max-width: 560px;
+  margin: 13px 0 11px;
+}
+
+.route-projects .next-panel p {
+  font-size: 13px;
+  max-width: 550px;
+  margin: 0;
+}
+
+.route-projects .next-panel .button {
+  flex: none;
+}
+
+.route-projects .footer h3 {
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+  margin: 1px 0 18px;
+}
+
+.route-projects .footer ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.route-projects .footer li,
+.route-projects .footer li a {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #607589;
+}
+
+.route-projects .footer a:hover {
+  color: var(--blue);
+}
+
+.route-projects .motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(13px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.route-projects .motion-ready [data-reveal].shown {
+  opacity: 1;
+  transform: none;
+}
+
+.route-projects .motion-ready [data-reveal][data-delay="1"] {
+  transition-delay: 80ms;
+}
+
+.route-projects .motion-ready [data-reveal][data-delay="2"] {
+  transition-delay: 150ms;
+}
+
+@media (max-width: 620px) {
+  .route-projects h2 {
+    font-size: clamp(31px, 8vw, 42px);
+  }
+
+  .route-projects .next-panel h2 {
+    font-size: 28px;
+  }
+
+  .route-projects .next-panel .button {
+    margin-top: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-projects {
+    scroll-behavior: auto;
+  }
+
+  .route-projects *::before,
+.route-projects *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .route-projects .motion-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.route-projects {
+  scroll-padding-top: 92px;
+}
+
+.route-projects .discipline-detail > p:not(.detail-brief) {
+  color: #cad8e3;
+  font-size: 13px;
+  line-height: 1.68;
+  margin-bottom: 0;
+}
+
+.route-projects .trade-filters button[aria-pressed="true"] {
+  color: #fff;
+  background: #174e79;
+}
+
+.route-projects .trade-filters button:hover:not([aria-pressed="true"]) {
+  background: #dceaf3;
+}
+
+@media (max-width: 870px) {
+  .route-projects .discipline-button:nth-child(2) {
+    border-top: 0;
+  }
+
+  .route-projects .discipline-button:nth-child(odd) {
+    border-right: 1px solid #dae4eb;
+  }
+}
+
+@media (max-width: 620px) {
+  .route-projects .discipline-button:nth-child(odd) {
+    border-right: 0;
+  }
+}
+
+.route-projects {
+  --nav-v2-ink: #102c49;
+  --nav-v2-muted: #5e768c;
+  --nav-v2-orange: #ff9c46;
+  --nav-v2-line: #dce6ee;
+}
+
+.route-projects .design-breadcrumb span[aria-current] {
+  color: #204b6b;
+}
+
+.route-projects .design-breadcrumb [aria-hidden] {
+  color: #a2b8c9;
+}
+
+.route-projects
+  .trade-teaser-visual
+  > div:not(.teaser-header):not(.teaser-footer) {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 2px;
+  border-bottom: 1px solid #e8edf2;
+}
+
+.route-projects .trade-teaser-visual > div > span:not(.teaser-header span) {
+  font-size: 12px;
+  color: #9aafbf;
+  font-weight: 850;
+}
+
+@media (max-width: 620px) {
+  .route-projects
+    .trade-teaser-visual
+    > div:not(.teaser-header):not(.teaser-footer) {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 14px 2px;
+  }
+}
+
+.route-projects {
+  scroll-padding-top: 100px;
+}
+
+.route-projects .scope-row[hidden] {
+  display: none !important;
+}
+
+.route-projects .building-grid span:nth-child(4n/**/+2) {
+  background: rgba(255, 158, 84, 0.2);
+  border-color: #efaa74;
+}
+
+.route-projects .sample-visual-cols > div + div {
+  border-left: 1px solid #bad4e4;
+  padding-left: 15px;
+}
+
+.route-projects .sample-visual-plan span:nth-child(even) {
+  border-color: #e69a60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-projects * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.route-projects {
+  --header-height: 80px;
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.route-projects {
+  scroll-padding-top: calc(var(--header-height) + 18px);
+}
+
+@media (max-width: 1239px) {
+  .route-projects {
+    --header-height: 73px;
+  }
+}
+
+@media (max-width: 620px) {
+  .route-projects {
+    --header-height: 68px;
+  }
+}
+
+.route-projects {
+  --nav-safe-top: env(safe-area-inset-top, 0px);
+}
+
+.route-projects {
+  scroll-padding-top: calc(var(--header-height) + 22px);
+}
+
+@media (min-width: 1240px) {
+  .route-projects {
+    --header-height: 80px;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 1239px) {
+  .route-projects {
+    --header-height: calc(73px + var(--nav-safe-top));
+  }
+}
+
+@media (max-width: 620px) {
+  .route-projects {
+    --header-height: calc(68px + var(--nav-safe-top));
+  }
+}
+
+.route-projects .page-about .tools-panel > p:not(.tool-legal) {
+  margin-top: 20px;
+}
+
+@media (max-width: 620px) {
+  .route-projects .page-services .folio-line span:not(.folio-dash) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 12px !important;
+  }
+}
+
+.route-projects {
+  --ui-ink: #102e4b;
+  --ui-steel: #47677f;
+  --ui-sky: #eaf3f9;
+  --ui-stroke: #d6e4ee;
+  --ui-copper: #e88642;
+}
+
+@media (max-width: 1050px) and (min-width: 871px) {
+  .route-projects .page-quote .contact-fields > .field:nth-child(3) {
+    grid-column: 1/-1;
+  }
+}
+
+.route-projects .page-testimonials .review-arrow:hover:not(:disabled) {
+  background: #e5f1f8;
+  border-color: #478bb4;
+}
+
+.route-projects .page-testimonials .review-archive[open] .archive-icon {
+  transform: rotate(45deg);
+}
+
+.route-projects.page-work-samples .work-art-toolbar span:nth-child(2) {
+  opacity: 0.65;
+}
+
+.route-projects.page-work-samples .work-art-toolbar span:nth-child(3) {
+  opacity: 0.35;
+}
+
+.route-projects.page-work-samples .work-art-grid>div:nth-child(-n/**/+3) {
+  background: #e7f0f7;
+  color: #1b537b;
+  font-weight: 850;
+  font-size: 9px;
+  letter-spacing: 0.07em;
+}
+
+.route-projects .service-diagram .chart-bars rect:nth-child(3) {
+  fill: #ed9b59;
+  opacity: 1;
+}
+
+.route-projects .service-diagram .svg-gantt rect:nth-child(3) {
+  fill: #e99755;
+  opacity: 1;
+}
+
+.route-projects
+  .page-quote
+  .inner-hero
+  .design-breadcrumb
+  [aria-current="page"],
+.route-projects .page-quote .inner-hero .design-breadcrumb span:last-child {
+  color: #e1edf6 !important;
+}
+
+.route-projects {
+  --drawing-ink: #153e5a;
+  --drawing-blue: #2e6f9b;
+  --drawing-line: #c1d8e7;
+  --drawing-paper: #fbfbf7;
+  --measuring-yellow: #f1b634;
+  --measure-orange: #e68a3d;
+}
+
+.route-projects .home #services {
+  position: relative;
+  background: #fff !important;
+}
+
+.route-projects .home #services:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(12px, 4vw, 80px);
+  width: 1px;
+  background: linear-gradient(#bed6e4, transparent);
+  pointer-events: none;
+}
+
+.route-projects .home .process-step:not(:last-child)::after {
+  content: "➜";
+  position: absolute;
+  top: 10px;
+  left: calc(100% + 9px);
+  color: #cc7835;
+  font-size: 18px;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  z-index: 2;
+}
+
+@media (max-width: 700px) {
+  .route-projects .home .process-step:not(:last-child)::after {
+    display: none;
+  }
+}
+
+.route-projects .pv6-page * {
+  box-sizing: border-box;
+}
+
+.route-projects .pv6-page a {
+  text-decoration: none;
+}
+
+.route-projects .pv6-page button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.route-projects .pv6-breadcrumb a {
+  color: #365f7a;
+}
+
+.route-projects .pv6-intro h1 {
+  max-width: 760px;
+  font-size: clamp(38px, 4.1vw, 63px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin: 0 0 12px;
+  font-weight: 800;
+  color: #122f49;
+}
+
+.route-projects .pv6-intro h1 em {
+  font-style: normal;
+  color: #c97637;
+}
+
+.route-projects .pv6-intro p {
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 690px;
+  margin: 0;
+  color: #627e92;
+}
+
+.route-projects .pv6-media.is-portrait {
+  background: linear-gradient(130deg, #d9e8ee, #f2f7fa);
+}
+
+.route-projects .pv6-image-layer.is-current {
+  z-index: 1;
+  opacity: 1;
+}
+
+.route-projects .pv6-image-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-position: center center;
+}
+
+.route-projects .pv6-image-wide {
+  object-fit: cover;
+}
+
+.route-projects .pv6-image-portrait {
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.route-projects .pv6-current-copy h2 {
+  font-size: clamp(29px, 3vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  font-weight: 800;
+  color: #163951;
+  margin: 0 0 10px;
+}
+
+.route-projects .pv6-headline {
+  font-size: 15px !important;
+  color: #bd753e !important;
+  font-weight: 750;
+  margin: 0 0 13px !important;
+}
+
+.route-projects .pv6-narrative {
+  font-size: 13px !important;
+  line-height: 1.7;
+  color: #607b8d !important;
+  margin: 0 0 20px !important;
+}
+
+.route-projects .pv6-value span {
+  font-size: 11px;
+  color: #4c7089;
+  font-weight: 750;
+}
+
+.route-projects .pv6-value strong {
+  color: #17405b;
+  font-size: clamp(28px, 2.8vw, 39px);
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.route-projects .pv6-value strong em {
+  color: #c97c3d;
+  font-style: normal;
+}
+
+.route-projects .pv6-value small {
+  width: 100%;
+  text-align: right;
+  font-size: 10px;
+  color: #8598a5;
+}
+
+.route-projects .pv6-contribution > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #b16f3e;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.route-projects .pv6-contribution p {
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+  color: #476d85 !important;
+  margin: 9px 0 0 !important;
+}
+
+.route-projects .pv6-controls button {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  background: #f7fafb;
+  border: 1px solid #c7dbe6;
+  border-radius: 50%;
+  color: #174a6c;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.route-projects .pv6-controls button:hover {
+  background: #eaf4f9;
+  transform: translateY(-2px);
+}
+
+.route-projects .pv6-progress span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: #d6e2e9;
+  transition:
+    background 0.3s,
+    width 0.3s;
+}
+
+.route-projects .pv6-progress span.is-current {
+  width: 45px;
+  background: #db8e4b;
+}
+
+.route-projects .pv6-footnote a {
+  color: #1d5b7c;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-weight: 850;
+}
+
+@media (max-width: 1050px) {
+  .route-projects .pv6-narrative {
+    display: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .route-projects .pv6-intro-link {
+    display: none;
+  }
+
+  .route-projects .pv6-footnote > span {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .route-projects .pv6-page {
+    padding-top: 76px !important;
+  }
+
+  .route-projects .pv6-intro h1 {
+    font-size: clamp(31px, 8.6vw, 40px);
+    line-height: 1.08;
+    margin-bottom: 9px;
+  }
+
+  .route-projects .pv6-intro p {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .route-projects .pv6-current-copy h2 {
+    font-size: clamp(27px, 7.4vw, 34px);
+    margin: 0 0 6px;
+  }
+
+  .route-projects .pv6-headline {
+    font-size: 13px !important;
+    margin: 0 0 9px !important;
+  }
+
+  .route-projects .pv6-narrative {
+    display: none;
+  }
+
+  .route-projects .pv6-value strong {
+    font-size: 31px;
+  }
+
+  .route-projects .pv6-contribution > span {
+    font-size: 9px;
+    letter-spacing: 0.045em;
+  }
+
+  .route-projects .pv6-contribution p {
+    font-size: 12px !important;
+  }
+
+  .route-projects .pv6-controls button {
+    height: 40px;
+    width: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-projects .pv6-image-layer,
+  .route-projects .pv6-current-copy {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+.route-projects .pv6-footnote {
+  justify-content: flex-end;
+}
+
+.route-projects .pv6-information {
+  overflow: hidden;
+}
+
+.route-projects .sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .route-projects .pv6-feature {
+    grid-template-rows: 270px 385px;
+  }
+}
+
+/* From src/styles/base/breadcrumb-alignment.css — original relative rule order. */
+.route-projects .pv6-breadcrumb {
+  margin-top: var(--site-breadcrumb-clearance) !important;
+}
+
+.route-projects .pv6-breadcrumb {
+  line-height: 20px;
+}
+
+.route-projects .pv6-page .pv6-breadcrumb {
+  position: relative;
+  inset-inline-start: calc(var(--site-breadcrumb-gutter) - var(--site-crumb-local-gutter));
+  inline-size: fit-content;
+  max-inline-size: calc(100% - var(--site-breadcrumb-gutter));
+}
+
+/* From src/styles/base/directory-hero-refinement.css — original relative rule order. */
+.route-projects .pv6-breadcrumb {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: #536d80;
+  gap: 10px;
+}
+
+.route-projects .pv6-breadcrumb a {
+  color: #205d80;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.route-projects .pv6-breadcrumb [aria-current] {
+  color: #173b55;
+  font-weight: 700;
+}
+
+.route-projects .pv6-breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.route-projects .pv6-intro h1 {
+  color: #13354e;
+  font-size: clamp(42px, 4.7vw, 68px);
+  font-weight: 850;
+  line-height: 1.035;
+  letter-spacing: -.034em;
+}
+
+.route-projects .pv6-intro p {
+  color: #526f83;
+  font-size: clamp(15px, 1.16vw, 17px);
+  line-height: 1.6;
+}
+
+@media (max-width: 620px) {
+  .route-projects .pv6-intro h1 {
+    font-size: clamp(32px, 8.5vw, 42px);
+    line-height: 1.06;
+  }
+
+  .route-projects .pv6-intro p {
+    font-size: 15px;
+  }
+
+  .route-projects .pv6-breadcrumb {
+    font-size: 13px;
+  }
+}
+
+/* From src/styles/base/inner-page-typography.css — original relative rule order. */
+.route-projects .pv6-intro h1 {
+  font-size: var(--us-type-hero) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.034em !important;
+  font-weight: 850;
+  text-wrap: balance;
+}
+
+.route-projects .pv6-page section h2 {
+  font-size: var(--us-type-section) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.028em !important;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.route-projects .pv6-intro p {
+  font-size: var(--us-type-hero-copy) !important;
+  line-height: 1.63 !important;
+  text-wrap: pretty;
+}
+
+.route-projects .pv6-breadcrumb {
+  font-size: var(--us-type-breadcrumb) !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+}

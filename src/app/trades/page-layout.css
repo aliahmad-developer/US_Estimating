@@ -1,0 +1,834 @@
+/* Route-local visual styles migrated from the accepted Phase 1 cascade.
+   Keep before existing page refinements. Shared tokens and keyframes live in root CSS. */
+
+/* From src/app/globals.css — original relative rule order. */
+.route-trades {
+  --navy: #102c49;
+  --deep: #0c233b;
+  --blue: #1c507f;
+  --blue-strong: #25649e;
+  --orange: #ff8c39;
+  --orange-deep: #cb551b;
+  --canvas: #f7f9fc;
+  --text: #152a3f;
+  --muted: #62778a;
+  --line: #dce5ed;
+  --ease: cubic-bezier(0.23, 0.8, 0.24, 1);
+}
+
+.route-trades {
+  scroll-behavior: smooth;
+}
+
+.route-trades a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.route-trades button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.route-trades a,
+.route-trades button {
+  touch-action: manipulation;
+}
+
+.route-trades a:focus-visible,
+.route-trades button:focus-visible {
+  outline: 3px solid #fa9c4a;
+  outline-offset: 4px;
+}
+
+.route-trades ::selection {
+  background: #cde8fa;
+  color: var(--navy);
+}
+
+.route-trades h1,
+.route-trades h2,
+.route-trades h3 {
+  margin-top: 0;
+}
+
+.route-trades h1,
+.route-trades h2,
+.route-trades h3 {
+  font-family: Cabin, "Segoe UI", Arial, sans-serif;
+}
+
+.route-trades h1 {
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+}
+
+.route-trades h2 {
+  font-size: clamp(34px, 3.4vw, 50px);
+  letter-spacing: -0.047em;
+  line-height: 1.12;
+  margin: 16px 0 18px;
+}
+
+.route-trades h3 {
+  letter-spacing: -0.025em;
+}
+
+.route-trades .button:hover {
+  transform: translateY(-2px);
+}
+
+.route-trades .dropdown::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 0;
+  right: 0;
+  height: 15px;
+}
+
+.route-trades .dropdown a {
+  display: flex;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  align-items: flex-start;
+}
+
+.route-trades .dropdown a:hover,
+.route-trades .dropdown a:focus-visible {
+  background: #f0f6fa;
+}
+
+.route-trades .dropdown a svg {
+  width: 18px;
+  height: 18px;
+  color: var(--blue);
+  flex: none;
+  margin-top: 2px;
+}
+
+.route-trades .dropdown strong {
+  font-size: 12px;
+  display: block;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.route-trades .dropdown small {
+  font-size: 11px;
+  display: block;
+  color: #6e8090;
+  line-height: 1.5;
+}
+
+.route-trades .sheet-row i:nth-child(2) {
+  background: #f2c3a4;
+}
+
+.route-trades .approach-card:nth-child(2) .approach-icon {
+  background: #fff1e6;
+  color: #bd5423;
+}
+
+.route-trades .next-panel h2 {
+  font-size: clamp(25px, 2.5vw, 35px);
+  max-width: 560px;
+  margin: 13px 0 11px;
+}
+
+.route-trades .next-panel p {
+  font-size: 13px;
+  max-width: 550px;
+  margin: 0;
+}
+
+.route-trades .next-panel .button {
+  flex: none;
+}
+
+.route-trades .footer h3 {
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+  margin: 1px 0 18px;
+}
+
+.route-trades .footer ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.route-trades .footer li,
+.route-trades .footer li a {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #607589;
+}
+
+.route-trades .footer a:hover {
+  color: var(--blue);
+}
+
+.route-trades .motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(13px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.route-trades .motion-ready [data-reveal].shown {
+  opacity: 1;
+  transform: none;
+}
+
+.route-trades .motion-ready [data-reveal][data-delay="1"] {
+  transition-delay: 80ms;
+}
+
+.route-trades .motion-ready [data-reveal][data-delay="2"] {
+  transition-delay: 150ms;
+}
+
+@media (max-width: 620px) {
+  .route-trades h2 {
+    font-size: clamp(31px, 8vw, 42px);
+  }
+
+  .route-trades .next-panel h2 {
+    font-size: 28px;
+  }
+
+  .route-trades .next-panel .button {
+    margin-top: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-trades {
+    scroll-behavior: auto;
+  }
+
+  .route-trades *::before,
+.route-trades *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .route-trades .motion-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.route-trades {
+  scroll-padding-top: 92px;
+}
+
+.route-trades .discipline-detail > p:not(.detail-brief) {
+  color: #cad8e3;
+  font-size: 13px;
+  line-height: 1.68;
+  margin-bottom: 0;
+}
+
+.route-trades .trade-filters button[aria-pressed="true"] {
+  color: #fff;
+  background: #174e79;
+}
+
+.route-trades .trade-filters button:hover:not([aria-pressed="true"]) {
+  background: #dceaf3;
+}
+
+@media (max-width: 870px) {
+  .route-trades .discipline-button:nth-child(2) {
+    border-top: 0;
+  }
+
+  .route-trades .discipline-button:nth-child(odd) {
+    border-right: 1px solid #dae4eb;
+  }
+}
+
+@media (max-width: 620px) {
+  .route-trades .discipline-button:nth-child(odd) {
+    border-right: 0;
+  }
+}
+
+.route-trades {
+  --nav-v2-ink: #102c49;
+  --nav-v2-muted: #5e768c;
+  --nav-v2-orange: #ff9c46;
+  --nav-v2-line: #dce6ee;
+}
+
+.route-trades .design-breadcrumb span[aria-current] {
+  color: #204b6b;
+}
+
+.route-trades .design-breadcrumb [aria-hidden] {
+  color: #a2b8c9;
+}
+
+.route-trades
+  .trade-teaser-visual
+  > div:not(.teaser-header):not(.teaser-footer) {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 2px;
+  border-bottom: 1px solid #e8edf2;
+}
+
+.route-trades .trade-teaser-visual > div > span:not(.teaser-header span) {
+  font-size: 12px;
+  color: #9aafbf;
+  font-weight: 850;
+}
+
+@media (max-width: 620px) {
+  .route-trades
+    .trade-teaser-visual
+    > div:not(.teaser-header):not(.teaser-footer) {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 14px 2px;
+  }
+}
+
+.route-trades {
+  scroll-padding-top: 100px;
+}
+
+.route-trades .scope-row[hidden] {
+  display: none !important;
+}
+
+.route-trades .building-grid span:nth-child(4n/**/+2) {
+  background: rgba(255, 158, 84, 0.2);
+  border-color: #efaa74;
+}
+
+.route-trades .sample-visual-cols > div + div {
+  border-left: 1px solid #bad4e4;
+  padding-left: 15px;
+}
+
+.route-trades .sample-visual-plan span:nth-child(even) {
+  border-color: #e69a60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-trades * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.route-trades {
+  --header-height: 80px;
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.route-trades {
+  scroll-padding-top: calc(var(--header-height) + 18px);
+}
+
+@media (max-width: 1239px) {
+  .route-trades {
+    --header-height: 73px;
+  }
+}
+
+@media (max-width: 620px) {
+  .route-trades {
+    --header-height: 68px;
+  }
+}
+
+.route-trades {
+  --nav-safe-top: env(safe-area-inset-top, 0px);
+}
+
+.route-trades {
+  scroll-padding-top: calc(var(--header-height) + 22px);
+}
+
+@media (min-width: 1240px) {
+  .route-trades {
+    --header-height: 80px;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 1239px) {
+  .route-trades {
+    --header-height: calc(73px + var(--nav-safe-top));
+  }
+}
+
+@media (max-width: 620px) {
+  .route-trades {
+    --header-height: calc(68px + var(--nav-safe-top));
+  }
+}
+
+.route-trades .page-about .tools-panel > p:not(.tool-legal) {
+  margin-top: 20px;
+}
+
+@media (max-width: 620px) {
+  .route-trades .page-services .folio-line span:not(.folio-dash) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 12px !important;
+  }
+}
+
+.route-trades {
+  --drawing-ink: #153e5a;
+  --drawing-blue: #2e6f9b;
+  --drawing-line: #c1d8e7;
+  --drawing-paper: #fbfbf7;
+  --measuring-yellow: #f1b634;
+  --measure-orange: #e68a3d;
+}
+
+.route-trades .home #services {
+  position: relative;
+  background: #fff !important;
+}
+
+.route-trades .home #services:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(12px, 4vw, 80px);
+  width: 1px;
+  background: linear-gradient(#bed6e4, transparent);
+  pointer-events: none;
+}
+
+.route-trades .home .process-step:not(:last-child)::after {
+  content: "➜";
+  position: absolute;
+  top: 10px;
+  left: calc(100% + 9px);
+  color: #cc7835;
+  font-size: 18px;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  z-index: 2;
+}
+
+@media (max-width: 700px) {
+  .route-trades .home .process-step:not(:last-child)::after {
+    display: none;
+  }
+}
+
+.route-trades .trade-v3-trade:nth-child(2) {
+  animation-delay: 0.04s;
+}
+
+.route-trades .trade-v3-trade:nth-child(3) {
+  animation-delay: 0.08s;
+}
+
+.route-trades .trade-v3-trade:nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+.route-trades .trade-v3-trade:nth-child(5) {
+  animation-delay: 0.16s;
+}
+
+.route-trades .tv6-page * {
+  box-sizing: border-box;
+}
+
+.route-trades .tv6-page a {
+  text-decoration: none;
+}
+
+.route-trades .tv6-page button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.route-trades .tv6-hero h1 {
+  font-size: clamp(43px, 4.7vw, 68px);
+  letter-spacing: -0.034em;
+  line-height: 1.035;
+  color: #13354e;
+  font-weight: 850;
+  margin: 0 0 18px;
+}
+
+.route-trades .tv6-hero h1 em {
+  font-style: normal;
+  color: #c97939;
+}
+
+.route-trades .tv6-hero p {
+  max-width: 500px;
+  font-size: 15px;
+  color: #617e90;
+  line-height: 1.68;
+  margin: 0 0 23px;
+}
+
+.route-trades .tv6-hero-art img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.route-trades .tv6-bar h2 {
+  font-size: clamp(27px, 2.8vw, 39px);
+  color: #173a52;
+  font-weight: 800;
+  letter-spacing: -0.026em;
+  line-height: 1.15;
+  margin: 0 0 6px;
+}
+
+.route-trades .tv6-bar p {
+  font-size: 13px;
+  color: #6a8496;
+  margin: 0;
+}
+
+.route-trades .tv6-tab:hover:not(.is-active) {
+  background: #eef6f9;
+  border-color: #9ec5d8;
+}
+
+.route-trades .tv6-section-heading h3 {
+  font-size: 25px;
+  line-height: 1.1;
+  color: #163d57;
+  font-weight: 850;
+  margin: 0 0 6px;
+}
+
+.route-trades .tv6-section-heading p {
+  font-size: 12px;
+  margin: 0;
+  color: #738b9b;
+}
+
+.route-trades .tv6-section-heading > span {
+  font-size: 11px;
+  color: #b87741;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.route-trades .tv6-bottom a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #1e5375;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .route-trades .tv6-page {
+    padding-top: 76px !important;
+  }
+
+  .route-trades .tv6-hero h1 {
+    font-size: clamp(36px, 10vw, 47px);
+    margin-bottom: 10px;
+  }
+
+  .route-trades .tv6-hero p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 14px;
+  }
+
+  .route-trades .tv6-bar h2 {
+    font-size: 27px;
+    margin: 0 0 5px;
+  }
+
+  .route-trades .tv6-bar p {
+    font-size: 12px;
+    margin-bottom: 13px;
+  }
+
+  .route-trades .tv6-section-heading h3 {
+    font-size: 22px;
+  }
+
+  .route-trades .tv6-section-heading p {
+    display: none;
+  }
+
+  .route-trades .tv6-bottom span {
+    font-size: 11px;
+  }
+}
+
+.route-trades .tv6-kicker::before {
+  content: "";
+  width: 34px;
+  height: 3px;
+  border-radius: 999px;
+  background: #d98942;
+}
+
+.route-trades .tv6-hero-art--blueprint img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.route-trades .tv6-hero-art--blueprint img {
+  object-fit: contain;
+  object-position: center center;
+}
+
+@media (max-width: 780px) {
+  .route-trades .tv6-hero-copy {
+    padding: 28px 0 7px;
+  }
+}
+
+@media (max-width: 600px) {
+  .route-trades .tv6-hero-copy {
+    padding: 22px 0 8px;
+  }
+}
+
+/* From src/styles/base/breadcrumb-alignment.css — original relative rule order. */
+.route-trades .tv12-breadcrumbs {
+  padding-top: var(--site-breadcrumb-clearance) !important;
+}
+
+.route-trades .tv12-breadcrumbs {
+  line-height: 20px;
+}
+
+.route-trades .tv12-page .tv12-breadcrumbs {
+  position: relative;
+  inset-inline-start: calc(var(--site-breadcrumb-gutter) - var(--site-crumb-local-gutter));
+  inline-size: fit-content;
+  max-inline-size: calc(100% - var(--site-breadcrumb-gutter));
+}
+
+/* From src/styles/base/directory-hero-refinement.css — original relative rule order. */
+.route-trades .tv12-page .tv12-breadcrumbs {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: #536d80;
+  gap: 10px;
+}
+
+.route-trades .tv12-page .tv12-breadcrumbs a {
+  color: #205d80;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.route-trades .tv12-page .tv12-breadcrumbs [aria-current] {
+  color: #173b55;
+  font-weight: 700;
+}
+
+.route-trades .tv12-page .tv12-breadcrumbs a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.route-trades .tv6-hero {
+  overflow: hidden;
+  background: #f8fbfd;
+}
+
+.route-trades .tv6-hero .tv6-hero-layout {
+  position: relative;
+  min-height: 0;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(20px, 3.2vw, 54px);
+  padding-block: clamp(16px, 2vw, 28px) clamp(25px, 3vw, 44px);
+}
+
+.route-trades .tv6-hero .tv6-hero-copy {
+  min-width: 0;
+  padding: clamp(8px, 1.5vw, 20px) 0 0;
+}
+
+.route-trades .tv6-hero .tv6-hero-art--blueprint {
+  position: relative;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1.62;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 96%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 96%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.route-trades .tv6-hero .tv6-hero-art--blueprint img {
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 900px) {
+  .route-trades .tv6-hero .tv6-hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    isolation: isolate;
+    min-height: 0;
+    padding-block: clamp(16px, 2.5vw, 28px) 36px;
+  }
+
+  .route-trades .tv6-hero .tv6-hero-copy {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 570px);
+    padding: 4px 0 clamp(105px, 17vw, 180px);
+  }
+
+  .route-trades .tv6-hero .tv6-hero-art--blueprint {
+    position: absolute;
+    z-index: 0;
+    inset: auto -6% -20px auto;
+    width: min(78%, 620px);
+    height: min(400px, 100%);
+    aspect-ratio: auto;
+    margin: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+    pointer-events: none;
+  }
+
+  .route-trades .tv6-hero .tv6-hero-layout::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 -8% 0 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #f8fbfd 0%, rgba(248,251,253,.98) 30%, rgba(248,251,253,.83) 55%, rgba(248,251,253,.05) 100%);
+  }
+}
+
+@media (max-width: 620px) {
+  .route-trades .tv12-page .tv12-breadcrumbs {
+    font-size: 13px;
+  }
+
+  .route-trades .tv6-hero .tv6-hero-layout {
+    padding-block: 17px 22px;
+  }
+
+  .route-trades .tv6-hero .tv6-hero-copy {
+    width: 100%;
+    padding: 0 0 clamp(78px, 19vw, 118px);
+  }
+
+  .route-trades .tv6-hero .tv6-hero-art--blueprint {
+    inset: auto -20% -10px auto;
+    width: 117%;
+    height: min(300px, 66%);
+    object-fit: contain;
+  }
+
+  .route-trades .tv6-hero .tv6-hero-layout::after {
+    inset: 0 -23% 0 -1px;
+    background: linear-gradient(180deg, #f8fbfd 0%, rgba(248,251,253,.99) 28%, rgba(248,251,253,.93) 54%, rgba(248,251,253,.63) 78%, rgba(248,251,253,.06) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-trades .tv6-hero .tv6-hero-art--blueprint { animation: none !important; transition: none !important; }
+}
+
+@media (min-width: 901px) {
+  .route-trades .tv6-hero .tv6-hero-layout {
+    min-block-size: 0;
+    padding-block: clamp(10px, 1.3vw, 18px) clamp(18px, 2vw, 27px);
+    align-items: center;
+  }
+
+  .route-trades .tv6-hero .tv6-hero-art--blueprint {
+    max-block-size: min(284px, 26vw);
+  }
+}
+
+/* From src/styles/base/inner-page-typography.css — original relative rule order. */
+.route-trades .tv6-hero h1 {
+  font-size: var(--us-type-hero) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.034em !important;
+  font-weight: 850;
+  text-wrap: balance;
+}
+
+.route-trades .tv12-bar h2,
+.route-trades .tv12-section-heading h3 {
+  font-size: var(--us-type-section) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.028em !important;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.route-trades .tv12-card-title {
+  font-size: var(--us-type-card) !important;
+  line-height: 1.32 !important;
+  letter-spacing: -.012em;
+  font-weight: 760;
+}
+
+.route-trades .tv6-hero .tv6-hero-copy > p {
+  font-size: var(--us-type-hero-copy) !important;
+  line-height: 1.63 !important;
+  text-wrap: pretty;
+}
+
+.route-trades :is(.tv12-bar, .tv12-section-heading) p {
+  font-size: var(--us-type-body) !important;
+  line-height: 1.65 !important;
+  text-wrap: pretty;
+}
+
+.route-trades .tv12-card-detail {
+  font-size: var(--us-type-compact) !important;
+  line-height: 1.55 !important;
+}
+
+.route-trades .tv12-page .tv12-breadcrumbs {
+  font-size: var(--us-type-breadcrumb) !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+}
+
+.route-trades .tv6-kicker {
+  font-size: var(--us-type-label) !important;
+  line-height: 1.4 !important;
+}

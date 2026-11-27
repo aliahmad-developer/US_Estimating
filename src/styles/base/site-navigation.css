@@ -24,7 +24,8 @@
   right: 0;
   bottom: 0;
   left: auto;
-  width: min(388px, calc(100vw - 44px));
+  width: min(304px, 76vw);
+  box-sizing: border-box;
   height: calc(100vh - 76px);
   height: calc(100dvh - 76px);
   max-height: none;
@@ -54,7 +55,7 @@
 #global-mobile-menu .global-mobile-inner {
   max-width: none;
   margin: 0;
-  padding: 24px 22px max(32px, env(safe-area-inset-bottom, 0px));
+  padding: 24px 16px max(32px, env(safe-area-inset-bottom, 0px));
 }
 
 /* Service hierarchy: slight indent and quiet orange dot; no connector rail or button panels. */
@@ -95,8 +96,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
-  margin: 1px 0 0 40px;
-  padding: 0 0 0 12px;
+  margin: 1px 0 0 30px;
+  padding: 0 0 0 8px;
   border: 0;
   background: transparent;
 }
@@ -116,6 +117,10 @@
   line-height: 1.4;
   text-decoration: none;
   transition: color 150ms ease;
+}
+#global-mobile-menu :is(.global-mobile-link, .global-mobile-services-overview, .global-mobile-sub) > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 /* A small dot identifies child routes without creating a branching diagram. */
 #global-mobile-menu .global-mobile-sub::before {
@@ -158,7 +163,7 @@
 }
 @media (max-width: 360px) {
   #global-mobile-menu .global-mobile-inner { padding: 18px 14px 24px; }
-  #global-mobile-menu .global-mobile-services-list { margin-left: 40px; }
+  #global-mobile-menu .global-mobile-services-list { margin-left: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #global-mobile-menu.global-mobile-menu { transition: none !important; }

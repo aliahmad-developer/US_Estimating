@@ -1,3 +1,4 @@
+import "./page-layout.css";
 import type { Metadata } from "next";
 import PageShell from "@/components/layout/page-shell";
 import QuoteContent from "@/features/inquiries/quote-content";

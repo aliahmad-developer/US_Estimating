@@ -1,94 +1,24 @@
-/* Breadcrumb alignment — shared top rhythm for pages with breadcrumbs.
- * The persistent navbar is fixed at 76px. Each breadcrumb begins 24px
- * beneath it on desktop/tablet and 16px beneath it on narrow screens.
- * Existing breadcrumbs and their route semantics remain unchanged.
- * Loaded after globals.css; deliberately limited to the first hero area.
- */
+/* Shared foundation; route-specific rules are imported by their page entry points.
+   Phase 2: shared directives and order-sensitive rules remain here; route-local rules moved. */
 :root {
   --site-fixed-header-height: 76px;
   --site-breadcrumb-clearance: 24px;
   --site-breadcrumb-top: calc(var(--site-fixed-header-height) + var(--site-breadcrumb-clearance));
 }
 
-/* Services directory and About use nested top padding. Keep the media
- * composition and the other sides of their hero spacing intact. */
-.route-services .shero,
-.route-about .intro {
-  padding-top: var(--site-fixed-header-height) !important;
-}
-.route-services .shero-copy,
-.route-about .intro-copy {
-  padding-top: var(--site-breadcrumb-clearance) !important;
-}
-
-/* About's intro grid vertically centers its copy by default, moving its
- * breadcrumb down according to the illustration height. Align copy to the
- * start without disturbing the illustration column. */
-.route-about .intro-copy {
-  align-self: start !important;
-}
-
-/* Page heroes whose breadcrumbs are the first item inside the section. */
-.route-contact .inner-hero,
-.route-quote .inner-hero,
-.route-quote .page-quote .inner-hero,
 .route-request-quote .inner-hero,
-.route-request-quote .page-quote .inner-hero,
-:is(.route-service-construction-cost-estimating,
-    .route-service-quantity-takeoff,
-    .route-service-construction-scheduling,
-    .route-service-construction-planning) .editorial-hero.service-hero {
+.route-request-quote .page-quote .inner-hero {
   padding-top: var(--site-breadcrumb-top) !important;
 }
 
-/* Detail illustrations and copy were vertically centered as a pair; that
- * allowed the breadcrumb to drift with image/text height. Anchor both
- * columns to their top instead. The illustration still stays subordinate
- * to the content, a little below the breadcrumb. */
-@media (min-width: 1021px) {
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) .editorial-hero .editorial-grid {
-    align-items: start !important;
-  }
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) .editorial-hero .architecture-art.service-art {
-    margin-top: 25px !important;
-  }
-}
-
-/* Tablet hero text has its own 16px top padding in V2.3; prevent it from
- * adding an extra offset while preserving the bottom padding and overlay. */
-@media (max-width: 1020px) {
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) .editorial-hero .editorial-copy {
-    padding-top: 0 !important;
-  }
-}
-
-/* Directory and detail pages already reserve navbar height at page level.
- * Only normalize the additional breadcrumb space; do not add a second
- * header-height offset. */
-.route-projects .pv6-breadcrumb {
-  margin-top: var(--site-breadcrumb-clearance) !important;
-}
-.route-trades .tv12-breadcrumbs,
 .route-trade-detail nav[aria-label="Breadcrumb"] {
   padding-top: var(--site-breadcrumb-clearance) !important;
 }
 
-/* Common vertical rhythm; text can still wrap naturally on narrow screens. */
 :is(.route-services, .route-about, .route-contact, .route-quote,
     .route-request-quote, .route-service-construction-cost-estimating,
     .route-service-quantity-takeoff, .route-service-construction-scheduling,
     .route-service-construction-planning) .design-breadcrumb,
-.route-projects .pv6-breadcrumb,
-.route-trades .tv12-breadcrumbs,
 .route-trade-detail nav[aria-label="Breadcrumb"] {
   line-height: 20px;
 }
@@ -97,119 +27,92 @@
   :root { --site-breadcrumb-clearance: 16px; }
 }
 
-/* Breadcrumb rail — align the Home link to the established inner-page baseline.
-   Only first-hero spacing and breadcrumb positions are adjusted. */
 html {
   container-type: inline-size;
 }
+
 :root {
   --site-breadcrumb-gutter: max(40px, calc((100cqi - 1180px) / 2));
 }
+
 @media (max-width: 870px) {
   :root { --site-breadcrumb-gutter: max(27px, calc((100cqi - 760px) / 2)); }
 }
+
 @media (max-width: 620px) {
   :root { --site-breadcrumb-gutter: 19px; }
 }
+
 @media (max-width: 375px) {
   :root { --site-breadcrumb-gutter: 16px; }
 }
 
-/* These later-added pages previously used independent header offsets. */
 .route-privacy .privacy-page .privacy-hero,
-.route-work-samples .ws-page .ws-hero,
-.route-testimonials .testimonials-page .utr-hero {
+.route-work-samples .ws-page .ws-hero {
   padding-top: var(--site-breadcrumb-top) !important;
 }
+
 .route-work-samples .ws-hero-inner .ws-hero-copy { align-self: start; }
 
-/* The Projects/Trades directory hero wraps intentionally remain wider. */
 :is(.route-projects, .route-trades) {
   --site-crumb-local-gutter: max(42px, calc((100cqi - 1280px) / 2));
 }
+
 @media (max-width: 1050px) {
   :is(.route-projects, .route-trades) { --site-crumb-local-gutter: 22px; }
 }
+
 @media (max-width: 600px) {
   :is(.route-projects, .route-trades) { --site-crumb-local-gutter: 15px; }
 }
+
 .route-trade-detail { --site-crumb-local-gutter: max(36px, calc((100cqi - 1280px) / 2)); }
+
 @media (max-width: 680px) {
   .route-trade-detail { --site-crumb-local-gutter: 18px; }
 }
+
 .route-privacy { --site-crumb-local-gutter: max(30px, calc((100cqi - 1150px) / 2)); }
-@media (max-width: 850px) { .route-privacy { --site-crumb-local-gutter: 22px; } }
-@media (max-width: 650px) { .route-privacy { --site-crumb-local-gutter: 18px; } }
-.route-work-samples { --site-crumb-local-gutter: max(32px, calc((100cqi - 1170px) / 2)); }
-@media (max-width: 760px) { .route-work-samples { --site-crumb-local-gutter: 22px; } }
-@media (max-width: 550px) { .route-work-samples { --site-crumb-local-gutter: 16px; } }
-.route-testimonials { --site-crumb-local-gutter: max(40px, calc((100cqi - 1180px) / 2)); }
-@media (max-width: 820px) { .route-testimonials { --site-crumb-local-gutter: 24px; } }
-@media (max-width: 620px) { .route-testimonials { --site-crumb-local-gutter: 18px; } }
-:is(.route-service-construction-cost-estimating,
-    .route-service-quantity-takeoff,
-    .route-service-construction-scheduling,
-    .route-service-construction-planning) {
-  --site-crumb-local-gutter: max(40px, calc((100cqi - 1176px) / 2));
-}
-@media (max-width: 870px) {
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) { --site-crumb-local-gutter: var(--site-breadcrumb-gutter); }
+
+@media (max-width: 850px) {
+  .route-privacy { --site-crumb-local-gutter: 22px; }
 }
 
-/* Move only the navigation rail, not the rest of the hero or content grid.
-   Relative positioning leaves the original document flow intact. */
-.route-projects .pv6-page .pv6-breadcrumb,
-.route-trades .tv12-page .tv12-breadcrumbs,
+@media (max-width: 650px) {
+  .route-privacy { --site-crumb-local-gutter: 18px; }
+}
+
+.route-work-samples { --site-crumb-local-gutter: max(32px, calc((100cqi - 1170px) / 2)); }
+
+@media (max-width: 760px) {
+  .route-work-samples { --site-crumb-local-gutter: 22px; }
+}
+
+@media (max-width: 550px) {
+  .route-work-samples { --site-crumb-local-gutter: 16px; }
+}
+
 .route-trade-detail main nav[aria-label="Breadcrumb"],
 .route-privacy .privacy-hero .privacy-breadcrumb,
-.route-work-samples .ws-hero .ws-breadcrumb,
-.route-testimonials .utr-hero .utr-breadcrumb,
-:is(.route-service-construction-cost-estimating,
-    .route-service-quantity-takeoff,
-    .route-service-construction-scheduling,
-    .route-service-construction-planning) .editorial-hero .design-breadcrumb {
+.route-work-samples .ws-hero .ws-breadcrumb {
   position: relative;
   inset-inline-start: calc(var(--site-breadcrumb-gutter) - var(--site-crumb-local-gutter));
   inline-size: fit-content;
   max-inline-size: calc(100% - var(--site-breadcrumb-gutter));
 }
 
-/* Tailwind's existing .container max-width also applies at its breakpoints.
-   Match those limits rather than moving the full page containers. */
 @media (min-width: 640px) and (max-width: 767px) {
   :root { --site-breadcrumb-gutter: max(27px, calc((100cqi - 640px) / 2)); }
-  .route-testimonials { --site-crumb-local-gutter: max(24px, calc((100cqi - 640px) / 2)); }
 }
-@media (min-width: 768px) and (max-width: 820px) {
-  .route-testimonials { --site-crumb-local-gutter: max(24px, calc((100cqi - 768px) / 2)); }
-}
-@media (min-width: 821px) and (max-width: 1023px) {
-  .route-testimonials { --site-crumb-local-gutter: max(40px, calc((100cqi - 768px) / 2)); }
-}
+
 @media (min-width: 871px) and (max-width: 1023px) {
   :root { --site-breadcrumb-gutter: max(40px, calc((100cqi - 768px) / 2)); }
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) { --site-crumb-local-gutter: var(--site-breadcrumb-gutter); }
 }
+
 @media (min-width: 1024px) and (max-width: 1279px) {
   :root { --site-breadcrumb-gutter: max(40px, calc((100cqi - 1024px) / 2)); }
-  .route-testimonials,
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) { --site-crumb-local-gutter: var(--site-breadcrumb-gutter); }
 }
-@media (max-width: 375px) {
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) { --site-crumb-local-gutter: var(--site-breadcrumb-gutter); }
-}
+
 @media (max-width: 360px) {
   .route-trade-detail { --site-crumb-local-gutter: 15px; }
 }

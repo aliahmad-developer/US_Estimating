@@ -1,0 +1,1817 @@
+/* Route-local visual styles migrated from the accepted Phase 1 cascade.
+   Keep before existing page refinements. Shared tokens and keyframes live in root CSS. */
+
+/* From src/app/globals.css — original relative rule order. */
+.route-quote {
+  --navy: #102c49;
+  --navy-deep: #0c233b;
+  --blue: #1c507f;
+  --blue-strong: #25649e;
+  --blue-soft: #eaf3f9;
+  --orange: #ff8c39;
+  --orange-light: #ffb966;
+  --orange-deep: #cb551b;
+  --green: #29816c;
+  --paper: #ffffff;
+  --canvas: #f7f9fc;
+  --text: #152a3f;
+  --muted: #62778a;
+  --line: #dce5ed;
+  --shadow: 0 24px 70px rgba(16, 44, 73, 0.11);
+  --radius: 18px;
+  --ease: cubic-bezier(0.23, 0.8, 0.24, 1);
+}
+
+.route-quote {
+  scroll-behavior: smooth;
+  scroll-padding-top: 94px;
+}
+
+.route-quote a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.route-quote button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.route-quote a,
+.route-quote button {
+  touch-action: manipulation;
+}
+
+.route-quote button:focus-visible,
+.route-quote a:focus-visible,
+.route-quote [tabindex]:focus-visible {
+  outline: 3px solid #fa9c4a;
+  outline-offset: 4px;
+}
+
+.route-quote ::selection {
+  background: #cde8fa;
+  color: var(--navy);
+}
+
+.route-quote .eyebrow::before {
+  content: "";
+  width: 23px;
+  height: 2px;
+  background: var(--orange);
+}
+
+.route-quote .eyebrow.light {
+  color: #cfdcec;
+}
+
+.route-quote .eyebrow.light::before {
+  background: var(--orange-light);
+}
+
+.route-quote h1,
+.route-quote h2,
+.route-quote h3 {
+  margin-top: 0;
+}
+
+.route-quote h1,
+.route-quote h2,
+.route-quote h3 {
+  font-family: "Cabin", "Segoe UI", Arial, sans-serif;
+}
+
+.route-quote h1 {
+  font-size: clamp(49px, 5.2vw, 76px);
+  line-height: 1.045;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.route-quote h2 {
+  font-size: clamp(32px, 3.65vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-weight: 750;
+  margin: 15px 0 16px;
+}
+
+.route-quote h3 {
+  letter-spacing: -0.025em;
+}
+
+.route-quote .button:hover {
+  transform: translateY(-2px);
+}
+
+.route-quote .button:active {
+  transform: translateY(0);
+}
+
+.route-quote .button-primary:hover {
+  background: linear-gradient(112deg, #ffc06b, #ff983e);
+  box-shadow: 0 14px 28px rgba(240, 122, 39, 0.27);
+}
+
+.route-quote .dropdown::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 0;
+  right: 0;
+  height: 15px;
+}
+
+.route-quote .dropdown a {
+  display: flex;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  align-items: flex-start;
+}
+
+.route-quote .dropdown a:hover,
+.route-quote .dropdown a:focus-visible {
+  background: #f0f6fa;
+}
+
+.route-quote .dropdown a svg {
+  width: 18px;
+  height: 18px;
+  color: var(--blue);
+  flex: none;
+  margin-top: 2px;
+}
+
+.route-quote .dropdown strong {
+  font-size: 12px;
+  display: block;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.route-quote .dropdown small {
+  font-size: 11px;
+  display: block;
+  color: #6e8090;
+  line-height: 1.5;
+}
+
+.route-quote .service:hover {
+  transform: translateY(-3px);
+  border-color: #bcd2e3;
+  box-shadow: 0 18px 35px rgba(18, 54, 83, 0.07);
+}
+
+.route-quote .service.feature:nth-child(2) {
+  background: #fbfcfe;
+}
+
+.route-quote .service.feature:nth-child(2)::after {
+  border-color: #f3d5c1;
+  box-shadow:
+    0 0 0 28px #fff7f2,
+    0 0 0 64px #fffbf8;
+}
+
+.route-quote .service.feature:nth-child(2) .service-symbol {
+  background: #fff0e6;
+  color: var(--orange-deep);
+}
+
+.route-quote .service.compact {
+  padding: 22px 25px;
+  min-height: 138px;
+  display: grid;
+  grid-template-columns: 46px 1fr 18px;
+  align-items: center;
+  gap: 17px;
+}
+
+.route-quote .service.compact h3 {
+  font-size: 17px;
+  margin: 0 0 7px;
+}
+
+.route-quote .service.compact p {
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.58;
+}
+
+.route-quote .samples::before {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -160px;
+  height: 530px;
+  width: 530px;
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 80px rgba(255, 255, 255, 0.023),
+    0 0 0 160px rgba(255, 255, 255, 0.014);
+}
+
+.route-quote .samples h2 {
+  color: #fff;
+}
+
+.route-quote .samples .eyebrow {
+  color: #d3e4f1;
+}
+
+.route-quote .estimate-layout .e-tr i:nth-child(2) {
+  background: #e4b28f;
+}
+
+.route-quote .gantt-row:nth-child(2) b {
+  margin-left: 7%;
+  width: 35%;
+}
+
+.route-quote .gantt-row:nth-child(3) b {
+  margin-left: 21%;
+  width: 26%;
+  background: #f1a16b;
+}
+
+.route-quote .gantt-row:nth-child(4) b {
+  margin-left: 10%;
+  width: 49%;
+}
+
+.route-quote .gantt-row:nth-child(5) b {
+  margin-left: 34%;
+  width: 27%;
+}
+
+.route-quote .quote:first-child {
+  border-color: var(--orange);
+}
+
+.route-quote .quote blockquote {
+  font-size: 18px;
+  letter-spacing: -0.012em;
+  line-height: 1.55;
+  color: #263d51;
+  font-weight: 560;
+  margin: 0 0 24px;
+  max-width: 500px;
+}
+
+.route-quote .footer h3 {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+  margin: 1px 0 18px;
+}
+
+.route-quote .footer ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.route-quote .footer li,
+.route-quote .footer li a {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #607589;
+}
+
+.route-quote .footer a:hover {
+  color: var(--blue);
+}
+
+.route-quote .motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(17px);
+  transition:
+    opacity 0.62s var(--ease),
+    transform 0.62s var(--ease);
+}
+
+.route-quote .motion-ready [data-reveal].shown {
+  opacity: 1;
+  transform: none;
+}
+
+.route-quote .motion-ready [data-reveal][data-delay="1"] {
+  transition-delay: 80ms;
+}
+
+.route-quote .motion-ready [data-reveal][data-delay="2"] {
+  transition-delay: 145ms;
+}
+
+.route-quote .motion-ready [data-reveal][data-delay="3"] {
+  transition-delay: 190ms;
+}
+
+@media (max-width: 870px) {
+  .route-quote .service.compact {
+    grid-template-columns: 43px 1fr 12px;
+    padding: 18px;
+    gap: 11px;
+  }
+
+  .route-quote .service.compact h3 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 620px) {
+  .route-quote h2 {
+    font-size: clamp(32px, 8vw, 42px);
+  }
+
+  .route-quote .service.compact {
+    min-height: 121px;
+    grid-template-columns: 43px 1fr 18px;
+    padding: 17px 19px;
+  }
+
+  .route-quote .service.compact h3 {
+    font-size: 16px;
+  }
+
+  .route-quote .quote blockquote {
+    font-size: 17px;
+    margin-bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-quote {
+    scroll-behavior: auto;
+  }
+
+  .route-quote *::before,
+.route-quote *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .route-quote .motion-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.route-quote input,
+.route-quote textarea,
+.route-quote select {
+  font: inherit;
+}
+
+.route-quote input:focus-visible,
+.route-quote select:focus-visible,
+.route-quote textarea:focus-visible {
+  outline: 3px solid #fdb76f;
+  outline-offset: 2px;
+}
+
+.route-quote .inner-hero:after {
+  content: "";
+  position: absolute;
+  right: 3vw;
+  bottom: -130px;
+  width: 330px;
+  height: 330px;
+  border: 1px solid #cfdeea;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 54px #eaf2f755,
+    0 0 0 110px #fff0e744;
+  pointer-events: none;
+}
+
+.route-quote .inner-hero h1 {
+  font-size: clamp(42px, 4.85vw, 68px);
+  max-width: 850px;
+  margin: 20px 0 15px;
+}
+
+.route-quote .inner-hero p {
+  font-size: 16px;
+  max-width: 700px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.route-quote .inner-hero h1 span {
+  color: var(--blue);
+}
+
+.route-quote .inner-hero h1 em {
+  font-style: normal;
+  color: var(--orange-deep);
+}
+
+.route-quote .form-panel h2 {
+  font-size: 29px;
+  line-height: 1.2;
+  margin: 0 0 9px;
+}
+
+.route-quote .form-section legend {
+  font-family: "Cabin", "Segoe UI", sans-serif;
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.route-quote .field.full {
+  grid-column: 1/-1;
+}
+
+.route-quote .field label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #30495e;
+  display: block;
+}
+
+.route-quote .field input,
+.route-quote .field textarea,
+.route-quote .field select {
+  appearance: none;
+  width: 100%;
+  min-height: 47px;
+  border: 1px solid #d4e0e9;
+  border-radius: 9px;
+  background: #fbfdff;
+  color: #233d52;
+  padding: 12px 13px;
+  font-size: 13px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.route-quote .field input::placeholder,
+.route-quote .field textarea::placeholder {
+  color: #99a8b6;
+}
+
+.route-quote .field textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.route-quote .field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%236A8193\" stroke-width=\"2\"%3E%3Cpath d=\"m6 9 6 6 6-6\"/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  padding-right: 35px;
+}
+
+.route-quote .field input:focus,
+.route-quote .field textarea:focus,
+.route-quote .field select:focus {
+  background: #fff;
+  border-color: #5184ae;
+  box-shadow: 0 0 0 3px #dcebf5;
+  outline: none;
+}
+
+.route-quote .form-footer .button {
+  font-size: 13px;
+  min-width: 187px;
+}
+
+.route-quote .form-footer p {
+  font-size: 11px;
+  margin: 13px 0 0;
+  line-height: 1.6;
+}
+
+.route-quote .quote-layout .form-panel {
+  padding: 37px 39px;
+}
+
+.route-quote .rail-card::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -70px;
+  width: 210px;
+  height: 210px;
+  border: 1px solid #ffffff2b;
+  border-radius: 50%;
+  box-shadow: 0 0 0 36px #ffffff0c;
+  pointer-events: none;
+}
+
+.route-quote .rail-card h3 {
+  font-size: 22px;
+  margin: 0 0 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.route-quote .rail-card p {
+  font-size: 12px;
+  color: #cbdae8;
+  margin: 0 0 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.route-quote .rail-steps li {
+  display: flex;
+  align-items: start;
+  gap: 11px;
+  font-size: 12px;
+  color: #f0f6fb;
+  line-height: 1.45;
+}
+
+.route-quote .rail-steps b {
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  background: #ffffff1c;
+  border: 1px solid #ffffff33;
+  border-radius: 7px;
+  color: #ffc184;
+}
+
+.route-quote .rail-note h4 {
+  font-size: 13px;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+
+.route-quote .rail-note p {
+  font-size: 12px;
+  color: #6e8292;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.route-quote .rail-note a {
+  font-weight: 750;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: #b5cddd;
+  text-underline-offset: 3px;
+}
+
+.route-quote .choice:has(input:checked) {
+  border-color: #6599c0;
+  background: #f0f7fc;
+}
+
+.route-quote .file-zone input[type="file"] {
+  min-height: auto;
+  border: none;
+  padding: 0;
+  background: transparent;
+  font-size: 12px;
+  color: #536c81;
+  width: 100%;
+}
+
+@media (max-width: 1080px) {
+  .route-quote .quote-layout .form-panel {
+    padding: 30px 29px;
+  }
+}
+
+@media (max-width: 620px) {
+  .route-quote .inner-hero h1 {
+    font-size: clamp(39px, 10vw, 53px);
+  }
+
+  .route-quote .inner-hero p {
+    font-size: 14px;
+  }
+
+  .route-quote .quote-layout .form-panel {
+    padding: 25px 20px 29px;
+    border-radius: 15px;
+  }
+
+  .route-quote .form-panel h2 {
+    font-size: 27px;
+  }
+
+  .route-quote .field.full {
+    grid-column: 1;
+  }
+
+  .route-quote .inner-hero:after {
+    right: -190px;
+  }
+}
+
+@media (max-width: 375px) {
+  .route-quote .quote-layout .form-panel {
+    padding: 22px 16px;
+  }
+
+  .route-quote .form-footer .button {
+    width: 100%;
+  }
+}
+
+.route-quote .inner-hero:after {
+  width: 190px;
+  height: 190px;
+  right: 1vw;
+  bottom: -128px;
+  box-shadow:
+    0 0 0 34px #eaf2f73d,
+    0 0 0 66px #fff0e73a;
+}
+
+.route-quote .inner-hero h1 {
+  font-size: clamp(34px, 3.5vw, 50px);
+  letter-spacing: -0.049em;
+  margin: 10px 0 10px;
+  max-width: 720px;
+  line-height: 1.09;
+}
+
+.route-quote .inner-hero p {
+  max-width: 770px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.route-quote .inner-hero .eyebrow {
+  font-size: 10px;
+}
+
+.route-quote .form-panel h2 {
+  font-size: 27px;
+  margin-bottom: 9px;
+}
+
+.route-quote .form-section legend {
+  margin-bottom: 12px;
+}
+
+.route-quote .quote-rail .rail-card {
+  border-radius: 15px;
+}
+
+@media (max-width: 620px) {
+  .route-quote .inner-hero h1 {
+    font-size: clamp(32px, 8vw, 42px);
+  }
+
+  .route-quote .inner-hero p {
+    font-size: 13px;
+  }
+
+  .route-quote .inner-hero:after {
+    display: none;
+  }
+
+  .route-quote .quote-layout .form-panel {
+    padding: 24px 20px 28px;
+  }
+}
+
+.route-quote .quote-layout .form-panel {
+  padding: 28px 36px 31px;
+}
+
+.route-quote .inner-hero:has(+ .quote-main) {
+  padding-bottom: 26px;
+}
+
+.route-quote .quote-context a {
+  color: #1a5a92;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.route-quote .quote-layout .form-section {
+  margin-bottom: 16px;
+}
+
+.route-quote .quote-layout .form-divider {
+  margin: 16px 0 19px;
+}
+
+.route-quote .quote-layout .field-grid {
+  column-gap: 16px;
+  row-gap: 13px;
+}
+
+.route-quote .quote-layout .form-section legend {
+  margin-bottom: 11px;
+}
+
+.route-quote .quote-layout .field textarea {
+  min-height: 92px;
+}
+
+.route-quote .file-zone input[type="file"] {
+  border: 1px solid #c9dae9;
+  border-radius: 8px;
+  padding: 9px;
+  background: #fff;
+  max-width: 100%;
+}
+
+.route-quote .file-list:empty {
+  display: none;
+}
+
+.route-quote .file-zone input[type="file"]:focus-visible {
+  outline: 3px solid #f7a864;
+  outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .route-quote .quote-layout .form-panel {
+    padding: 23px 19px;
+  }
+}
+
+@media (max-width: 375px) {
+  .route-quote .quote-layout .form-panel {
+    padding: 22px 15px;
+  }
+}
+
+@media (max-width: 870px) {
+  .route-quote .quote-rail .rail-card {
+    grid-column: 1/-1;
+  }
+
+  .route-quote .quote-rail .rail-note {
+    margin: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .route-quote .quote-rail .rail-card {
+    grid-column: auto;
+  }
+}
+
+.route-quote .quote-layout .form-panel {
+  padding: 30px 34px 29px;
+}
+
+.route-quote .quote-layout .form-panel h2 {
+  margin-bottom: 7px;
+}
+
+.route-quote .quote-layout .form-intro {
+  margin-bottom: 14px;
+  max-width: 560px;
+}
+
+.route-quote .quote-layout .quote-context {
+  margin-bottom: 25px;
+}
+
+.route-quote .quote-layout .form-section {
+  margin: 0;
+}
+
+.route-quote .quote-layout .form-section legend {
+  font-size: 15px;
+  margin-bottom: 15px;
+  line-height: 1.35;
+}
+
+.route-quote .quote-layout .legend-separator {
+  color: #9bb0c0;
+  font-weight: 500;
+  padding-inline: 3px;
+}
+
+.route-quote .quote-layout .form-divider {
+  margin: 23px 0;
+}
+
+.route-quote .quote-layout .field-grid {
+  column-gap: 14px;
+  row-gap: 13px;
+}
+
+.route-quote .quote-layout .contact-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.route-quote .quote-layout .project-fields {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.route-quote .quote-layout .field label,
+.route-quote .quote-layout .document-method-heading label {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.route-quote .quote-layout .field input,
+.route-quote .quote-layout .field select,
+.route-quote .quote-layout .document-method input {
+  font-size: 13px;
+  min-height: 44px;
+}
+
+.route-quote .quote-layout .field textarea {
+  min-height: 74px;
+  resize: vertical;
+}
+
+.route-quote .quote-layout .field-hint {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.route-quote .quote-layout .trade-details[hidden] {
+  display: none !important;
+}
+
+.route-quote .quote-layout .document-help {
+  margin: -4px 0 14px;
+  max-width: 630px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #62798a;
+}
+
+.route-quote .quote-layout .document-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.route-quote .quote-layout .document-method {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 139px;
+  background: #f8fbfd;
+  border: 1px solid #dce7ef;
+  border-radius: 11px;
+  padding: 15px;
+  transition:
+    border-color 0.18s,
+    background 0.18s;
+}
+
+.route-quote .quote-layout .document-method:focus-within {
+  border-color: #76a6c9;
+  background: #f4f9fd;
+}
+
+.route-quote .quote-layout .document-method.has-files {
+  border-color: #6a9abe;
+  background: #edf7fd;
+}
+
+.route-quote .quote-layout .document-method-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.route-quote .quote-layout .document-symbol {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  background: #e5f0fa;
+  color: #1c507f;
+  border-radius: 8px;
+  font-size: 21px;
+  line-height: 1;
+  flex: none;
+}
+
+.route-quote .quote-layout .document-method input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 7px 8px;
+  min-height: 42px;
+  background: #fff;
+  border: 1px solid #d6e3ec;
+  border-radius: 8px;
+  color: #4d6577;
+  font-size: 11px;
+}
+
+.route-quote
+  .quote-layout
+  .document-method
+  input[type="file"]::file-selector-button {
+  background: #e7f2fa;
+  border: 0;
+  padding: 7px 9px;
+  border-radius: 5px;
+  color: #174b76;
+  font-weight: 800;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.route-quote .quote-layout .document-method input[type="url"] {
+  width: 100%;
+  border: 1px solid #d6e3ec;
+  border-radius: 8px;
+  padding: 11px 12px;
+  background: #fff;
+  color: #233d52;
+}
+
+.route-quote .quote-layout .document-method .field-hint {
+  display: block;
+  color: #74899b;
+}
+
+.route-quote .quote-layout .document-method .file-list:empty {
+  display: none;
+}
+
+.route-quote .quote-layout .document-method .file-list {
+  font-size: 11px;
+  color: #2c6789;
+  overflow-wrap: anywhere;
+}
+
+.route-quote .quote-layout .document-error {
+  margin: 10px 0 0;
+  color: #a53e31;
+  font-weight: 650;
+  font-size: 12px;
+}
+
+.route-quote .quote-layout .document-error[hidden] {
+  display: none;
+}
+
+.route-quote .quote-layout [aria-invalid="true"] {
+  border-color: #bc5945 !important;
+  box-shadow: 0 0 0 2px rgba(188, 89, 69, 0.12);
+}
+
+.route-quote .quote-layout .notes-field {
+  margin-top: 16px;
+}
+
+.route-quote .quote-layout .form-footer {
+  margin-top: 23px;
+  padding-top: 20px;
+}
+
+.route-quote .quote-layout .form-footer p {
+  font-size: 11px;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 870px) {
+  .route-quote .quote-layout .contact-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .route-quote .quote-layout .form-panel {
+    padding: 24px 19px 27px;
+  }
+
+  .route-quote .quote-layout .contact-fields,
+  .route-quote .quote-layout .project-fields,
+  .route-quote .quote-layout .document-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .route-quote .quote-layout .document-method {
+    min-height: 0;
+  }
+
+  .route-quote .quote-layout .form-divider {
+    margin: 19px 0;
+  }
+
+  .route-quote .quote-layout .form-section legend {
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 375px) {
+  .route-quote .quote-layout .form-panel {
+    padding: 22px 15px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-quote .quote-layout .document-method {
+    transition: none;
+  }
+}
+
+.route-quote {
+  --nav-v2-ink: #102c49;
+  --nav-v2-muted: #5e768c;
+  --nav-v2-orange: #ff9c46;
+  --nav-v2-line: #dce6ee;
+}
+
+.route-quote .design-breadcrumb a {
+  color: #356789;
+  text-decoration: none;
+}
+
+.route-quote .design-breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.route-quote .design-breadcrumb span[aria-current] {
+  color: #204b6b;
+}
+
+.route-quote .design-breadcrumb [aria-hidden] {
+  color: #a2b8c9;
+}
+
+.route-quote
+  .trade-teaser-visual
+  > div:not(.teaser-header):not(.teaser-footer) {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 2px;
+  border-bottom: 1px solid #e8edf2;
+}
+
+.route-quote .trade-teaser-visual > div > span:not(.teaser-header span) {
+  font-size: 12px;
+  color: #9aafbf;
+  font-weight: 850;
+}
+
+@media (max-width: 620px) {
+  .route-quote
+    .trade-teaser-visual
+    > div:not(.teaser-header):not(.teaser-footer) {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 14px 2px;
+  }
+}
+
+.route-quote {
+  --header-height: 80px;
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.route-quote {
+  scroll-padding-top: calc(var(--header-height) + 18px);
+}
+
+@media (max-width: 1239px) {
+  .route-quote {
+    --header-height: 73px;
+  }
+}
+
+@media (max-width: 620px) {
+  .route-quote {
+    --header-height: 68px;
+  }
+}
+
+.route-quote {
+  --nav-safe-top: env(safe-area-inset-top, 0px);
+}
+
+.route-quote {
+  scroll-padding-top: calc(var(--header-height) + 22px);
+}
+
+@media (min-width: 1240px) {
+  .route-quote {
+    --header-height: 80px;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 1239px) {
+  .route-quote {
+    --header-height: calc(73px + var(--nav-safe-top));
+  }
+}
+
+@media (max-width: 620px) {
+  .route-quote {
+    --header-height: calc(68px + var(--nav-safe-top));
+  }
+}
+
+.route-quote .page-about .tools-panel > p:not(.tool-legal) {
+  margin-top: 20px;
+}
+
+@media (max-width: 620px) {
+  .route-quote .page-services .folio-line span:not(.folio-dash) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 12px !important;
+  }
+}
+
+.route-quote {
+  --ui-ink: #102e4b;
+  --ui-steel: #47677f;
+  --ui-sky: #eaf3f9;
+  --ui-stroke: #d6e4ee;
+  --ui-copper: #e88642;
+}
+
+.route-quote .inner-hero::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  right: -2%;
+  top: 0;
+  height: 100%;
+  width: 47%;
+  background-image:
+    linear-gradient(#b2d5ea18 1px, transparent 1px),
+    linear-gradient(90deg, #b2d5ea18 1px, transparent 1px);
+  background-size: 30px 30px;
+  transform: skewX(-13deg);
+  z-index: -1;
+}
+
+.route-quote .inner-hero:after {
+  pointer-events: none !important;
+  opacity: 0.5;
+}
+
+.route-quote .inner-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.route-quote .inner-hero .design-breadcrumb,
+.route-quote .inner-hero .design-breadcrumb a {
+  color: #bed6e6;
+}
+
+.route-quote .inner-hero .eyebrow {
+  color: #ffb57d !important;
+}
+
+.route-quote .inner-hero h1 {
+  color: #fff !important;
+  max-width: 770px !important;
+  letter-spacing: -0.045em;
+}
+
+.route-quote .inner-hero p {
+  color: #cfe3f0 !important;
+  max-width: 660px !important;
+  font-size: clamp(14px, 1.2vw, 17px) !important;
+  line-height: 1.68;
+}
+
+.route-quote .quote-prep-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.route-quote .quote-prep strong {
+  display: block;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.route-quote .quote-prep small {
+  display: block;
+  color: #c8dce8;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+
+.route-quote .quote-main:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #e69552 0 24%, #c5dfe9 24% 100%);
+}
+
+.route-quote .quote-layout .form-panel {
+  border: 1px solid #d4e3ee;
+  border-top: 4px solid #e79653;
+  background: #fff;
+  box-shadow: 0 23px 58px #163c5810;
+  border-radius: 16px;
+  padding: clamp(22px, 3vw, 40px) !important;
+  min-width: 0;
+}
+
+.route-quote .quote-form-title h2 {
+  font-size: clamp(25px, 2.7vw, 36px) !important;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #123452;
+  margin: 0 0 8px !important;
+}
+
+.route-quote .quote-layout .form-intro {
+  font-size: 13px;
+  max-width: 650px !important;
+  margin-bottom: 18px !important;
+}
+
+.route-quote .quote-context svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: #358263;
+}
+
+.route-quote .quote-context a {
+  color: #17638f;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.route-quote .quote-layout .form-section legend {
+  color: #113756;
+  font-size: 15px !important;
+}
+
+.route-quote .quote-layout .form-divider {
+  border-color: #e0e9f0;
+}
+
+.route-quote .quote-layout .field input,
+.route-quote .quote-layout .field select,
+.route-quote .quote-layout .document-method input,
+.route-quote .quote-layout .field textarea {
+  border-radius: 9px;
+}
+
+.route-quote .quote-layout .field input:focus,
+.route-quote .quote-layout .field select:focus,
+.route-quote .quote-layout .field textarea:focus {
+  outline: 2px solid #6eadd3;
+  outline-offset: 1px;
+}
+
+.route-quote .quote-layout .document-method {
+  background: #f7fbfd;
+  border-radius: 11px !important;
+}
+
+.route-quote .quote-layout .form-footer .button-primary {
+  min-height: 51px;
+  font-size: 14px;
+  padding-inline: 24px;
+  box-shadow: 0 10px 24px #e7954a35;
+}
+
+.route-quote .rail-card h3 {
+  font-size: clamp(21px, 2vw, 27px) !important;
+  letter-spacing: -0.022em;
+  line-height: 1.19;
+  margin-bottom: 13px !important;
+}
+
+.route-quote .rail-card p {
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+  margin-bottom: 20px !important;
+  color: #c8dbea;
+}
+
+.route-quote .rail-steps li {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  gap: 12px;
+}
+
+.route-quote .rail-steps b {
+  border-radius: 6px !important;
+  background: #ffffff13;
+  border: 1px solid #ffffff21;
+  flex: none;
+}
+
+.route-quote .rail-note h4 {
+  font-size: 14px !important;
+  line-height: 1.25;
+}
+
+.route-quote .rail-note p {
+  font-size: 12px !important;
+  line-height: 1.65;
+}
+
+@media (min-width: 871px) and (min-height: 860px) and (max-height: 999px) {
+  .route-quote .rail-note p {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 1050px) and (min-width: 871px) {
+  .route-quote .quote-layout .contact-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .route-quote .contact-fields > .field:nth-child(3) {
+    grid-column: 1/-1;
+  }
+}
+
+@media (max-width: 870px) {
+  .route-quote .rail-title-strip {
+    grid-column: 1/-1;
+    margin-bottom: 0;
+  }
+
+  .route-quote .rail-card {
+    grid-column: 1/-1;
+  }
+}
+
+@media (max-width: 620px) {
+  .route-quote .quote-prep {
+    margin-top: 20px;
+    align-items: flex-start;
+  }
+
+  .route-quote .quote-layout .form-panel {
+    padding: 23px 18px !important;
+  }
+
+  .route-quote .quote-brief-label {
+    display: none;
+  }
+
+  .route-quote .quote-form-title h2 {
+    font-size: 29px !important;
+  }
+
+  .route-quote .quote-layout .form-footer .button-primary {
+    width: 100%;
+  }
+}
+
+.route-quote .page-testimonials .review-arrow:hover:not(:disabled) {
+  background: #e5f1f8;
+  border-color: #478bb4;
+}
+
+.route-quote .page-testimonials .review-archive[open] .archive-icon {
+  transform: rotate(45deg);
+}
+
+.route-quote.page-work-samples .work-art-toolbar span:nth-child(2) {
+  opacity: 0.65;
+}
+
+.route-quote.page-work-samples .work-art-toolbar span:nth-child(3) {
+  opacity: 0.35;
+}
+
+.route-quote.page-work-samples .work-art-grid>div:nth-child(-n/**/+3) {
+  background: #e7f0f7;
+  color: #1b537b;
+  font-weight: 850;
+  font-size: 9px;
+  letter-spacing: 0.07em;
+}
+
+.route-quote .new-design .service-diagram .chart-bars rect:nth-child(3) {
+  fill: #ed9b59;
+  opacity: 1;
+}
+
+.route-quote .new-design .service-diagram .svg-gantt rect:nth-child(3) {
+  fill: #e99755;
+  opacity: 1;
+}
+
+.route-quote .inner-hero .design-breadcrumb [aria-current="page"],
+.route-quote .inner-hero .design-breadcrumb span:last-child {
+  color: #e1edf6 !important;
+}
+
+.route-quote .quote-layout .form-panel {
+  border-radius: 14px !important;
+  border-top: 3px solid #ed9c58 !important;
+  box-shadow: 0 28px 70px rgba(12, 44, 70, 0.085) !important;
+}
+
+.route-quote .quote-layout .form-panel .form-badge {
+  background: #fdf2e8;
+  color: #9c5e31;
+}
+
+.route-quote .quote-layout .field input,
+.route-quote .quote-layout .field select,
+.route-quote .quote-layout .document-method input,
+.route-quote .quote-layout .field textarea {
+  font-size: 14px !important;
+  min-height: 48px !important;
+  background: #fff !important;
+  border-color: #cbdce7 !important;
+}
+
+.route-quote .quote-layout .field input::placeholder,
+.route-quote .quote-layout .field textarea::placeholder {
+  color: #788b9c !important;
+}
+
+.route-quote .quote-layout .field input:focus-visible,
+.route-quote .quote-layout .field select:focus-visible,
+.route-quote .quote-layout .field textarea:focus-visible,
+.route-quote .quote-layout .document-method input:focus-visible {
+  border-color: #2b729f !important;
+  outline: 3px solid #b5d6ea !important;
+  outline-offset: 1px;
+}
+
+.route-quote .quote-layout .document-method {
+  border-color: #d4e3ec;
+  transition:
+    border-color 0.18s,
+    background 0.18s;
+}
+
+.route-quote .rail-card h3 {
+  max-width: 310px;
+  font-size: clamp(21px, 2vw, 25px) !important;
+}
+
+.route-quote .rail-card p {
+  max-width: 320px;
+  margin-bottom: 15px !important;
+}
+
+.route-quote .rail-steps li {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  gap: 10px !important;
+}
+
+.route-quote .rail-steps b {
+  width: 25px;
+  height: 25px;
+}
+
+.route-quote .rail-note h4 {
+  font-size: 12.5px !important;
+  margin-bottom: 4px !important;
+}
+
+.route-quote .rail-note p {
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  color: #526e82 !important;
+}
+
+.route-quote .quote-rail .rail-note:last-child {
+  margin-bottom: 0;
+}
+
+.route-quote .quote-wizard-progress {
+  display: none;
+}
+
+@media (min-width: 871px) and (max-height: 795px) {
+  .route-quote .rail-card .eyebrow {
+    margin-bottom: 8px !important;
+  }
+
+  .route-quote .rail-card h3 {
+    font-size: 21px !important;
+    line-height: 1.18 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .route-quote .rail-card p {
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 10px !important;
+  }
+
+  .route-quote .rail-steps li {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  .route-quote .rail-note p {
+    font-size: 10.5px !important;
+    line-height: 1.35 !important;
+  }
+
+  .route-quote .rail-note h4 {
+    margin-bottom: 2px !important;
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 870px) {
+  .route-quote .rail-title-strip,
+  .route-quote .rail-card {
+    grid-column: 1/-1;
+  }
+
+  .route-quote .wizard-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .route-quote .wizard-progress-top strong {
+    color: #113958;
+    font-size: 16px;
+    letter-spacing: -0.015em;
+  }
+
+  .route-quote #quote-progress-count {
+    font-size: 11px;
+    color: #4a7290;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .route-quote .wizard-segments {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 13px;
+  }
+
+  .route-quote .wizard-segments i {
+    height: 4px;
+    border-radius: 999px;
+    background: #dce8f0;
+    transition: background 0.2s;
+  }
+
+  .route-quote .wizard-segments i.is-current {
+    background: #e9914e;
+  }
+
+  .route-quote #quote-progress-context {
+    font-size: 12px;
+    color: #607a8b;
+    line-height: 1.45;
+    margin: 11px 0 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .route-quote .inner-hero h1 {
+    font-size: clamp(30px, 8vw, 38px) !important;
+    margin-bottom: 8px !important;
+  }
+
+  .route-quote .inner-hero p {
+    font-size: 13px !important;
+    line-height: 1.52 !important;
+  }
+
+  .route-quote .quote-prep strong {
+    font-size: 12px !important;
+  }
+
+  .route-quote .quote-prep small {
+    font-size: 11px !important;
+  }
+
+  .route-quote .quote-layout .form-panel {
+    padding: 21px 18px 24px !important;
+    border-radius: 11px !important;
+  }
+
+  .route-quote .quote-form-title h2 {
+    font-size: 28px !important;
+    margin-bottom: 5px !important;
+  }
+
+  .route-quote .quote-layout .form-intro {
+    font-size: 12px !important;
+    margin-bottom: 11px !important;
+  }
+
+  .route-quote .quote-layout .contact-fields,
+  .route-quote .quote-layout .project-fields,
+  .route-quote .quote-layout .document-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .route-quote .quote-layout .field label {
+    font-size: 12px !important;
+  }
+
+  .route-quote .quote-layout .field input,
+  .route-quote .quote-layout .field select,
+  .route-quote .quote-layout .document-method input,
+  .route-quote .quote-layout .field textarea {
+    font-size: 16px !important;
+    min-height: 49px !important;
+  }
+
+  .route-quote .quote-layout .field-grid {
+    row-gap: 14px !important;
+  }
+
+  .route-quote .quote-layout .document-method {
+    min-height: 0 !important;
+    padding: 13px !important;
+  }
+
+  .route-quote .quote-rail {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .route-quote .rail-card {
+    grid-column: 1;
+  }
+
+  .route-quote .rail-note {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 360px) {
+  .route-quote .inner-hero p {
+    font-size: 12px !important;
+  }
+}
+
+.route-quote .page-testimonials .review-arrow:not(:disabled):hover {
+  transform: translateY(-2px) !important;
+  border-color: #d58241 !important;
+  background: #f5f9fc !important;
+}
+
+.route-quote .page-testimonials .review-arrow:last-child:not(:disabled):hover {
+  background: #205c84 !important;
+  color: #fff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-quote .wizard-segments i,
+  .route-quote .quote-wizard-step {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 620px) {
+  .route-quote .quote-prep {
+    display: none !important;
+  }
+
+  .route-quote .quote-layout .form-panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .route-quote .quote-layout .form-panel > .form-badge {
+    display: none !important;
+  }
+
+  .route-quote .quote-layout .form-panel > .form-intro {
+    display: none !important;
+  }
+
+  .route-quote .quote-layout .form-panel > .quote-form-title {
+    order: 0;
+  }
+
+  .route-quote .quote-layout .form-panel > .quote-wizard-progress {
+    order: 1;
+  }
+
+  .route-quote .quote-layout .form-panel > form {
+    order: 2;
+  }
+
+  .route-quote .quote-layout .form-panel > .quote-context {
+    order: 3;
+    margin: 22px 0 0 !important;
+  }
+
+  .route-quote .inner-hero {
+    padding-top: 96px !important;
+    padding-bottom: 21px !important;
+  }
+
+  .route-quote .inner-hero .eyebrow {
+    margin: 8px 0 0 !important;
+  }
+
+  .route-quote .inner-hero p {
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 870px) {
+  .route-quote .wizard-back[hidden],
+  .route-quote .wizard-next[hidden] {
+    display: none !important;
+  }
+}
+
+.route-quote {
+  --drawing-ink: #153e5a;
+  --drawing-blue: #2e6f9b;
+  --drawing-line: #c1d8e7;
+  --drawing-paper: #fbfbf7;
+  --measuring-yellow: #f1b634;
+  --measure-orange: #e68a3d;
+}
+
+.route-quote .home #services {
+  position: relative;
+  background: #fff !important;
+}
+
+.route-quote .home #services:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(12px, 4vw, 80px);
+  width: 1px;
+  background: linear-gradient(#bed6e4, transparent);
+  pointer-events: none;
+}
+
+.route-quote .home .process-step:not(:last-child)::after {
+  content: "➜";
+  position: absolute;
+  top: 10px;
+  left: calc(100% + 9px);
+  color: #cc7835;
+  font-size: 18px;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  z-index: 2;
+}
+
+@media (max-width: 700px) {
+  .route-quote .home .process-step:not(:last-child)::after {
+    display: none;
+  }
+}
+
+/* From src/styles/base/breadcrumb-alignment.css — original relative rule order. */
+.route-quote .inner-hero,
+.route-quote .page-quote .inner-hero {
+  padding-top: var(--site-breadcrumb-top) !important;
+}
+
+/* From src/styles/base/inner-page-typography.css — original relative rule order. */
+.route-quote .inner-hero h1 {
+  font-size: var(--us-type-hero) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.034em !important;
+  font-weight: 850;
+  text-wrap: balance;
+}
+
+.route-quote section h2 {
+  font-size: var(--us-type-section) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.028em !important;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.route-quote .inner-hero > .container > p {
+  font-size: var(--us-type-hero-copy) !important;
+  line-height: 1.63 !important;
+  text-wrap: pretty;
+}
