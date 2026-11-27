@@ -50,7 +50,7 @@ export default async function ServicePage({ params }: Props) {
   };
 
   return (
-    <PageShell className={`route-service-${service.slug}`} breadcrumbs={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: service.title, path: `/services/${service.slug}` }]}>
+    <PageShell className={`route-service-${service.slug} route-service-detail`} breadcrumbs={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: service.title, path: `/services/${service.slug}` }]}>
       <ServiceDetail service={service} />
       <script
         type="application/ld+json"

@@ -1,4606 +1,1068 @@
-/* Route-local visual styles migrated from the accepted Phase 1 cascade.
-   Keep before existing page refinements. Shared tokens and keyframes live in root CSS. */
-
-/* From src/app/globals.css — original relative rule order. */
-.route-service-construction-cost-estimating {
-  --navy: #102c49;
-  --deep: #0c233b;
-  --blue: #1c507f;
-  --blue-strong: #25649e;
-  --orange: #ff8c39;
-  --orange-deep: #cb551b;
-  --canvas: #f7f9fc;
-  --text: #152a3f;
-  --muted: #62778a;
-  --line: #dce5ed;
-  --ease: cubic-bezier(0.23, 0.8, 0.24, 1);
-}
-
-.route-service-construction-cost-estimating {
-  scroll-behavior: smooth;
-}
-
-.route-service-construction-cost-estimating a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.route-service-construction-cost-estimating button {
-  font: inherit;
-  cursor: pointer;
-}
-
-.route-service-construction-cost-estimating a,
-.route-service-construction-cost-estimating button {
-  touch-action: manipulation;
-}
-
-.route-service-construction-cost-estimating a:focus-visible,
-.route-service-construction-cost-estimating button:focus-visible {
-  outline: 3px solid #fa9c4a;
-  outline-offset: 4px;
-}
-
-.route-service-construction-cost-estimating ::selection {
-  background: #cde8fa;
-  color: var(--navy);
-}
-
-.route-service-construction-cost-estimating h1,
-.route-service-construction-cost-estimating h2,
-.route-service-construction-cost-estimating h3 {
-  margin-top: 0;
-}
-
-.route-service-construction-cost-estimating h1,
-.route-service-construction-cost-estimating h2,
-.route-service-construction-cost-estimating h3 {
-  font-family: Cabin, "Segoe UI", Arial, sans-serif;
-}
-
-.route-service-construction-cost-estimating h1 {
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 1.06;
-}
-
-.route-service-construction-cost-estimating h2 {
-  font-size: clamp(34px, 3.4vw, 50px);
-  letter-spacing: -0.047em;
-  line-height: 1.12;
-  margin: 16px 0 18px;
-}
-
-.route-service-construction-cost-estimating h3 {
-  letter-spacing: -0.025em;
-}
-
-.route-service-construction-cost-estimating .button:hover {
-  transform: translateY(-2px);
-}
-
-.route-service-construction-cost-estimating .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -15px;
-  left: 0;
-  right: 0;
-  height: 15px;
-}
-
-.route-service-construction-cost-estimating .dropdown a {
-  display: flex;
-  gap: 12px;
-  padding: 11px 12px;
-  border-radius: 9px;
-  align-items: flex-start;
-}
-
-.route-service-construction-cost-estimating .dropdown a:hover,
-.route-service-construction-cost-estimating .dropdown a:focus-visible {
-  background: #f0f6fa;
-}
-
-.route-service-construction-cost-estimating .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  color: var(--blue);
-  flex: none;
-  margin-top: 2px;
-}
-
-.route-service-construction-cost-estimating .dropdown strong {
-  font-size: 12px;
-  display: block;
-  color: var(--navy);
-  margin-bottom: 3px;
-}
-
-.route-service-construction-cost-estimating .dropdown small {
-  font-size: 11px;
-  display: block;
-  color: #6e8090;
-  line-height: 1.5;
-}
-
-.route-service-construction-cost-estimating .sheet-row i:nth-child(2) {
-  background: #f2c3a4;
-}
-
-.route-service-construction-cost-estimating
-  .approach-card:nth-child(2)
-  .approach-icon {
-  background: #fff1e6;
-  color: #bd5423;
-}
-
-.route-service-construction-cost-estimating .next-panel h2 {
-  font-size: clamp(25px, 2.5vw, 35px);
-  max-width: 560px;
-  margin: 13px 0 11px;
-}
-
-.route-service-construction-cost-estimating .next-panel p {
-  font-size: 13px;
-  max-width: 550px;
-  margin: 0;
-}
-
-.route-service-construction-cost-estimating .next-panel .button {
-  flex: none;
-}
-
-.route-service-construction-cost-estimating .footer h3 {
-  font-family: Inter, "Segoe UI", sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: var(--navy);
-  margin: 1px 0 18px;
-}
-
-.route-service-construction-cost-estimating .footer ul {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  display: grid;
-  gap: 12px;
-}
-
-.route-service-construction-cost-estimating .footer li,
-.route-service-construction-cost-estimating .footer li a {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #607589;
-}
-
-.route-service-construction-cost-estimating .footer a:hover {
-  color: var(--blue);
-}
-
-.route-service-construction-cost-estimating .motion-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(13px);
-  transition:
-    opacity 0.6s var(--ease),
-    transform 0.6s var(--ease);
-}
-
-.route-service-construction-cost-estimating .motion-ready [data-reveal].shown {
-  opacity: 1;
-  transform: none;
-}
-
-.route-service-construction-cost-estimating
-  .motion-ready
-  [data-reveal][data-delay="1"] {
-  transition-delay: 80ms;
-}
-
-.route-service-construction-cost-estimating
-  .motion-ready
-  [data-reveal][data-delay="2"] {
-  transition-delay: 150ms;
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-cost-estimating h2 {
-    font-size: clamp(31px, 8vw, 42px);
-  }
-
-  .route-service-construction-cost-estimating .next-panel h2 {
-    font-size: 28px;
-  }
-
-  .route-service-construction-cost-estimating .next-panel .button {
-    margin-top: 22px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-cost-estimating {
-    scroll-behavior: auto;
-  }
-
-  .route-service-construction-cost-estimating *::before,
-.route-service-construction-cost-estimating *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .route-service-construction-cost-estimating .motion-ready [data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.route-service-construction-cost-estimating {
-  scroll-padding-top: 92px;
-}
-
-.route-service-construction-cost-estimating
-  .discipline-detail
-  > p:not(.detail-brief) {
-  color: #cad8e3;
-  font-size: 13px;
-  line-height: 1.68;
-  margin-bottom: 0;
-}
-
-.route-service-construction-cost-estimating
-  .trade-filters
-  button[aria-pressed="true"] {
-  color: #fff;
-  background: #174e79;
-}
-
-.route-service-construction-cost-estimating
-  .trade-filters
-  button:hover:not([aria-pressed="true"]) {
-  background: #dceaf3;
-}
-
-@media (max-width: 870px) {
-  .route-service-construction-cost-estimating .discipline-button:nth-child(2) {
-    border-top: 0;
-  }
-
-  .route-service-construction-cost-estimating
-    .discipline-button:nth-child(odd) {
-    border-right: 1px solid #dae4eb;
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-cost-estimating
-    .discipline-button:nth-child(odd) {
-    border-right: 0;
-  }
-}
-
-.route-service-construction-cost-estimating {
-  --nav-v2-ink: #102c49;
-  --nav-v2-muted: #5e768c;
-  --nav-v2-orange: #ff9c46;
-  --nav-v2-line: #dce6ee;
-}
-
-.route-service-construction-cost-estimating .design-breadcrumb a {
-  color: #356789;
-  text-decoration: none;
-}
-
-.route-service-construction-cost-estimating .design-breadcrumb a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.route-service-construction-cost-estimating
-  .design-breadcrumb
-  span[aria-current] {
-  color: #204b6b;
-}
-
-.route-service-construction-cost-estimating .design-breadcrumb [aria-hidden] {
-  color: #a2b8c9;
-}
-
-.route-service-construction-cost-estimating
-  .trade-teaser-visual
-  > div:not(.teaser-header):not(.teaser-footer) {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  padding: 18px 2px;
-  border-bottom: 1px solid #e8edf2;
-}
-
-.route-service-construction-cost-estimating
-  .trade-teaser-visual
-  > div
-  > span:not(.teaser-header span) {
-  font-size: 12px;
-  color: #9aafbf;
-  font-weight: 850;
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-cost-estimating
-    .trade-teaser-visual
-    > div:not(.teaser-header):not(.teaser-footer) {
-    grid-template-columns: 22px minmax(0, 1fr);
-    gap: 8px 10px;
-    padding: 14px 2px;
-  }
-}
-
-.route-service-construction-cost-estimating {
-  scroll-padding-top: 100px;
-}
-
-.route-service-construction-cost-estimating .editorial-hero:before {
-  content: "";
-  position: absolute;
-  right: -180px;
-  top: 65px;
-  width: 660px;
-  height: 660px;
-  border: 1px solid rgba(62, 121, 160, 0.1);
-  border-radius: 50%;
-  box-shadow: 0 0 0 95px rgba(229, 239, 247, 0.13);
-  pointer-events: none;
-}
-
-.route-service-construction-cost-estimating .editorial-copy h1 {
-  font-family: Cabin, Inter, "Segoe UI", sans-serif;
-  font-size: clamp(43px, 5.35vw, 76px);
-  line-height: 1.035;
-  letter-spacing: -0.055em;
-  color: #102c49;
-  margin: 18px 0 22px;
-  font-weight: 820;
-  max-width: 730px;
-  text-wrap: balance;
-}
-
-.route-service-construction-cost-estimating .editorial-copy h1 em {
-  color: #1d659a;
-  font-style: normal;
-}
-
-.route-service-construction-cost-estimating .editorial-copy > p {
-  font-size: 16px;
-  line-height: 1.8;
-  color: #5b7589;
-  max-width: 575px;
-  margin: 0;
-}
-
-.route-service-construction-cost-estimating .hero-mini-links a {
-  display: inline-flex;
-  gap: 12px;
-  align-items: center;
-  padding: 9px 0;
-  border-bottom: 2px solid #e8a16c;
-  color: #145e92;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 850;
-}
-
-.route-service-construction-cost-estimating .hero-mini-links a:hover {
-  color: #0d365a;
-}
-
-.route-service-construction-cost-estimating .hero-mini-links a span {
-  font-size: 17px;
-  color: #ea8840;
-}
-
-.route-service-construction-cost-estimating .architecture-art:before {
-  content: "";
-  position: absolute;
-  inset: 22px;
-  border: 1px solid #85b0cf;
-  pointer-events: none;
-}
-
-.route-service-construction-cost-estimating .scope-row[hidden] {
-  display: none !important;
-}
-
-.route-service-construction-cost-estimating .outro-button:hover {
-  background: linear-gradient(112deg, #ffc678, #ffa257);
-}
-
-.route-service-construction-cost-estimating .building-grid span:nth-child(4n/**/+2) {
-  background: rgba(255, 158, 84, 0.2);
-  border-color: #efaa74;
-}
-
-.route-service-construction-cost-estimating .portfolio-top > div {
-  max-width: 610px;
-}
-
-.route-service-construction-cost-estimating .portfolio-top h2,
-.route-service-construction-cost-estimating .service-explainer h2,
-.route-service-construction-cost-estimating .related-flex h2 {
-  font-size: clamp(31px, 4.2vw, 51px);
-  line-height: 1.11;
-  letter-spacing: -0.044em;
-  color: #102c49;
-  margin: 14px 0 0;
-  max-width: 630px;
-}
-
-.route-service-construction-cost-estimating .portfolio-top p {
-  color: #607b90;
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 410px;
-  margin: 0;
-}
-
-.route-service-construction-cost-estimating .service-hero .editorial-copy h1 {
-  font-size: clamp(41px, 5.15vw, 72px);
-}
-
-.route-service-construction-cost-estimating .sample-visual-cols > div + div {
-  border-left: 1px solid #bad4e4;
-  padding-left: 15px;
-}
-
-.route-service-construction-cost-estimating
-  .sample-visual-plan
-  span:nth-child(even) {
-  border-color: #e69a60;
-}
-
-.route-service-construction-cost-estimating .service-explainer h2 {
-  margin-bottom: 20px;
-}
-
-.route-service-construction-cost-estimating .service-explainer p {
-  font-size: 15px;
-  line-height: 1.85;
-  color: #617b8d;
-  max-width: 620px;
-}
-
-.route-service-construction-cost-estimating .deliverable-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 18px 0;
-}
-
-.route-service-construction-cost-estimating .deliverable-card li {
-  display: flex;
-  gap: 11px;
-  font-size: 14px;
-  color: #28455c;
-  font-weight: 750;
-  padding: 15px 0;
-  line-height: 1.55;
-  border-bottom: 1px solid #d9e7f0;
-}
-
-.route-service-construction-cost-estimating .deliverable-card li > span {
-  color: #eb8e45;
-  flex: none;
-}
-
-.route-service-construction-cost-estimating .deliverable-card p {
-  font-size: 11px;
-  color: #738b9d;
-  margin: 16px 0 0;
-}
-
-.route-service-construction-cost-estimating .service-process {
-  background: #f7fafc;
-  border-block: 1px solid #e6eef4;
-}
-
-.route-service-construction-cost-estimating .service-step-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.route-service-construction-cost-estimating .service-step-grid article {
-  min-width: 0;
-  padding: 26px 24px 25px;
-  border: 1px solid #dce8ef;
-  background: #fff;
-  border-top: 3px solid #5f97b9;
-}
-
-.route-service-construction-cost-estimating
-  .service-step-grid
-  article:first-child {
-  border-top-color: #f09c56;
-}
-
-.route-service-construction-cost-estimating .step-index {
-  font-family: Cabin, sans-serif;
-  font-size: 34px;
-  color: #d1e0eb;
-  font-weight: 850;
-  letter-spacing: -0.05em;
-}
-
-.route-service-construction-cost-estimating .service-step-grid h3 {
-  font-size: 17px;
-  line-height: 1.2;
-  margin: 19px 0 10px;
-  color: #173b54;
-}
-
-.route-service-construction-cost-estimating .service-step-grid p {
-  font-size: 12px;
-  line-height: 1.75;
-  color: #72899a;
-  margin: 0;
-}
-
-.route-service-construction-cost-estimating .related-areas {
-  padding: clamp(65px, 7vw, 95px) 0;
-}
-
-.route-service-construction-cost-estimating .related-flex {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8%;
-  align-items: start;
-}
-
-.route-service-construction-cost-estimating .related-flex h2 {
-  margin-bottom: 22px;
-}
-
-.route-service-construction-cost-estimating .related-flex p {
-  font-size: 14px;
-  line-height: 1.85;
-  color: #617c90;
-  max-width: 480px;
-  margin: 12px 0 25px;
-}
-
-.route-service-construction-cost-estimating .related-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.route-service-construction-cost-estimating .related-links a {
-  display: inline-flex;
-  gap: 13px;
-  align-items: center;
-  padding: 13px 15px;
-  border: 1px solid #d7e5ee;
-  border-radius: 8px;
-  color: #275a7f;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.route-service-construction-cost-estimating .related-links a:hover {
-  background: #f0f7fa;
-}
-
-@media (max-width: 1100px) {
-  .route-service-construction-cost-estimating .editorial-grid {
-    gap: 45px;
-  }
-
-  .route-service-construction-cost-estimating .editorial-copy h1 {
-    font-size: clamp(41px, 5.5vw, 63px);
-  }
-}
-
-@media (max-width: 870px) {
-  .route-service-construction-cost-estimating .editorial-hero {
-    padding: 128px 0 60px;
-  }
-
-  .route-service-construction-cost-estimating .editorial-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-
-  .route-service-construction-cost-estimating .editorial-copy h1 {
-    font-size: clamp(43px, 8vw, 62px);
-  }
-
-  .route-service-construction-cost-estimating .explain-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .route-service-construction-cost-estimating .portfolio-top {
-    align-items: start;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .route-service-construction-cost-estimating .portfolio-top p {
-    max-width: 630px;
-  }
-
-  .route-service-construction-cost-estimating .service-step-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .route-service-construction-cost-estimating .related-flex {
-    gap: 30px;
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-cost-estimating .editorial-hero {
-    padding: 108px 0 45px;
-  }
-
-  .route-service-construction-cost-estimating .editorial-grid {
-    gap: 28px;
-  }
-
-  .route-service-construction-cost-estimating .editorial-copy h1,
-  .route-service-construction-cost-estimating .service-hero .editorial-copy h1 {
-    font-size: clamp(37px, 10.15vw, 49px);
-    margin: 12px 0 16px;
-    line-height: 1.065;
-  }
-
-  .route-service-construction-cost-estimating .editorial-copy > p {
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .route-service-construction-cost-estimating .hero-mini-links {
-    gap: 4px 24px;
-    margin-top: 22px;
-  }
-
-  .route-service-construction-cost-estimating .architecture-art:before {
-    inset: 13px;
-  }
-
-  .route-service-construction-cost-estimating .art-label {
-    left: 23px;
-    top: 22px;
-    font-size: 8px;
-  }
-
-  .route-service-construction-cost-estimating .service-explainer,
-  .route-service-construction-cost-estimating .service-process {
-    padding: 55px 0;
-  }
-
-  .route-service-construction-cost-estimating .portfolio-top h2,
-  .route-service-construction-cost-estimating .service-explainer h2,
-  .route-service-construction-cost-estimating .related-flex h2 {
-    font-size: 34px;
-  }
-
-  .route-service-construction-cost-estimating .service-step-grid,
-  .route-service-construction-cost-estimating .related-flex {
-    grid-template-columns: 1fr;
-  }
-
-  .route-service-construction-cost-estimating .service-step-grid {
-    gap: 10px;
-  }
-
-  .route-service-construction-cost-estimating .service-step-grid article {
-    padding: 18px 23px;
-  }
-
-  .route-service-construction-cost-estimating .service-step-grid h3 {
-    margin: 8px 0;
-  }
-
-  .route-service-construction-cost-estimating .art-sketch-note {
-    left: 20px;
-    bottom: 20px;
-    font-size: 6.5px;
-  }
-
-  .route-service-construction-cost-estimating .visual-base {
-    right: 20px;
-    top: 22px;
-    font-size: 6px;
-  }
-
-  .route-service-construction-cost-estimating .deliverable-card {
-    padding: 24px 22px;
-  }
-
-  .route-service-construction-cost-estimating .related-areas {
-    padding: 54px 0;
-  }
-}
-
-@media (max-width: 350px) {
-  .route-service-construction-cost-estimating .editorial-copy h1,
-  .route-service-construction-cost-estimating .service-hero .editorial-copy h1 {
-    font-size: 36px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-cost-estimating * {
-    scroll-behavior: auto !important;
-  }
-}
-
-.route-service-construction-cost-estimating {
-  --header-height: 80px;
-  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.route-service-construction-cost-estimating {
-  scroll-padding-top: calc(var(--header-height) + 18px);
-}
-
-@media (max-width: 1239px) {
-  .route-service-construction-cost-estimating {
-    --header-height: 73px;
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-cost-estimating {
-    --header-height: 68px;
-  }
-}
-
-.route-service-construction-cost-estimating {
-  --nav-safe-top: env(safe-area-inset-top, 0px);
-}
-
-.route-service-construction-cost-estimating {
-  scroll-padding-top: calc(var(--header-height) + 22px);
-}
-
-@media (min-width: 1240px) {
-  .route-service-construction-cost-estimating {
-    --header-height: 80px;
-  }
-}
-
-@media (min-width: 621px) and (max-width: 1239px) {
-  .route-service-construction-cost-estimating {
-    --header-height: calc(73px + var(--nav-safe-top));
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-cost-estimating {
-    --header-height: calc(68px + var(--nav-safe-top));
-  }
-}
-
-.route-service-construction-cost-estimating
-  .page-about
-  .tools-panel
-  > p:not(.tool-legal) {
-  margin-top: 20px;
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-cost-estimating
-    .page-services
-    .folio-line
-    span:not(.folio-dash) {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-size: 12px !important;
-  }
-}
-
-.route-service-construction-cost-estimating {
-  --ui-ink: #102e4b;
-  --ui-steel: #47677f;
-  --ui-sky: #eaf3f9;
-  --ui-stroke: #d6e4ee;
-  --ui-copper: #e88642;
-}
-
-@media (max-width: 1050px) and (min-width: 871px) {
-  .route-service-construction-cost-estimating
-    .page-quote
-    .contact-fields
-    > .field:nth-child(3) {
-    grid-column: 1/-1;
-  }
-}
-
-.route-service-construction-cost-estimating
-  .page-testimonials
-  .review-arrow:hover:not(:disabled) {
-  background: #e5f1f8;
-  border-color: #478bb4;
-}
-
-.route-service-construction-cost-estimating
-  .page-testimonials
-  .review-archive[open]
-  .archive-icon {
-  transform: rotate(45deg);
-}
-
-.route-service-construction-cost-estimating.page-work-samples
-  .work-art-toolbar
-  span:nth-child(2) {
-  opacity: 0.65;
-}
-
-.route-service-construction-cost-estimating.page-work-samples
-  .work-art-toolbar
-  span:nth-child(3) {
-  opacity: 0.35;
-}
-
-.route-service-construction-cost-estimating.page-work-samples .work-art-grid>div:nth-child(-n/**/+3) {
-  background: #e7f0f7;
-  color: #1b537b;
-  font-weight: 850;
-  font-size: 9px;
-  letter-spacing: 0.07em;
-}
-
-.route-service-construction-cost-estimating .service-art {
-  background: #ecf6fb !important;
-  isolation: isolate;
-}
-
-.route-service-construction-cost-estimating .service-art .service-diagram {
-  position: absolute;
-  inset: 73px 32px 65px;
-  width: calc(100% - 64px);
-  height: calc(100% - 138px);
-  overflow: visible;
-  color: #23668e;
-  filter: drop-shadow(0 9px 12px #164e761c);
-}
-
-.route-service-construction-cost-estimating .service-diagram .svg-baseline {
-  stroke: #76a9c7;
-  stroke-width: 1.5;
-}
-
-.route-service-construction-cost-estimating .service-diagram .chart-bars rect {
-  fill: #62a0c0;
-  opacity: 0.75;
-}
-
-.route-service-construction-cost-estimating
-  .service-diagram
-  .chart-bars
-  rect:nth-child(3) {
-  fill: #ed9b59;
-  opacity: 1;
-}
-
-.route-service-construction-cost-estimating .service-diagram .svg-accent {
-  fill: none;
-  stroke: #e89952;
-  stroke-width: 3.8;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.route-service-construction-cost-estimating .service-diagram .svg-plan {
-  fill: #cadfeb35;
-  stroke: #276a95;
-  stroke-width: 3;
-}
-
-.route-service-construction-cost-estimating .service-diagram .svg-measure {
-  fill: none;
-  stroke: #e89952;
-  stroke-width: 2;
-}
-
-.route-service-construction-cost-estimating .service-diagram .svg-ring {
-  fill: #ffca98;
-  stroke: #dc7a32;
-  stroke-width: 2;
-}
-
-.route-service-construction-cost-estimating .service-diagram .svg-label {
-  fill: #23678b;
-  font:
-    800 11px Inter,
-    "Segoe UI",
-    sans-serif;
-}
-
-.route-service-construction-cost-estimating .service-diagram .svg-micro text {
-  fill: #447d9d;
-  font:
-    800 9px Inter,
-    "Segoe UI",
-    sans-serif;
-  letter-spacing: 0.05em;
-}
-
-.route-service-construction-cost-estimating .service-diagram .svg-gantt rect {
-  fill: #427da6;
-  opacity: 0.8;
-}
-
-.route-service-construction-cost-estimating
-  .service-diagram
-  .svg-gantt
-  rect:nth-child(3) {
-  fill: #e99755;
-  opacity: 1;
-}
-
-.route-service-construction-cost-estimating .service-diagram .svg-gridline {
-  fill: none;
-  stroke: #a8cada;
-  stroke-width: 1;
-}
-
-.route-service-construction-cost-estimating .service-diagram .svg-dots circle {
-  fill: #ffba80;
-  stroke: #d77736;
-  stroke-width: 2;
-}
-
-.route-service-construction-cost-estimating .service-art .art-label {
-  z-index: 2;
-}
-
-.route-service-construction-cost-estimating .service-art .visual-base {
-  z-index: 2;
-}
-
-.route-service-construction-cost-estimating .service-routebar {
-  background: #113855;
-  color: #fff;
-  border-top: 1px solid #25526d;
-  border-bottom: 1px solid #295671;
-  position: relative;
-  z-index: 2;
-}
-
-.route-service-construction-cost-estimating .service-routebar .container {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  justify-content: space-between;
-  min-height: 77px;
-}
-
-.route-service-construction-cost-estimating .service-routebar-title {
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #a9cadd;
-  font-weight: 850;
-  white-space: nowrap;
-}
-
-.route-service-construction-cost-estimating .service-routebar-list {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.route-service-construction-cost-estimating .service-routebar-list a {
-  color: #d4e9f3;
-  font-size: 11px;
-  text-decoration: none;
-  font-weight: 780;
-  line-height: 1.25;
-  padding: 12px 13px;
-  border-radius: 7px;
-  border: 1px solid transparent;
-  white-space: nowrap;
-  transition:
-    background 0.18s,
-    border-color 0.18s;
-}
-
-.route-service-construction-cost-estimating .service-routebar-list a:hover {
-  background: #ffffff16;
-}
-
-.route-service-construction-cost-estimating .service-routebar-list a.current {
-  background: #f3a66d;
-  color: #153a55;
-  border-color: #ffbf89;
-}
-
-.route-service-construction-cost-estimating .service-step-grid article {
-  transition:
-    background 0.2s,
-    border-color 0.2s;
-}
-
-.route-service-construction-cost-estimating .service-step-grid article:hover {
-  background: #f0f8fc;
-  border-color: #b8d4e6;
-}
-
-@media (max-width: 1050px) {
-  .route-service-construction-cost-estimating .service-routebar .container {
+/* Shared service-detail layout. Original per-service cascade retained.
+   Common rules use .route-service-detail; service-specific overrides retain slug scopes. */
+.route-service-detail {
+    --navy: #102c49;
+    --deep: #0c233b;
+    --blue: #1c507f;
+    --blue-strong: #25649e;
+    --orange: #ff8c39;
+    --orange-deep: #cb551b;
+    --canvas: #f7f9fc;
+    --text: #152a3f;
+    --muted: #62778a;
+    --line: #dce5ed;
+    --ease: cubic-bezier(0.23, 0.8, 0.24, 1);
+}
+.route-service-detail {
+    scroll-behavior: smooth;
+}
+.route-service-detail a {
+    text-decoration: none;
+    color: inherit;
+}
+.route-service-detail button {
+    font: inherit;
+    cursor: pointer;
+}
+.route-service-detail a,
+.route-service-detail button {
+    touch-action: manipulation;
+}
+.route-service-detail a:focus-visible,
+.route-service-detail button:focus-visible {
+    outline: 3px solid #fa9c4a;
+    outline-offset: 4px;
+}
+.route-service-detail ::selection {
+    background: #cde8fa;
+    color: var(--navy);
+}
+.route-service-detail h1,
+.route-service-detail h2,
+.route-service-detail h3 {
+    margin-top: 0;
+}
+.route-service-detail h1,
+.route-service-detail h2,
+.route-service-detail h3 {
+    font-family: Cabin, "Segoe UI", Arial, sans-serif;
+}
+.route-service-detail h1 {
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.06;
+}
+.route-service-detail h2 {
+    font-size: clamp(34px, 3.4vw, 50px);
+    letter-spacing: -0.047em;
+    line-height: 1.12;
+    margin: 16px 0 18px;
+}
+.route-service-detail h3 {
+    letter-spacing: -0.025em;
+}
+.route-service-detail .button:hover {
+    transform: translateY(-2px);
+}
+.route-service-detail .dropdown::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 0;
+    right: 0;
+    height: 15px;
+}
+.route-service-detail .dropdown a {
+    display: flex;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 9px;
     align-items: flex-start;
-    flex-direction: column;
-    gap: 7px;
-    padding-top: 16px;
-    padding-bottom: 17px;
-  }
 }
-
-@media (max-width: 650px) {
-  .route-service-construction-cost-estimating .service-routebar .container {
-    gap: 10px;
-  }
-
-  .route-service-construction-cost-estimating .service-routebar-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-  }
-
-  .route-service-construction-cost-estimating .service-routebar-list a {
-    white-space: normal;
-    text-align: center;
-    padding: 12px 8px;
-    background: #ffffff0b;
-  }
-
-  .route-service-construction-cost-estimating .service-art .service-diagram {
-    inset: 60px 20px 60px;
-    width: calc(100% - 40px);
-    height: calc(100% - 120px);
-  }
+.route-service-detail .dropdown a:hover,
+.route-service-detail .dropdown a:focus-visible {
+    background: #f0f6fa;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-cost-estimating .service-step-grid article,
-  .route-service-construction-cost-estimating .service-routebar-list a {
-    transition: none !important;
-  }
+.route-service-detail .dropdown a svg {
+    width: 18px;
+    height: 18px;
+    color: var(--blue);
+    flex: none;
+    margin-top: 2px;
 }
-
-.route-service-construction-cost-estimating
-  .page-quote
-  .inner-hero
-  .design-breadcrumb
-  [aria-current="page"],
-.route-service-construction-cost-estimating
-  .page-quote
-  .inner-hero
-  .design-breadcrumb
-  span:last-child {
-  color: #e1edf6 !important;
+.route-service-detail .dropdown strong {
+    font-size: 12px;
+    display: block;
+    color: var(--navy);
+    margin-bottom: 3px;
 }
-
-.route-service-construction-cost-estimating {
-  --drawing-ink: #153e5a;
-  --drawing-blue: #2e6f9b;
-  --drawing-line: #c1d8e7;
-  --drawing-paper: #fbfbf7;
-  --measuring-yellow: #f1b634;
-  --measure-orange: #e68a3d;
+.route-service-detail .dropdown small {
+    font-size: 11px;
+    display: block;
+    color: #6e8090;
+    line-height: 1.5;
 }
-
-.route-service-construction-cost-estimating .home #services {
-  position: relative;
-  background: #fff !important;
+.route-service-detail .sheet-row i:nth-child(2) {
+    background: #f2c3a4;
 }
-
-.route-service-construction-cost-estimating .home #services:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: clamp(12px, 4vw, 80px);
-  width: 1px;
-  background: linear-gradient(#bed6e4, transparent);
-  pointer-events: none;
-}
-
-.route-service-construction-cost-estimating
-  .home
-  .process-step:not(:last-child)::after {
-  content: "➜";
-  position: absolute;
-  top: 10px;
-  left: calc(100% + 9px);
-  color: #cc7835;
-  font-size: 18px;
-  font-family: Arial, sans-serif;
-  font-weight: 700;
-  z-index: 2;
-}
-
-@media (max-width: 700px) {
-  .route-service-construction-cost-estimating
-    .home
-    .process-step:not(:last-child)::after {
-    display: none;
-  }
-}
-
-.route-service-construction-planning {
-  --navy: #102c49;
-  --deep: #0c233b;
-  --blue: #1c507f;
-  --blue-strong: #25649e;
-  --orange: #ff8c39;
-  --orange-deep: #cb551b;
-  --canvas: #f7f9fc;
-  --text: #152a3f;
-  --muted: #62778a;
-  --line: #dce5ed;
-  --ease: cubic-bezier(0.23, 0.8, 0.24, 1);
-}
-
-.route-service-construction-planning {
-  scroll-behavior: smooth;
-}
-
-.route-service-construction-planning a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.route-service-construction-planning button {
-  font: inherit;
-  cursor: pointer;
-}
-
-.route-service-construction-planning a,
-.route-service-construction-planning button {
-  touch-action: manipulation;
-}
-
-.route-service-construction-planning a:focus-visible,
-.route-service-construction-planning button:focus-visible {
-  outline: 3px solid #fa9c4a;
-  outline-offset: 4px;
-}
-
-.route-service-construction-planning ::selection {
-  background: #cde8fa;
-  color: var(--navy);
-}
-
-.route-service-construction-planning h1,
-.route-service-construction-planning h2,
-.route-service-construction-planning h3 {
-  margin-top: 0;
-}
-
-.route-service-construction-planning h1,
-.route-service-construction-planning h2,
-.route-service-construction-planning h3 {
-  font-family: Cabin, "Segoe UI", Arial, sans-serif;
-}
-
-.route-service-construction-planning h1 {
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 1.06;
-}
-
-.route-service-construction-planning h2 {
-  font-size: clamp(34px, 3.4vw, 50px);
-  letter-spacing: -0.047em;
-  line-height: 1.12;
-  margin: 16px 0 18px;
-}
-
-.route-service-construction-planning h3 {
-  letter-spacing: -0.025em;
-}
-
-.route-service-construction-planning .button:hover {
-  transform: translateY(-2px);
-}
-
-.route-service-construction-planning .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -15px;
-  left: 0;
-  right: 0;
-  height: 15px;
-}
-
-.route-service-construction-planning .dropdown a {
-  display: flex;
-  gap: 12px;
-  padding: 11px 12px;
-  border-radius: 9px;
-  align-items: flex-start;
-}
-
-.route-service-construction-planning .dropdown a:hover,
-.route-service-construction-planning .dropdown a:focus-visible {
-  background: #f0f6fa;
-}
-
-.route-service-construction-planning .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  color: var(--blue);
-  flex: none;
-  margin-top: 2px;
-}
-
-.route-service-construction-planning .dropdown strong {
-  font-size: 12px;
-  display: block;
-  color: var(--navy);
-  margin-bottom: 3px;
-}
-
-.route-service-construction-planning .dropdown small {
-  font-size: 11px;
-  display: block;
-  color: #6e8090;
-  line-height: 1.5;
-}
-
-.route-service-construction-planning .sheet-row i:nth-child(2) {
-  background: #f2c3a4;
-}
-
-.route-service-construction-planning
-  .approach-card:nth-child(2)
+:is(.route-service-construction-cost-estimating, .route-service-construction-scheduling, .route-service-construction-planning) .approach-card:nth-child(2)
   .approach-icon {
-  background: #fff1e6;
-  color: #bd5423;
+    background: #fff1e6;
+    color: #bd5423;
 }
-
-.route-service-construction-planning .next-panel h2 {
-  font-size: clamp(25px, 2.5vw, 35px);
-  max-width: 560px;
-  margin: 13px 0 11px;
-}
-
-.route-service-construction-planning .next-panel p {
-  font-size: 13px;
-  max-width: 550px;
-  margin: 0;
-}
-
-.route-service-construction-planning .next-panel .button {
-  flex: none;
-}
-
-.route-service-construction-planning .footer h3 {
-  font-family: Inter, "Segoe UI", sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: var(--navy);
-  margin: 1px 0 18px;
-}
-
-.route-service-construction-planning .footer ul {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  display: grid;
-  gap: 12px;
-}
-
-.route-service-construction-planning .footer li,
-.route-service-construction-planning .footer li a {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #607589;
-}
-
-.route-service-construction-planning .footer a:hover {
-  color: var(--blue);
-}
-
-.route-service-construction-planning .motion-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(13px);
-  transition:
-    opacity 0.6s var(--ease),
-    transform 0.6s var(--ease);
-}
-
-.route-service-construction-planning .motion-ready [data-reveal].shown {
-  opacity: 1;
-  transform: none;
-}
-
-.route-service-construction-planning
-  .motion-ready
-  [data-reveal][data-delay="1"] {
-  transition-delay: 80ms;
-}
-
-.route-service-construction-planning
-  .motion-ready
-  [data-reveal][data-delay="2"] {
-  transition-delay: 150ms;
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-planning h2 {
-    font-size: clamp(31px, 8vw, 42px);
-  }
-
-  .route-service-construction-planning .next-panel h2 {
-    font-size: 28px;
-  }
-
-  .route-service-construction-planning .next-panel .button {
-    margin-top: 22px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-planning {
-    scroll-behavior: auto;
-  }
-
-  .route-service-construction-planning *::before,
-.route-service-construction-planning *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .route-service-construction-planning .motion-ready [data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.route-service-construction-planning {
-  scroll-padding-top: 92px;
-}
-
-.route-service-construction-planning .discipline-detail > p:not(.detail-brief) {
-  color: #cad8e3;
-  font-size: 13px;
-  line-height: 1.68;
-  margin-bottom: 0;
-}
-
-.route-service-construction-planning
-  .trade-filters
-  button[aria-pressed="true"] {
-  color: #fff;
-  background: #174e79;
-}
-
-.route-service-construction-planning
-  .trade-filters
-  button:hover:not([aria-pressed="true"]) {
-  background: #dceaf3;
-}
-
-@media (max-width: 870px) {
-  .route-service-construction-planning .discipline-button:nth-child(2) {
-    border-top: 0;
-  }
-
-  .route-service-construction-planning .discipline-button:nth-child(odd) {
-    border-right: 1px solid #dae4eb;
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-planning .discipline-button:nth-child(odd) {
-    border-right: 0;
-  }
-}
-
-.route-service-construction-planning {
-  --nav-v2-ink: #102c49;
-  --nav-v2-muted: #5e768c;
-  --nav-v2-orange: #ff9c46;
-  --nav-v2-line: #dce6ee;
-}
-
-.route-service-construction-planning .design-breadcrumb a {
-  color: #356789;
-  text-decoration: none;
-}
-
-.route-service-construction-planning .design-breadcrumb a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.route-service-construction-planning .design-breadcrumb span[aria-current] {
-  color: #204b6b;
-}
-
-.route-service-construction-planning .design-breadcrumb [aria-hidden] {
-  color: #a2b8c9;
-}
-
-.route-service-construction-planning
-  .trade-teaser-visual
-  > div:not(.teaser-header):not(.teaser-footer) {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  padding: 18px 2px;
-  border-bottom: 1px solid #e8edf2;
-}
-
-.route-service-construction-planning
-  .trade-teaser-visual
-  > div
-  > span:not(.teaser-header span) {
-  font-size: 12px;
-  color: #9aafbf;
-  font-weight: 850;
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-planning
-    .trade-teaser-visual
-    > div:not(.teaser-header):not(.teaser-footer) {
-    grid-template-columns: 22px minmax(0, 1fr);
-    gap: 8px 10px;
-    padding: 14px 2px;
-  }
-}
-
-.route-service-construction-planning {
-  scroll-padding-top: 100px;
-}
-
-.route-service-construction-planning .editorial-hero:before {
-  content: "";
-  position: absolute;
-  right: -180px;
-  top: 65px;
-  width: 660px;
-  height: 660px;
-  border: 1px solid rgba(62, 121, 160, 0.1);
-  border-radius: 50%;
-  box-shadow: 0 0 0 95px rgba(229, 239, 247, 0.13);
-  pointer-events: none;
-}
-
-.route-service-construction-planning .editorial-copy h1 {
-  font-family: Cabin, Inter, "Segoe UI", sans-serif;
-  font-size: clamp(43px, 5.35vw, 76px);
-  line-height: 1.035;
-  letter-spacing: -0.055em;
-  color: #102c49;
-  margin: 18px 0 22px;
-  font-weight: 820;
-  max-width: 730px;
-  text-wrap: balance;
-}
-
-.route-service-construction-planning .editorial-copy h1 em {
-  color: #1d659a;
-  font-style: normal;
-}
-
-.route-service-construction-planning .editorial-copy > p {
-  font-size: 16px;
-  line-height: 1.8;
-  color: #5b7589;
-  max-width: 575px;
-  margin: 0;
-}
-
-.route-service-construction-planning .hero-mini-links a {
-  display: inline-flex;
-  gap: 12px;
-  align-items: center;
-  padding: 9px 0;
-  border-bottom: 2px solid #e8a16c;
-  color: #145e92;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 850;
-}
-
-.route-service-construction-planning .hero-mini-links a:hover {
-  color: #0d365a;
-}
-
-.route-service-construction-planning .hero-mini-links a span {
-  font-size: 17px;
-  color: #ea8840;
-}
-
-.route-service-construction-planning .architecture-art:before {
-  content: "";
-  position: absolute;
-  inset: 22px;
-  border: 1px solid #85b0cf;
-  pointer-events: none;
-}
-
-.route-service-construction-planning .scope-row[hidden] {
-  display: none !important;
-}
-
-.route-service-construction-planning .outro-button:hover {
-  background: linear-gradient(112deg, #ffc678, #ffa257);
-}
-
-.route-service-construction-planning .building-grid span:nth-child(4n/**/+2) {
-  background: rgba(255, 158, 84, 0.2);
-  border-color: #efaa74;
-}
-
-.route-service-construction-planning .portfolio-top > div {
-  max-width: 610px;
-}
-
-.route-service-construction-planning .portfolio-top h2,
-.route-service-construction-planning .service-explainer h2,
-.route-service-construction-planning .related-flex h2 {
-  font-size: clamp(31px, 4.2vw, 51px);
-  line-height: 1.11;
-  letter-spacing: -0.044em;
-  color: #102c49;
-  margin: 14px 0 0;
-  max-width: 630px;
-}
-
-.route-service-construction-planning .portfolio-top p {
-  color: #607b90;
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 410px;
-  margin: 0;
-}
-
-.route-service-construction-planning .service-hero .editorial-copy h1 {
-  font-size: clamp(41px, 5.15vw, 72px);
-}
-
-.route-service-construction-planning .sample-visual-cols > div + div {
-  border-left: 1px solid #bad4e4;
-  padding-left: 15px;
-}
-
-.route-service-construction-planning .sample-visual-plan span:nth-child(even) {
-  border-color: #e69a60;
-}
-
-.route-service-construction-planning .service-explainer h2 {
-  margin-bottom: 20px;
-}
-
-.route-service-construction-planning .service-explainer p {
-  font-size: 15px;
-  line-height: 1.85;
-  color: #617b8d;
-  max-width: 620px;
-}
-
-.route-service-construction-planning .deliverable-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 18px 0;
-}
-
-.route-service-construction-planning .deliverable-card li {
-  display: flex;
-  gap: 11px;
-  font-size: 14px;
-  color: #28455c;
-  font-weight: 750;
-  padding: 15px 0;
-  line-height: 1.55;
-  border-bottom: 1px solid #d9e7f0;
-}
-
-.route-service-construction-planning .deliverable-card li > span {
-  color: #eb8e45;
-  flex: none;
-}
-
-.route-service-construction-planning .deliverable-card p {
-  font-size: 11px;
-  color: #738b9d;
-  margin: 16px 0 0;
-}
-
-.route-service-construction-planning .service-process {
-  background: #f7fafc;
-  border-block: 1px solid #e6eef4;
-}
-
-.route-service-construction-planning .service-step-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.route-service-construction-planning .service-step-grid article {
-  min-width: 0;
-  padding: 26px 24px 25px;
-  border: 1px solid #dce8ef;
-  background: #fff;
-  border-top: 3px solid #5f97b9;
-}
-
-.route-service-construction-planning .service-step-grid article:first-child {
-  border-top-color: #f09c56;
-}
-
-.route-service-construction-planning .step-index {
-  font-family: Cabin, sans-serif;
-  font-size: 34px;
-  color: #d1e0eb;
-  font-weight: 850;
-  letter-spacing: -0.05em;
-}
-
-.route-service-construction-planning .service-step-grid h3 {
-  font-size: 17px;
-  line-height: 1.2;
-  margin: 19px 0 10px;
-  color: #173b54;
-}
-
-.route-service-construction-planning .service-step-grid p {
-  font-size: 12px;
-  line-height: 1.75;
-  color: #72899a;
-  margin: 0;
-}
-
-.route-service-construction-planning .related-areas {
-  padding: clamp(65px, 7vw, 95px) 0;
-}
-
-.route-service-construction-planning .related-flex {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8%;
-  align-items: start;
-}
-
-.route-service-construction-planning .related-flex h2 {
-  margin-bottom: 22px;
-}
-
-.route-service-construction-planning .related-flex p {
-  font-size: 14px;
-  line-height: 1.85;
-  color: #617c90;
-  max-width: 480px;
-  margin: 12px 0 25px;
-}
-
-.route-service-construction-planning .related-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.route-service-construction-planning .related-links a {
-  display: inline-flex;
-  gap: 13px;
-  align-items: center;
-  padding: 13px 15px;
-  border: 1px solid #d7e5ee;
-  border-radius: 8px;
-  color: #275a7f;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.route-service-construction-planning .related-links a:hover {
-  background: #f0f7fa;
-}
-
-@media (max-width: 1100px) {
-  .route-service-construction-planning .editorial-grid {
-    gap: 45px;
-  }
-
-  .route-service-construction-planning .editorial-copy h1 {
-    font-size: clamp(41px, 5.5vw, 63px);
-  }
-}
-
-@media (max-width: 870px) {
-  .route-service-construction-planning .editorial-hero {
-    padding: 128px 0 60px;
-  }
-
-  .route-service-construction-planning .editorial-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-
-  .route-service-construction-planning .editorial-copy h1 {
-    font-size: clamp(43px, 8vw, 62px);
-  }
-
-  .route-service-construction-planning .explain-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .route-service-construction-planning .portfolio-top {
-    align-items: start;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .route-service-construction-planning .portfolio-top p {
-    max-width: 630px;
-  }
-
-  .route-service-construction-planning .service-step-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .route-service-construction-planning .related-flex {
-    gap: 30px;
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-planning .editorial-hero {
-    padding: 108px 0 45px;
-  }
-
-  .route-service-construction-planning .editorial-grid {
-    gap: 28px;
-  }
-
-  .route-service-construction-planning .editorial-copy h1,
-  .route-service-construction-planning .service-hero .editorial-copy h1 {
-    font-size: clamp(37px, 10.15vw, 49px);
-    margin: 12px 0 16px;
-    line-height: 1.065;
-  }
-
-  .route-service-construction-planning .editorial-copy > p {
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .route-service-construction-planning .hero-mini-links {
-    gap: 4px 24px;
-    margin-top: 22px;
-  }
-
-  .route-service-construction-planning .architecture-art:before {
-    inset: 13px;
-  }
-
-  .route-service-construction-planning .art-label {
-    left: 23px;
-    top: 22px;
-    font-size: 8px;
-  }
-
-  .route-service-construction-planning .service-explainer,
-  .route-service-construction-planning .service-process {
-    padding: 55px 0;
-  }
-
-  .route-service-construction-planning .portfolio-top h2,
-  .route-service-construction-planning .service-explainer h2,
-  .route-service-construction-planning .related-flex h2 {
-    font-size: 34px;
-  }
-
-  .route-service-construction-planning .service-step-grid,
-  .route-service-construction-planning .related-flex {
-    grid-template-columns: 1fr;
-  }
-
-  .route-service-construction-planning .service-step-grid {
-    gap: 10px;
-  }
-
-  .route-service-construction-planning .service-step-grid article {
-    padding: 18px 23px;
-  }
-
-  .route-service-construction-planning .service-step-grid h3 {
-    margin: 8px 0;
-  }
-
-  .route-service-construction-planning .art-sketch-note {
-    left: 20px;
-    bottom: 20px;
-    font-size: 6.5px;
-  }
-
-  .route-service-construction-planning .visual-base {
-    right: 20px;
-    top: 22px;
-    font-size: 6px;
-  }
-
-  .route-service-construction-planning .deliverable-card {
-    padding: 24px 22px;
-  }
-
-  .route-service-construction-planning .related-areas {
-    padding: 54px 0;
-  }
-}
-
-@media (max-width: 350px) {
-  .route-service-construction-planning .editorial-copy h1,
-  .route-service-construction-planning .service-hero .editorial-copy h1 {
-    font-size: 36px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-planning * {
-    scroll-behavior: auto !important;
-  }
-}
-
-.route-service-construction-planning {
-  --header-height: 80px;
-  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.route-service-construction-planning {
-  scroll-padding-top: calc(var(--header-height) + 18px);
-}
-
-@media (max-width: 1239px) {
-  .route-service-construction-planning {
-    --header-height: 73px;
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-planning {
-    --header-height: 68px;
-  }
-}
-
-.route-service-construction-planning {
-  --nav-safe-top: env(safe-area-inset-top, 0px);
-}
-
-.route-service-construction-planning {
-  scroll-padding-top: calc(var(--header-height) + 22px);
-}
-
-@media (min-width: 1240px) {
-  .route-service-construction-planning {
-    --header-height: 80px;
-  }
-}
-
-@media (min-width: 621px) and (max-width: 1239px) {
-  .route-service-construction-planning {
-    --header-height: calc(73px + var(--nav-safe-top));
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-planning {
-    --header-height: calc(68px + var(--nav-safe-top));
-  }
-}
-
-.route-service-construction-planning
-  .page-about
-  .tools-panel
-  > p:not(.tool-legal) {
-  margin-top: 20px;
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-planning
-    .page-services
-    .folio-line
-    span:not(.folio-dash) {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-size: 12px !important;
-  }
-}
-
-.route-service-construction-planning {
-  --ui-ink: #102e4b;
-  --ui-steel: #47677f;
-  --ui-sky: #eaf3f9;
-  --ui-stroke: #d6e4ee;
-  --ui-copper: #e88642;
-}
-
-@media (max-width: 1050px) and (min-width: 871px) {
-  .route-service-construction-planning
-    .page-quote
-    .contact-fields
-    > .field:nth-child(3) {
-    grid-column: 1/-1;
-  }
-}
-
-.route-service-construction-planning
-  .page-testimonials
-  .review-arrow:hover:not(:disabled) {
-  background: #e5f1f8;
-  border-color: #478bb4;
-}
-
-.route-service-construction-planning
-  .page-testimonials
-  .review-archive[open]
-  .archive-icon {
-  transform: rotate(45deg);
-}
-
-.route-service-construction-planning.page-work-samples
-  .work-art-toolbar
-  span:nth-child(2) {
-  opacity: 0.65;
-}
-
-.route-service-construction-planning.page-work-samples
-  .work-art-toolbar
-  span:nth-child(3) {
-  opacity: 0.35;
-}
-
-.route-service-construction-planning.page-work-samples .work-art-grid>div:nth-child(-n/**/+3) {
-  background: #e7f0f7;
-  color: #1b537b;
-  font-weight: 850;
-  font-size: 9px;
-  letter-spacing: 0.07em;
-}
-
-.route-service-construction-planning .service-art {
-  background: #ecf6fb !important;
-  isolation: isolate;
-}
-
-.route-service-construction-planning .service-art .service-diagram {
-  position: absolute;
-  inset: 73px 32px 65px;
-  width: calc(100% - 64px);
-  height: calc(100% - 138px);
-  overflow: visible;
-  color: #23668e;
-  filter: drop-shadow(0 9px 12px #164e761c);
-}
-
-.route-service-construction-planning .service-diagram .svg-baseline {
-  stroke: #76a9c7;
-  stroke-width: 1.5;
-}
-
-.route-service-construction-planning .service-diagram .chart-bars rect {
-  fill: #62a0c0;
-  opacity: 0.75;
-}
-
-.route-service-construction-planning
-  .service-diagram
-  .chart-bars
-  rect:nth-child(3) {
-  fill: #ed9b59;
-  opacity: 1;
-}
-
-.route-service-construction-planning .service-diagram .svg-accent {
-  fill: none;
-  stroke: #e89952;
-  stroke-width: 3.8;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.route-service-construction-planning .service-diagram .svg-plan {
-  fill: #cadfeb35;
-  stroke: #276a95;
-  stroke-width: 3;
-}
-
-.route-service-construction-planning .service-diagram .svg-measure {
-  fill: none;
-  stroke: #e89952;
-  stroke-width: 2;
-}
-
-.route-service-construction-planning .service-diagram .svg-ring {
-  fill: #ffca98;
-  stroke: #dc7a32;
-  stroke-width: 2;
-}
-
-.route-service-construction-planning .service-diagram .svg-label {
-  fill: #23678b;
-  font:
-    800 11px Inter,
-    "Segoe UI",
-    sans-serif;
-}
-
-.route-service-construction-planning .service-diagram .svg-micro text {
-  fill: #447d9d;
-  font:
-    800 9px Inter,
-    "Segoe UI",
-    sans-serif;
-  letter-spacing: 0.05em;
-}
-
-.route-service-construction-planning .service-diagram .svg-gantt rect {
-  fill: #427da6;
-  opacity: 0.8;
-}
-
-.route-service-construction-planning
-  .service-diagram
-  .svg-gantt
-  rect:nth-child(3) {
-  fill: #e99755;
-  opacity: 1;
-}
-
-.route-service-construction-planning .service-diagram .svg-gridline {
-  fill: none;
-  stroke: #a8cada;
-  stroke-width: 1;
-}
-
-.route-service-construction-planning .service-diagram .svg-dots circle {
-  fill: #ffba80;
-  stroke: #d77736;
-  stroke-width: 2;
-}
-
-.route-service-construction-planning .service-art .art-label {
-  z-index: 2;
-}
-
-.route-service-construction-planning .service-art .visual-base {
-  z-index: 2;
-}
-
-.route-service-construction-planning .service-routebar {
-  background: #113855;
-  color: #fff;
-  border-top: 1px solid #25526d;
-  border-bottom: 1px solid #295671;
-  position: relative;
-  z-index: 2;
-}
-
-.route-service-construction-planning .service-routebar .container {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  justify-content: space-between;
-  min-height: 77px;
-}
-
-.route-service-construction-planning .service-routebar-title {
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #a9cadd;
-  font-weight: 850;
-  white-space: nowrap;
-}
-
-.route-service-construction-planning .service-routebar-list {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.route-service-construction-planning .service-routebar-list a {
-  color: #d4e9f3;
-  font-size: 11px;
-  text-decoration: none;
-  font-weight: 780;
-  line-height: 1.25;
-  padding: 12px 13px;
-  border-radius: 7px;
-  border: 1px solid transparent;
-  white-space: nowrap;
-  transition:
-    background 0.18s,
-    border-color 0.18s;
-}
-
-.route-service-construction-planning .service-routebar-list a:hover {
-  background: #ffffff16;
-}
-
-.route-service-construction-planning .service-routebar-list a.current {
-  background: #f3a66d;
-  color: #153a55;
-  border-color: #ffbf89;
-}
-
-.route-service-construction-planning .service-step-grid article {
-  transition:
-    background 0.2s,
-    border-color 0.2s;
-}
-
-.route-service-construction-planning .service-step-grid article:hover {
-  background: #f0f8fc;
-  border-color: #b8d4e6;
-}
-
-@media (max-width: 1050px) {
-  .route-service-construction-planning .service-routebar .container {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 7px;
-    padding-top: 16px;
-    padding-bottom: 17px;
-  }
-}
-
-@media (max-width: 650px) {
-  .route-service-construction-planning .service-routebar .container {
-    gap: 10px;
-  }
-
-  .route-service-construction-planning .service-routebar-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-  }
-
-  .route-service-construction-planning .service-routebar-list a {
-    white-space: normal;
-    text-align: center;
-    padding: 12px 8px;
-    background: #ffffff0b;
-  }
-
-  .route-service-construction-planning .service-art .service-diagram {
-    inset: 60px 20px 60px;
-    width: calc(100% - 40px);
-    height: calc(100% - 120px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-planning .service-step-grid article,
-  .route-service-construction-planning .service-routebar-list a {
-    transition: none !important;
-  }
-}
-
-.route-service-construction-planning
-  .page-quote
-  .inner-hero
-  .design-breadcrumb
-  [aria-current="page"],
-.route-service-construction-planning
-  .page-quote
-  .inner-hero
-  .design-breadcrumb
-  span:last-child {
-  color: #e1edf6 !important;
-}
-
-.route-service-construction-planning {
-  --drawing-ink: #153e5a;
-  --drawing-blue: #2e6f9b;
-  --drawing-line: #c1d8e7;
-  --drawing-paper: #fbfbf7;
-  --measuring-yellow: #f1b634;
-  --measure-orange: #e68a3d;
-}
-
-.route-service-construction-planning .home #services {
-  position: relative;
-  background: #fff !important;
-}
-
-.route-service-construction-planning .home #services:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: clamp(12px, 4vw, 80px);
-  width: 1px;
-  background: linear-gradient(#bed6e4, transparent);
-  pointer-events: none;
-}
-
-.route-service-construction-planning
-  .home
-  .process-step:not(:last-child)::after {
-  content: "➜";
-  position: absolute;
-  top: 10px;
-  left: calc(100% + 9px);
-  color: #cc7835;
-  font-size: 18px;
-  font-family: Arial, sans-serif;
-  font-weight: 700;
-  z-index: 2;
-}
-
-@media (max-width: 700px) {
-  .route-service-construction-planning
-    .home
-    .process-step:not(:last-child)::after {
-    display: none;
-  }
-}
-
-.route-service-construction-scheduling {
-  --navy: #102c49;
-  --deep: #0c233b;
-  --blue: #1c507f;
-  --blue-strong: #25649e;
-  --orange: #ff8c39;
-  --orange-deep: #cb551b;
-  --canvas: #f7f9fc;
-  --text: #152a3f;
-  --muted: #62778a;
-  --line: #dce5ed;
-  --ease: cubic-bezier(0.23, 0.8, 0.24, 1);
-}
-
-.route-service-construction-scheduling {
-  scroll-behavior: smooth;
-}
-
-.route-service-construction-scheduling a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.route-service-construction-scheduling button {
-  font: inherit;
-  cursor: pointer;
-}
-
-.route-service-construction-scheduling a,
-.route-service-construction-scheduling button {
-  touch-action: manipulation;
-}
-
-.route-service-construction-scheduling a:focus-visible,
-.route-service-construction-scheduling button:focus-visible {
-  outline: 3px solid #fa9c4a;
-  outline-offset: 4px;
-}
-
-.route-service-construction-scheduling ::selection {
-  background: #cde8fa;
-  color: var(--navy);
-}
-
-.route-service-construction-scheduling h1,
-.route-service-construction-scheduling h2,
-.route-service-construction-scheduling h3 {
-  margin-top: 0;
-}
-
-.route-service-construction-scheduling h1,
-.route-service-construction-scheduling h2,
-.route-service-construction-scheduling h3 {
-  font-family: Cabin, "Segoe UI", Arial, sans-serif;
-}
-
-.route-service-construction-scheduling h1 {
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 1.06;
-}
-
-.route-service-construction-scheduling h2 {
-  font-size: clamp(34px, 3.4vw, 50px);
-  letter-spacing: -0.047em;
-  line-height: 1.12;
-  margin: 16px 0 18px;
-}
-
-.route-service-construction-scheduling h3 {
-  letter-spacing: -0.025em;
-}
-
-.route-service-construction-scheduling .button:hover {
-  transform: translateY(-2px);
-}
-
-.route-service-construction-scheduling .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -15px;
-  left: 0;
-  right: 0;
-  height: 15px;
-}
-
-.route-service-construction-scheduling .dropdown a {
-  display: flex;
-  gap: 12px;
-  padding: 11px 12px;
-  border-radius: 9px;
-  align-items: flex-start;
-}
-
-.route-service-construction-scheduling .dropdown a:hover,
-.route-service-construction-scheduling .dropdown a:focus-visible {
-  background: #f0f6fa;
-}
-
-.route-service-construction-scheduling .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  color: var(--blue);
-  flex: none;
-  margin-top: 2px;
-}
-
-.route-service-construction-scheduling .dropdown strong {
-  font-size: 12px;
-  display: block;
-  color: var(--navy);
-  margin-bottom: 3px;
-}
-
-.route-service-construction-scheduling .dropdown small {
-  font-size: 11px;
-  display: block;
-  color: #6e8090;
-  line-height: 1.5;
-}
-
-.route-service-construction-scheduling .sheet-row i:nth-child(2) {
-  background: #f2c3a4;
-}
-
-.route-service-construction-scheduling
-  .approach-card:nth-child(2)
-  .approach-icon {
-  background: #fff1e6;
-  color: #bd5423;
-}
-
-.route-service-construction-scheduling .next-panel h2 {
-  font-size: clamp(25px, 2.5vw, 35px);
-  max-width: 560px;
-  margin: 13px 0 11px;
-}
-
-.route-service-construction-scheduling .next-panel p {
-  font-size: 13px;
-  max-width: 550px;
-  margin: 0;
-}
-
-.route-service-construction-scheduling .next-panel .button {
-  flex: none;
-}
-
-.route-service-construction-scheduling .footer h3 {
-  font-family: Inter, "Segoe UI", sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: var(--navy);
-  margin: 1px 0 18px;
-}
-
-.route-service-construction-scheduling .footer ul {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  display: grid;
-  gap: 12px;
-}
-
-.route-service-construction-scheduling .footer li,
-.route-service-construction-scheduling .footer li a {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #607589;
-}
-
-.route-service-construction-scheduling .footer a:hover {
-  color: var(--blue);
-}
-
-.route-service-construction-scheduling .motion-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(13px);
-  transition:
-    opacity 0.6s var(--ease),
-    transform 0.6s var(--ease);
-}
-
-.route-service-construction-scheduling .motion-ready [data-reveal].shown {
-  opacity: 1;
-  transform: none;
-}
-
-.route-service-construction-scheduling
-  .motion-ready
-  [data-reveal][data-delay="1"] {
-  transition-delay: 80ms;
-}
-
-.route-service-construction-scheduling
-  .motion-ready
-  [data-reveal][data-delay="2"] {
-  transition-delay: 150ms;
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-scheduling h2 {
-    font-size: clamp(31px, 8vw, 42px);
-  }
-
-  .route-service-construction-scheduling .next-panel h2 {
-    font-size: 28px;
-  }
-
-  .route-service-construction-scheduling .next-panel .button {
-    margin-top: 22px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-scheduling {
-    scroll-behavior: auto;
-  }
-
-  .route-service-construction-scheduling *::before,
-.route-service-construction-scheduling *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .route-service-construction-scheduling .motion-ready [data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.route-service-construction-scheduling {
-  scroll-padding-top: 92px;
-}
-
-.route-service-construction-scheduling
-  .discipline-detail
-  > p:not(.detail-brief) {
-  color: #cad8e3;
-  font-size: 13px;
-  line-height: 1.68;
-  margin-bottom: 0;
-}
-
-.route-service-construction-scheduling
-  .trade-filters
-  button[aria-pressed="true"] {
-  color: #fff;
-  background: #174e79;
-}
-
-.route-service-construction-scheduling
-  .trade-filters
-  button:hover:not([aria-pressed="true"]) {
-  background: #dceaf3;
-}
-
-@media (max-width: 870px) {
-  .route-service-construction-scheduling .discipline-button:nth-child(2) {
-    border-top: 0;
-  }
-
-  .route-service-construction-scheduling .discipline-button:nth-child(odd) {
-    border-right: 1px solid #dae4eb;
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-scheduling .discipline-button:nth-child(odd) {
-    border-right: 0;
-  }
-}
-
-.route-service-construction-scheduling {
-  --nav-v2-ink: #102c49;
-  --nav-v2-muted: #5e768c;
-  --nav-v2-orange: #ff9c46;
-  --nav-v2-line: #dce6ee;
-}
-
-.route-service-construction-scheduling .design-breadcrumb a {
-  color: #356789;
-  text-decoration: none;
-}
-
-.route-service-construction-scheduling .design-breadcrumb a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.route-service-construction-scheduling .design-breadcrumb span[aria-current] {
-  color: #204b6b;
-}
-
-.route-service-construction-scheduling .design-breadcrumb [aria-hidden] {
-  color: #a2b8c9;
-}
-
-.route-service-construction-scheduling
-  .trade-teaser-visual
-  > div:not(.teaser-header):not(.teaser-footer) {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  padding: 18px 2px;
-  border-bottom: 1px solid #e8edf2;
-}
-
-.route-service-construction-scheduling
-  .trade-teaser-visual
-  > div
-  > span:not(.teaser-header span) {
-  font-size: 12px;
-  color: #9aafbf;
-  font-weight: 850;
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-scheduling
-    .trade-teaser-visual
-    > div:not(.teaser-header):not(.teaser-footer) {
-    grid-template-columns: 22px minmax(0, 1fr);
-    gap: 8px 10px;
-    padding: 14px 2px;
-  }
-}
-
-.route-service-construction-scheduling {
-  scroll-padding-top: 100px;
-}
-
-.route-service-construction-scheduling .editorial-hero:before {
-  content: "";
-  position: absolute;
-  right: -180px;
-  top: 65px;
-  width: 660px;
-  height: 660px;
-  border: 1px solid rgba(62, 121, 160, 0.1);
-  border-radius: 50%;
-  box-shadow: 0 0 0 95px rgba(229, 239, 247, 0.13);
-  pointer-events: none;
-}
-
-.route-service-construction-scheduling .editorial-copy h1 {
-  font-family: Cabin, Inter, "Segoe UI", sans-serif;
-  font-size: clamp(43px, 5.35vw, 76px);
-  line-height: 1.035;
-  letter-spacing: -0.055em;
-  color: #102c49;
-  margin: 18px 0 22px;
-  font-weight: 820;
-  max-width: 730px;
-  text-wrap: balance;
-}
-
-.route-service-construction-scheduling .editorial-copy h1 em {
-  color: #1d659a;
-  font-style: normal;
-}
-
-.route-service-construction-scheduling .editorial-copy > p {
-  font-size: 16px;
-  line-height: 1.8;
-  color: #5b7589;
-  max-width: 575px;
-  margin: 0;
-}
-
-.route-service-construction-scheduling .hero-mini-links a {
-  display: inline-flex;
-  gap: 12px;
-  align-items: center;
-  padding: 9px 0;
-  border-bottom: 2px solid #e8a16c;
-  color: #145e92;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 850;
-}
-
-.route-service-construction-scheduling .hero-mini-links a:hover {
-  color: #0d365a;
-}
-
-.route-service-construction-scheduling .hero-mini-links a span {
-  font-size: 17px;
-  color: #ea8840;
-}
-
-.route-service-construction-scheduling .architecture-art:before {
-  content: "";
-  position: absolute;
-  inset: 22px;
-  border: 1px solid #85b0cf;
-  pointer-events: none;
-}
-
-.route-service-construction-scheduling .scope-row[hidden] {
-  display: none !important;
-}
-
-.route-service-construction-scheduling .outro-button:hover {
-  background: linear-gradient(112deg, #ffc678, #ffa257);
-}
-
-.route-service-construction-scheduling .building-grid span:nth-child(4n/**/+2) {
-  background: rgba(255, 158, 84, 0.2);
-  border-color: #efaa74;
-}
-
-.route-service-construction-scheduling .portfolio-top > div {
-  max-width: 610px;
-}
-
-.route-service-construction-scheduling .portfolio-top h2,
-.route-service-construction-scheduling .service-explainer h2,
-.route-service-construction-scheduling .related-flex h2 {
-  font-size: clamp(31px, 4.2vw, 51px);
-  line-height: 1.11;
-  letter-spacing: -0.044em;
-  color: #102c49;
-  margin: 14px 0 0;
-  max-width: 630px;
-}
-
-.route-service-construction-scheduling .portfolio-top p {
-  color: #607b90;
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 410px;
-  margin: 0;
-}
-
-.route-service-construction-scheduling .service-hero .editorial-copy h1 {
-  font-size: clamp(41px, 5.15vw, 72px);
-}
-
-.route-service-construction-scheduling .sample-visual-cols > div + div {
-  border-left: 1px solid #bad4e4;
-  padding-left: 15px;
-}
-
-.route-service-construction-scheduling
-  .sample-visual-plan
-  span:nth-child(even) {
-  border-color: #e69a60;
-}
-
-.route-service-construction-scheduling .service-explainer h2 {
-  margin-bottom: 20px;
-}
-
-.route-service-construction-scheduling .service-explainer p {
-  font-size: 15px;
-  line-height: 1.85;
-  color: #617b8d;
-  max-width: 620px;
-}
-
-.route-service-construction-scheduling .deliverable-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 18px 0;
-}
-
-.route-service-construction-scheduling .deliverable-card li {
-  display: flex;
-  gap: 11px;
-  font-size: 14px;
-  color: #28455c;
-  font-weight: 750;
-  padding: 15px 0;
-  line-height: 1.55;
-  border-bottom: 1px solid #d9e7f0;
-}
-
-.route-service-construction-scheduling .deliverable-card li > span {
-  color: #eb8e45;
-  flex: none;
-}
-
-.route-service-construction-scheduling .deliverable-card p {
-  font-size: 11px;
-  color: #738b9d;
-  margin: 16px 0 0;
-}
-
-.route-service-construction-scheduling .service-process {
-  background: #f7fafc;
-  border-block: 1px solid #e6eef4;
-}
-
-.route-service-construction-scheduling .service-step-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.route-service-construction-scheduling .service-step-grid article {
-  min-width: 0;
-  padding: 26px 24px 25px;
-  border: 1px solid #dce8ef;
-  background: #fff;
-  border-top: 3px solid #5f97b9;
-}
-
-.route-service-construction-scheduling .service-step-grid article:first-child {
-  border-top-color: #f09c56;
-}
-
-.route-service-construction-scheduling .step-index {
-  font-family: Cabin, sans-serif;
-  font-size: 34px;
-  color: #d1e0eb;
-  font-weight: 850;
-  letter-spacing: -0.05em;
-}
-
-.route-service-construction-scheduling .service-step-grid h3 {
-  font-size: 17px;
-  line-height: 1.2;
-  margin: 19px 0 10px;
-  color: #173b54;
-}
-
-.route-service-construction-scheduling .service-step-grid p {
-  font-size: 12px;
-  line-height: 1.75;
-  color: #72899a;
-  margin: 0;
-}
-
-.route-service-construction-scheduling .related-areas {
-  padding: clamp(65px, 7vw, 95px) 0;
-}
-
-.route-service-construction-scheduling .related-flex {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8%;
-  align-items: start;
-}
-
-.route-service-construction-scheduling .related-flex h2 {
-  margin-bottom: 22px;
-}
-
-.route-service-construction-scheduling .related-flex p {
-  font-size: 14px;
-  line-height: 1.85;
-  color: #617c90;
-  max-width: 480px;
-  margin: 12px 0 25px;
-}
-
-.route-service-construction-scheduling .related-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.route-service-construction-scheduling .related-links a {
-  display: inline-flex;
-  gap: 13px;
-  align-items: center;
-  padding: 13px 15px;
-  border: 1px solid #d7e5ee;
-  border-radius: 8px;
-  color: #275a7f;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.route-service-construction-scheduling .related-links a:hover {
-  background: #f0f7fa;
-}
-
-@media (max-width: 1100px) {
-  .route-service-construction-scheduling .editorial-grid {
-    gap: 45px;
-  }
-
-  .route-service-construction-scheduling .editorial-copy h1 {
-    font-size: clamp(41px, 5.5vw, 63px);
-  }
-}
-
-@media (max-width: 870px) {
-  .route-service-construction-scheduling .editorial-hero {
-    padding: 128px 0 60px;
-  }
-
-  .route-service-construction-scheduling .editorial-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-
-  .route-service-construction-scheduling .editorial-copy h1 {
-    font-size: clamp(43px, 8vw, 62px);
-  }
-
-  .route-service-construction-scheduling .explain-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .route-service-construction-scheduling .portfolio-top {
-    align-items: start;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .route-service-construction-scheduling .portfolio-top p {
-    max-width: 630px;
-  }
-
-  .route-service-construction-scheduling .service-step-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .route-service-construction-scheduling .related-flex {
-    gap: 30px;
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-scheduling .editorial-hero {
-    padding: 108px 0 45px;
-  }
-
-  .route-service-construction-scheduling .editorial-grid {
-    gap: 28px;
-  }
-
-  .route-service-construction-scheduling .editorial-copy h1,
-  .route-service-construction-scheduling .service-hero .editorial-copy h1 {
-    font-size: clamp(37px, 10.15vw, 49px);
-    margin: 12px 0 16px;
-    line-height: 1.065;
-  }
-
-  .route-service-construction-scheduling .editorial-copy > p {
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .route-service-construction-scheduling .hero-mini-links {
-    gap: 4px 24px;
-    margin-top: 22px;
-  }
-
-  .route-service-construction-scheduling .architecture-art:before {
-    inset: 13px;
-  }
-
-  .route-service-construction-scheduling .art-label {
-    left: 23px;
-    top: 22px;
-    font-size: 8px;
-  }
-
-  .route-service-construction-scheduling .service-explainer,
-  .route-service-construction-scheduling .service-process {
-    padding: 55px 0;
-  }
-
-  .route-service-construction-scheduling .portfolio-top h2,
-  .route-service-construction-scheduling .service-explainer h2,
-  .route-service-construction-scheduling .related-flex h2 {
-    font-size: 34px;
-  }
-
-  .route-service-construction-scheduling .service-step-grid,
-  .route-service-construction-scheduling .related-flex {
-    grid-template-columns: 1fr;
-  }
-
-  .route-service-construction-scheduling .service-step-grid {
-    gap: 10px;
-  }
-
-  .route-service-construction-scheduling .service-step-grid article {
-    padding: 18px 23px;
-  }
-
-  .route-service-construction-scheduling .service-step-grid h3 {
-    margin: 8px 0;
-  }
-
-  .route-service-construction-scheduling .art-sketch-note {
-    left: 20px;
-    bottom: 20px;
-    font-size: 6.5px;
-  }
-
-  .route-service-construction-scheduling .visual-base {
-    right: 20px;
-    top: 22px;
-    font-size: 6px;
-  }
-
-  .route-service-construction-scheduling .deliverable-card {
-    padding: 24px 22px;
-  }
-
-  .route-service-construction-scheduling .related-areas {
-    padding: 54px 0;
-  }
-}
-
-@media (max-width: 350px) {
-  .route-service-construction-scheduling .editorial-copy h1,
-  .route-service-construction-scheduling .service-hero .editorial-copy h1 {
-    font-size: 36px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-scheduling * {
-    scroll-behavior: auto !important;
-  }
-}
-
-.route-service-construction-scheduling {
-  --header-height: 80px;
-  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.route-service-construction-scheduling {
-  scroll-padding-top: calc(var(--header-height) + 18px);
-}
-
-@media (max-width: 1239px) {
-  .route-service-construction-scheduling {
-    --header-height: 73px;
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-scheduling {
-    --header-height: 68px;
-  }
-}
-
-.route-service-construction-scheduling {
-  --nav-safe-top: env(safe-area-inset-top, 0px);
-}
-
-.route-service-construction-scheduling {
-  scroll-padding-top: calc(var(--header-height) + 22px);
-}
-
-@media (min-width: 1240px) {
-  .route-service-construction-scheduling {
-    --header-height: 80px;
-  }
-}
-
-@media (min-width: 621px) and (max-width: 1239px) {
-  .route-service-construction-scheduling {
-    --header-height: calc(73px + var(--nav-safe-top));
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-scheduling {
-    --header-height: calc(68px + var(--nav-safe-top));
-  }
-}
-
-.route-service-construction-scheduling
-  .page-about
-  .tools-panel
-  > p:not(.tool-legal) {
-  margin-top: 20px;
-}
-
-@media (max-width: 620px) {
-  .route-service-construction-scheduling
-    .page-services
-    .folio-line
-    span:not(.folio-dash) {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-size: 12px !important;
-  }
-}
-
-.route-service-construction-scheduling {
-  --ui-ink: #102e4b;
-  --ui-steel: #47677f;
-  --ui-sky: #eaf3f9;
-  --ui-stroke: #d6e4ee;
-  --ui-copper: #e88642;
-}
-
-@media (max-width: 1050px) and (min-width: 871px) {
-  .route-service-construction-scheduling
-    .page-quote
-    .contact-fields
-    > .field:nth-child(3) {
-    grid-column: 1/-1;
-  }
-}
-
-.route-service-construction-scheduling
-  .page-testimonials
-  .review-arrow:hover:not(:disabled) {
-  background: #e5f1f8;
-  border-color: #478bb4;
-}
-
-.route-service-construction-scheduling
-  .page-testimonials
-  .review-archive[open]
-  .archive-icon {
-  transform: rotate(45deg);
-}
-
-.route-service-construction-scheduling.page-work-samples
-  .work-art-toolbar
-  span:nth-child(2) {
-  opacity: 0.65;
-}
-
-.route-service-construction-scheduling.page-work-samples
-  .work-art-toolbar
-  span:nth-child(3) {
-  opacity: 0.35;
-}
-
-.route-service-construction-scheduling.page-work-samples .work-art-grid>div:nth-child(-n/**/+3) {
-  background: #e7f0f7;
-  color: #1b537b;
-  font-weight: 850;
-  font-size: 9px;
-  letter-spacing: 0.07em;
-}
-
-.route-service-construction-scheduling .service-art {
-  background: #ecf6fb !important;
-  isolation: isolate;
-}
-
-.route-service-construction-scheduling .service-art .service-diagram {
-  position: absolute;
-  inset: 73px 32px 65px;
-  width: calc(100% - 64px);
-  height: calc(100% - 138px);
-  overflow: visible;
-  color: #23668e;
-  filter: drop-shadow(0 9px 12px #164e761c);
-}
-
-.route-service-construction-scheduling .service-diagram .svg-baseline {
-  stroke: #76a9c7;
-  stroke-width: 1.5;
-}
-
-.route-service-construction-scheduling .service-diagram .chart-bars rect {
-  fill: #62a0c0;
-  opacity: 0.75;
-}
-
-.route-service-construction-scheduling
-  .service-diagram
-  .chart-bars
-  rect:nth-child(3) {
-  fill: #ed9b59;
-  opacity: 1;
-}
-
-.route-service-construction-scheduling .service-diagram .svg-accent {
-  fill: none;
-  stroke: #e89952;
-  stroke-width: 3.8;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.route-service-construction-scheduling .service-diagram .svg-plan {
-  fill: #cadfeb35;
-  stroke: #276a95;
-  stroke-width: 3;
-}
-
-.route-service-construction-scheduling .service-diagram .svg-measure {
-  fill: none;
-  stroke: #e89952;
-  stroke-width: 2;
-}
-
-.route-service-construction-scheduling .service-diagram .svg-ring {
-  fill: #ffca98;
-  stroke: #dc7a32;
-  stroke-width: 2;
-}
-
-.route-service-construction-scheduling .service-diagram .svg-label {
-  fill: #23678b;
-  font:
-    800 11px Inter,
-    "Segoe UI",
-    sans-serif;
-}
-
-.route-service-construction-scheduling .service-diagram .svg-micro text {
-  fill: #447d9d;
-  font:
-    800 9px Inter,
-    "Segoe UI",
-    sans-serif;
-  letter-spacing: 0.05em;
-}
-
-.route-service-construction-scheduling .service-diagram .svg-gantt rect {
-  fill: #427da6;
-  opacity: 0.8;
-}
-
-.route-service-construction-scheduling
-  .service-diagram
-  .svg-gantt
-  rect:nth-child(3) {
-  fill: #e99755;
-  opacity: 1;
-}
-
-.route-service-construction-scheduling .service-diagram .svg-gridline {
-  fill: none;
-  stroke: #a8cada;
-  stroke-width: 1;
-}
-
-.route-service-construction-scheduling .service-diagram .svg-dots circle {
-  fill: #ffba80;
-  stroke: #d77736;
-  stroke-width: 2;
-}
-
-.route-service-construction-scheduling .service-art .art-label {
-  z-index: 2;
-}
-
-.route-service-construction-scheduling .service-art .visual-base {
-  z-index: 2;
-}
-
-.route-service-construction-scheduling .service-routebar {
-  background: #113855;
-  color: #fff;
-  border-top: 1px solid #25526d;
-  border-bottom: 1px solid #295671;
-  position: relative;
-  z-index: 2;
-}
-
-.route-service-construction-scheduling .service-routebar .container {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  justify-content: space-between;
-  min-height: 77px;
-}
-
-.route-service-construction-scheduling .service-routebar-title {
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #a9cadd;
-  font-weight: 850;
-  white-space: nowrap;
-}
-
-.route-service-construction-scheduling .service-routebar-list {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.route-service-construction-scheduling .service-routebar-list a {
-  color: #d4e9f3;
-  font-size: 11px;
-  text-decoration: none;
-  font-weight: 780;
-  line-height: 1.25;
-  padding: 12px 13px;
-  border-radius: 7px;
-  border: 1px solid transparent;
-  white-space: nowrap;
-  transition:
-    background 0.18s,
-    border-color 0.18s;
-}
-
-.route-service-construction-scheduling .service-routebar-list a:hover {
-  background: #ffffff16;
-}
-
-.route-service-construction-scheduling .service-routebar-list a.current {
-  background: #f3a66d;
-  color: #153a55;
-  border-color: #ffbf89;
-}
-
-.route-service-construction-scheduling .service-step-grid article {
-  transition:
-    background 0.2s,
-    border-color 0.2s;
-}
-
-.route-service-construction-scheduling .service-step-grid article:hover {
-  background: #f0f8fc;
-  border-color: #b8d4e6;
-}
-
-@media (max-width: 1050px) {
-  .route-service-construction-scheduling .service-routebar .container {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 7px;
-    padding-top: 16px;
-    padding-bottom: 17px;
-  }
-}
-
-@media (max-width: 650px) {
-  .route-service-construction-scheduling .service-routebar .container {
-    gap: 10px;
-  }
-
-  .route-service-construction-scheduling .service-routebar-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-  }
-
-  .route-service-construction-scheduling .service-routebar-list a {
-    white-space: normal;
-    text-align: center;
-    padding: 12px 8px;
-    background: #ffffff0b;
-  }
-
-  .route-service-construction-scheduling .service-art .service-diagram {
-    inset: 60px 20px 60px;
-    width: calc(100% - 40px);
-    height: calc(100% - 120px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-scheduling .service-step-grid article,
-  .route-service-construction-scheduling .service-routebar-list a {
-    transition: none !important;
-  }
-}
-
-.route-service-construction-scheduling
-  .page-quote
-  .inner-hero
-  .design-breadcrumb
-  [aria-current="page"],
-.route-service-construction-scheduling
-  .page-quote
-  .inner-hero
-  .design-breadcrumb
-  span:last-child {
-  color: #e1edf6 !important;
-}
-
-.route-service-construction-scheduling {
-  --drawing-ink: #153e5a;
-  --drawing-blue: #2e6f9b;
-  --drawing-line: #c1d8e7;
-  --drawing-paper: #fbfbf7;
-  --measuring-yellow: #f1b634;
-  --measure-orange: #e68a3d;
-}
-
-.route-service-construction-scheduling .home #services {
-  position: relative;
-  background: #fff !important;
-}
-
-.route-service-construction-scheduling .home #services:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: clamp(12px, 4vw, 80px);
-  width: 1px;
-  background: linear-gradient(#bed6e4, transparent);
-  pointer-events: none;
-}
-
-.route-service-construction-scheduling
-  .home
-  .process-step:not(:last-child)::after {
-  content: "➜";
-  position: absolute;
-  top: 10px;
-  left: calc(100% + 9px);
-  color: #cc7835;
-  font-size: 18px;
-  font-family: Arial, sans-serif;
-  font-weight: 700;
-  z-index: 2;
-}
-
-@media (max-width: 700px) {
-  .route-service-construction-scheduling
-    .home
-    .process-step:not(:last-child)::after {
-    display: none;
-  }
-}
-
-.route-service-quantity-takeoff {
-  --navy: #102c49;
-  --deep: #0c233b;
-  --blue: #1c507f;
-  --blue-strong: #25649e;
-  --orange: #ff8c39;
-  --orange-deep: #cb551b;
-  --canvas: #f7f9fc;
-  --text: #152a3f;
-  --muted: #62778a;
-  --line: #dce5ed;
-  --ease: cubic-bezier(0.23, 0.8, 0.24, 1);
-}
-
-.route-service-quantity-takeoff {
-  scroll-behavior: smooth;
-}
-
-.route-service-quantity-takeoff a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.route-service-quantity-takeoff button {
-  font: inherit;
-  cursor: pointer;
-}
-
-.route-service-quantity-takeoff a,
-.route-service-quantity-takeoff button {
-  touch-action: manipulation;
-}
-
-.route-service-quantity-takeoff a:focus-visible,
-.route-service-quantity-takeoff button:focus-visible {
-  outline: 3px solid #fa9c4a;
-  outline-offset: 4px;
-}
-
-.route-service-quantity-takeoff ::selection {
-  background: #cde8fa;
-  color: var(--navy);
-}
-
-.route-service-quantity-takeoff h1,
-.route-service-quantity-takeoff h2,
-.route-service-quantity-takeoff h3 {
-  margin-top: 0;
-}
-
-.route-service-quantity-takeoff h1,
-.route-service-quantity-takeoff h2,
-.route-service-quantity-takeoff h3 {
-  font-family: Cabin, "Segoe UI", Arial, sans-serif;
-}
-
-.route-service-quantity-takeoff h1 {
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 1.06;
-}
-
-.route-service-quantity-takeoff h2 {
-  font-size: clamp(34px, 3.4vw, 50px);
-  letter-spacing: -0.047em;
-  line-height: 1.12;
-  margin: 16px 0 18px;
-}
-
-.route-service-quantity-takeoff h3 {
-  letter-spacing: -0.025em;
-}
-
-.route-service-quantity-takeoff .button:hover {
-  transform: translateY(-2px);
-}
-
-.route-service-quantity-takeoff .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -15px;
-  left: 0;
-  right: 0;
-  height: 15px;
-}
-
-.route-service-quantity-takeoff .dropdown a {
-  display: flex;
-  gap: 12px;
-  padding: 11px 12px;
-  border-radius: 9px;
-  align-items: flex-start;
-}
-
-.route-service-quantity-takeoff .dropdown a:hover,
-.route-service-quantity-takeoff .dropdown a:focus-visible {
-  background: #f0f6fa;
-}
-
-.route-service-quantity-takeoff .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  color: var(--blue);
-  flex: none;
-  margin-top: 2px;
-}
-
-.route-service-quantity-takeoff .dropdown strong {
-  font-size: 12px;
-  display: block;
-  color: var(--navy);
-  margin-bottom: 3px;
-}
-
-.route-service-quantity-takeoff .dropdown small {
-  font-size: 11px;
-  display: block;
-  color: #6e8090;
-  line-height: 1.5;
-}
-
-.route-service-quantity-takeoff .sheet-row i:nth-child(2) {
-  background: #f2c3a4;
-}
-
 .route-service-quantity-takeoff .approach-card:nth-child(2) .approach-icon {
-  background: #fff1e6;
-  color: #bd5423;
+    background: #fff1e6;
+    color: #bd5423;
 }
-
-.route-service-quantity-takeoff .next-panel h2 {
-  font-size: clamp(25px, 2.5vw, 35px);
-  max-width: 560px;
-  margin: 13px 0 11px;
+.route-service-detail .next-panel h2 {
+    font-size: clamp(25px, 2.5vw, 35px);
+    max-width: 560px;
+    margin: 13px 0 11px;
 }
-
-.route-service-quantity-takeoff .next-panel p {
-  font-size: 13px;
-  max-width: 550px;
-  margin: 0;
+.route-service-detail .next-panel p {
+    font-size: 13px;
+    max-width: 550px;
+    margin: 0;
 }
-
-.route-service-quantity-takeoff .next-panel .button {
-  flex: none;
+.route-service-detail .next-panel .button {
+    flex: none;
 }
-
-.route-service-quantity-takeoff .footer h3 {
-  font-family: Inter, "Segoe UI", sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: var(--navy);
-  margin: 1px 0 18px;
+.route-service-detail .footer h3 {
+    font-family: Inter, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--navy);
+    margin: 1px 0 18px;
 }
-
-.route-service-quantity-takeoff .footer ul {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  display: grid;
-  gap: 12px;
+.route-service-detail .footer ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
 }
-
-.route-service-quantity-takeoff .footer li,
-.route-service-quantity-takeoff .footer li a {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #607589;
+.route-service-detail .footer li,
+.route-service-detail .footer li a {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #607589;
 }
-
-.route-service-quantity-takeoff .footer a:hover {
-  color: var(--blue);
+.route-service-detail .footer a:hover {
+    color: var(--blue);
 }
-
-.route-service-quantity-takeoff .motion-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(13px);
-  transition:
-    opacity 0.6s var(--ease),
+.route-service-detail .motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(13px);
+    transition: opacity 0.6s var(--ease),
     transform 0.6s var(--ease);
 }
-
-.route-service-quantity-takeoff .motion-ready [data-reveal].shown {
-  opacity: 1;
-  transform: none;
-}
-
-.route-service-quantity-takeoff .motion-ready [data-reveal][data-delay="1"] {
-  transition-delay: 80ms;
-}
-
-.route-service-quantity-takeoff .motion-ready [data-reveal][data-delay="2"] {
-  transition-delay: 150ms;
-}
-
-@media (max-width: 620px) {
-  .route-service-quantity-takeoff h2 {
-    font-size: clamp(31px, 8vw, 42px);
-  }
-
-  .route-service-quantity-takeoff .next-panel h2 {
-    font-size: 28px;
-  }
-
-  .route-service-quantity-takeoff .next-panel .button {
-    margin-top: 22px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .route-service-quantity-takeoff {
-    scroll-behavior: auto;
-  }
-
-  .route-service-quantity-takeoff *::before,
-.route-service-quantity-takeoff *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .route-service-quantity-takeoff .motion-ready [data-reveal] {
+.route-service-detail .motion-ready [data-reveal].shown {
     opacity: 1;
     transform: none;
-  }
 }
-
-.route-service-quantity-takeoff {
-  scroll-padding-top: 92px;
+:is(.route-service-construction-cost-estimating, .route-service-construction-scheduling, .route-service-construction-planning) .motion-ready
+  [data-reveal][data-delay="1"] {
+    transition-delay: 80ms;
 }
-
-.route-service-quantity-takeoff .discipline-detail > p:not(.detail-brief) {
-  color: #cad8e3;
-  font-size: 13px;
-  line-height: 1.68;
-  margin-bottom: 0;
+:is(.route-service-construction-cost-estimating, .route-service-construction-scheduling, .route-service-construction-planning) .motion-ready
+  [data-reveal][data-delay="2"] {
+    transition-delay: 150ms;
 }
-
-.route-service-quantity-takeoff .trade-filters button[aria-pressed="true"] {
-  color: #fff;
-  background: #174e79;
+.route-service-quantity-takeoff .motion-ready [data-reveal][data-delay="1"] {
+    transition-delay: 80ms;
 }
-
-.route-service-quantity-takeoff
-  .trade-filters
-  button:hover:not([aria-pressed="true"]) {
-  background: #dceaf3;
+.route-service-quantity-takeoff .motion-ready [data-reveal][data-delay="2"] {
+    transition-delay: 150ms;
 }
-
-@media (max-width: 870px) {
-  .route-service-quantity-takeoff .discipline-button:nth-child(2) {
-    border-top: 0;
-  }
-
-  .route-service-quantity-takeoff .discipline-button:nth-child(odd) {
-    border-right: 1px solid #dae4eb;
-  }
-}
-
 @media (max-width: 620px) {
-  .route-service-quantity-takeoff .discipline-button:nth-child(odd) {
-    border-right: 0;
-  }
+    .route-service-detail h2 {
+        font-size: clamp(31px, 8vw, 42px);
+    }
+    .route-service-detail .next-panel h2 {
+        font-size: 28px;
+    }
+    .route-service-detail .next-panel .button {
+        margin-top: 22px;
+    }
 }
-
-.route-service-quantity-takeoff {
-  --nav-v2-ink: #102c49;
-  --nav-v2-muted: #5e768c;
-  --nav-v2-orange: #ff9c46;
-  --nav-v2-line: #dce6ee;
+@media (prefers-reduced-motion: reduce) {
+    .route-service-detail {
+        scroll-behavior: auto;
+    }
+    .route-service-detail *::before,
+.route-service-detail *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .route-service-detail .motion-ready [data-reveal] {
+        opacity: 1;
+        transform: none;
+    }
 }
-
-.route-service-quantity-takeoff .design-breadcrumb a {
-  color: #356789;
-  text-decoration: none;
+.route-service-detail {
+    scroll-padding-top: 92px;
 }
-
-.route-service-quantity-takeoff .design-breadcrumb a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+:is(.route-service-construction-cost-estimating, .route-service-construction-scheduling) .discipline-detail
+  > p:not(.detail-brief) {
+    color: #cad8e3;
+    font-size: 13px;
+    line-height: 1.68;
+    margin-bottom: 0;
 }
-
-.route-service-quantity-takeoff .design-breadcrumb span[aria-current] {
-  color: #204b6b;
+:is(.route-service-construction-cost-estimating, .route-service-construction-scheduling) .trade-filters
+  button[aria-pressed="true"] {
+    color: #fff;
+    background: #174e79;
 }
-
-.route-service-quantity-takeoff .design-breadcrumb [aria-hidden] {
-  color: #a2b8c9;
+:is(.route-service-quantity-takeoff, .route-service-construction-planning) .discipline-detail > p:not(.detail-brief) {
+    color: #cad8e3;
+    font-size: 13px;
+    line-height: 1.68;
+    margin-bottom: 0;
 }
-
-.route-service-quantity-takeoff
-  .trade-teaser-visual
+.route-service-quantity-takeoff .trade-filters button[aria-pressed="true"] {
+    color: #fff;
+    background: #174e79;
+}
+.route-service-construction-planning .trade-filters
+  button[aria-pressed="true"] {
+    color: #fff;
+    background: #174e79;
+}
+.route-service-detail .trade-filters
+  button:hover:not([aria-pressed="true"]) {
+    background: #dceaf3;
+}
+@media (max-width: 870px) {
+    .route-service-detail .discipline-button:nth-child(2) {
+        border-top: 0;
+    }
+    .route-service-detail .discipline-button:nth-child(odd) {
+        border-right: 1px solid #dae4eb;
+    }
+}
+@media (max-width: 620px) {
+    .route-service-detail .discipline-button:nth-child(odd) {
+        border-right: 0;
+    }
+}
+.route-service-detail {
+    --nav-v2-ink: #102c49;
+    --nav-v2-muted: #5e768c;
+    --nav-v2-orange: #ff9c46;
+    --nav-v2-line: #dce6ee;
+}
+.route-service-detail .design-breadcrumb a {
+    color: #356789;
+    text-decoration: none;
+}
+.route-service-detail .design-breadcrumb a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.route-service-construction-cost-estimating .design-breadcrumb
+  span[aria-current] {
+    color: #204b6b;
+}
+:is(.route-service-quantity-takeoff, .route-service-construction-scheduling, .route-service-construction-planning) .design-breadcrumb span[aria-current] {
+    color: #204b6b;
+}
+.route-service-detail .design-breadcrumb [aria-hidden] {
+    color: #a2b8c9;
+}
+.route-service-detail .trade-teaser-visual
   > div:not(.teaser-header):not(.teaser-footer) {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  padding: 18px 2px;
-  border-bottom: 1px solid #e8edf2;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 18px 2px;
+    border-bottom: 1px solid #e8edf2;
 }
-
-.route-service-quantity-takeoff
-  .trade-teaser-visual
+.route-service-detail .trade-teaser-visual
   > div
   > span:not(.teaser-header span) {
-  font-size: 12px;
-  color: #9aafbf;
-  font-weight: 850;
+    font-size: 12px;
+    color: #9aafbf;
+    font-weight: 850;
 }
-
 @media (max-width: 620px) {
-  .route-service-quantity-takeoff
-    .trade-teaser-visual
+    .route-service-detail .trade-teaser-visual
     > div:not(.teaser-header):not(.teaser-footer) {
-    grid-template-columns: 22px minmax(0, 1fr);
-    gap: 8px 10px;
-    padding: 14px 2px;
-  }
+        grid-template-columns: 22px minmax(0, 1fr);
+        gap: 8px 10px;
+        padding: 14px 2px;
+    }
 }
-
-.route-service-quantity-takeoff {
-  scroll-padding-top: 100px;
+.route-service-detail {
+    scroll-padding-top: 100px;
 }
-
-.route-service-quantity-takeoff .editorial-hero:before {
-  content: "";
-  position: absolute;
-  right: -180px;
-  top: 65px;
-  width: 660px;
-  height: 660px;
-  border: 1px solid rgba(62, 121, 160, 0.1);
-  border-radius: 50%;
-  box-shadow: 0 0 0 95px rgba(229, 239, 247, 0.13);
-  pointer-events: none;
+.route-service-detail .editorial-hero:before {
+    content: "";
+    position: absolute;
+    right: -180px;
+    top: 65px;
+    width: 660px;
+    height: 660px;
+    border: 1px solid rgba(62, 121, 160, 0.1);
+    border-radius: 50%;
+    box-shadow: 0 0 0 95px rgba(229, 239, 247, 0.13);
+    pointer-events: none;
 }
-
-.route-service-quantity-takeoff .editorial-copy h1 {
-  font-family: Cabin, Inter, "Segoe UI", sans-serif;
-  font-size: clamp(43px, 5.35vw, 76px);
-  line-height: 1.035;
-  letter-spacing: -0.055em;
-  color: #102c49;
-  margin: 18px 0 22px;
-  font-weight: 820;
-  max-width: 730px;
-  text-wrap: balance;
+.route-service-detail .editorial-copy h1 {
+    font-family: Cabin, Inter, "Segoe UI", sans-serif;
+    font-size: clamp(43px, 5.35vw, 76px);
+    line-height: 1.035;
+    letter-spacing: -0.055em;
+    color: #102c49;
+    margin: 18px 0 22px;
+    font-weight: 820;
+    max-width: 730px;
+    text-wrap: balance;
 }
-
-.route-service-quantity-takeoff .editorial-copy h1 em {
-  color: #1d659a;
-  font-style: normal;
+.route-service-detail .editorial-copy h1 em {
+    color: #1d659a;
+    font-style: normal;
 }
-
-.route-service-quantity-takeoff .editorial-copy > p {
-  font-size: 16px;
-  line-height: 1.8;
-  color: #5b7589;
-  max-width: 575px;
-  margin: 0;
+.route-service-detail .editorial-copy > p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #5b7589;
+    max-width: 575px;
+    margin: 0;
 }
-
-.route-service-quantity-takeoff .hero-mini-links a {
-  display: inline-flex;
-  gap: 12px;
-  align-items: center;
-  padding: 9px 0;
-  border-bottom: 2px solid #e8a16c;
-  color: #145e92;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 850;
+.route-service-detail .hero-mini-links a {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 2px solid #e8a16c;
+    color: #145e92;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 850;
 }
-
-.route-service-quantity-takeoff .hero-mini-links a:hover {
-  color: #0d365a;
+.route-service-detail .hero-mini-links a:hover {
+    color: #0d365a;
 }
-
-.route-service-quantity-takeoff .hero-mini-links a span {
-  font-size: 17px;
-  color: #ea8840;
+.route-service-detail .hero-mini-links a span {
+    font-size: 17px;
+    color: #ea8840;
 }
-
-.route-service-quantity-takeoff .architecture-art:before {
-  content: "";
-  position: absolute;
-  inset: 22px;
-  border: 1px solid #85b0cf;
-  pointer-events: none;
+.route-service-detail .architecture-art:before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 1px solid #85b0cf;
+    pointer-events: none;
 }
-
-.route-service-quantity-takeoff .scope-row[hidden] {
-  display: none !important;
+.route-service-detail .scope-row[hidden] {
+    display: none !important;
 }
-
-.route-service-quantity-takeoff .outro-button:hover {
-  background: linear-gradient(112deg, #ffc678, #ffa257);
+.route-service-detail .outro-button:hover {
+    background: linear-gradient(112deg, #ffc678, #ffa257);
 }
-
-.route-service-quantity-takeoff .building-grid span:nth-child(4n/**/+2) {
-  background: rgba(255, 158, 84, 0.2);
-  border-color: #efaa74;
+.route-service-detail .building-grid span:nth-child(4n/**/+2) {
+    background: rgba(255, 158, 84, 0.2);
+    border-color: #efaa74;
 }
-
-.route-service-quantity-takeoff .portfolio-top > div {
-  max-width: 610px;
+.route-service-detail .portfolio-top > div {
+    max-width: 610px;
 }
-
-.route-service-quantity-takeoff .portfolio-top h2,
-.route-service-quantity-takeoff .service-explainer h2,
-.route-service-quantity-takeoff .related-flex h2 {
-  font-size: clamp(31px, 4.2vw, 51px);
-  line-height: 1.11;
-  letter-spacing: -0.044em;
-  color: #102c49;
-  margin: 14px 0 0;
-  max-width: 630px;
-}
-
-.route-service-quantity-takeoff .portfolio-top p {
-  color: #607b90;
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 410px;
-  margin: 0;
-}
-
-.route-service-quantity-takeoff .service-hero .editorial-copy h1 {
-  font-size: clamp(41px, 5.15vw, 72px);
-}
-
-.route-service-quantity-takeoff .sample-visual-cols > div + div {
-  border-left: 1px solid #bad4e4;
-  padding-left: 15px;
-}
-
-.route-service-quantity-takeoff .sample-visual-plan span:nth-child(even) {
-  border-color: #e69a60;
-}
-
-.route-service-quantity-takeoff .service-explainer h2 {
-  margin-bottom: 20px;
-}
-
-.route-service-quantity-takeoff .service-explainer p {
-  font-size: 15px;
-  line-height: 1.85;
-  color: #617b8d;
-  max-width: 620px;
-}
-
-.route-service-quantity-takeoff .deliverable-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 18px 0;
-}
-
-.route-service-quantity-takeoff .deliverable-card li {
-  display: flex;
-  gap: 11px;
-  font-size: 14px;
-  color: #28455c;
-  font-weight: 750;
-  padding: 15px 0;
-  line-height: 1.55;
-  border-bottom: 1px solid #d9e7f0;
-}
-
-.route-service-quantity-takeoff .deliverable-card li > span {
-  color: #eb8e45;
-  flex: none;
-}
-
-.route-service-quantity-takeoff .deliverable-card p {
-  font-size: 11px;
-  color: #738b9d;
-  margin: 16px 0 0;
-}
-
-.route-service-quantity-takeoff .service-process {
-  background: #f7fafc;
-  border-block: 1px solid #e6eef4;
-}
-
-.route-service-quantity-takeoff .service-step-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.route-service-quantity-takeoff .service-step-grid article {
-  min-width: 0;
-  padding: 26px 24px 25px;
-  border: 1px solid #dce8ef;
-  background: #fff;
-  border-top: 3px solid #5f97b9;
-}
-
-.route-service-quantity-takeoff .service-step-grid article:first-child {
-  border-top-color: #f09c56;
-}
-
-.route-service-quantity-takeoff .step-index {
-  font-family: Cabin, sans-serif;
-  font-size: 34px;
-  color: #d1e0eb;
-  font-weight: 850;
-  letter-spacing: -0.05em;
-}
-
-.route-service-quantity-takeoff .service-step-grid h3 {
-  font-size: 17px;
-  line-height: 1.2;
-  margin: 19px 0 10px;
-  color: #173b54;
-}
-
-.route-service-quantity-takeoff .service-step-grid p {
-  font-size: 12px;
-  line-height: 1.75;
-  color: #72899a;
-  margin: 0;
-}
-
-.route-service-quantity-takeoff .related-areas {
-  padding: clamp(65px, 7vw, 95px) 0;
-}
-
-.route-service-quantity-takeoff .related-flex {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8%;
-  align-items: start;
-}
-
-.route-service-quantity-takeoff .related-flex h2 {
-  margin-bottom: 22px;
-}
-
-.route-service-quantity-takeoff .related-flex p {
-  font-size: 14px;
-  line-height: 1.85;
-  color: #617c90;
-  max-width: 480px;
-  margin: 12px 0 25px;
-}
-
-.route-service-quantity-takeoff .related-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.route-service-quantity-takeoff .related-links a {
-  display: inline-flex;
-  gap: 13px;
-  align-items: center;
-  padding: 13px 15px;
-  border: 1px solid #d7e5ee;
-  border-radius: 8px;
-  color: #275a7f;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.route-service-quantity-takeoff .related-links a:hover {
-  background: #f0f7fa;
-}
-
-@media (max-width: 1100px) {
-  .route-service-quantity-takeoff .editorial-grid {
-    gap: 45px;
-  }
-
-  .route-service-quantity-takeoff .editorial-copy h1 {
-    font-size: clamp(41px, 5.5vw, 63px);
-  }
-}
-
-@media (max-width: 870px) {
-  .route-service-quantity-takeoff .editorial-hero {
-    padding: 128px 0 60px;
-  }
-
-  .route-service-quantity-takeoff .editorial-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-
-  .route-service-quantity-takeoff .editorial-copy h1 {
-    font-size: clamp(43px, 8vw, 62px);
-  }
-
-  .route-service-quantity-takeoff .explain-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .route-service-quantity-takeoff .portfolio-top {
-    align-items: start;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .route-service-quantity-takeoff .portfolio-top p {
+.route-service-detail .portfolio-top h2,
+.route-service-detail .service-explainer h2,
+.route-service-detail .related-flex h2 {
+    font-size: clamp(31px, 4.2vw, 51px);
+    line-height: 1.11;
+    letter-spacing: -0.044em;
+    color: #102c49;
+    margin: 14px 0 0;
     max-width: 630px;
-  }
-
-  .route-service-quantity-takeoff .service-step-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .route-service-quantity-takeoff .related-flex {
-    gap: 30px;
-  }
 }
-
-@media (max-width: 620px) {
-  .route-service-quantity-takeoff .editorial-hero {
-    padding: 108px 0 45px;
-  }
-
-  .route-service-quantity-takeoff .editorial-grid {
-    gap: 28px;
-  }
-
-  .route-service-quantity-takeoff .editorial-copy h1,
-  .route-service-quantity-takeoff .service-hero .editorial-copy h1 {
-    font-size: clamp(37px, 10.15vw, 49px);
-    margin: 12px 0 16px;
-    line-height: 1.065;
-  }
-
-  .route-service-quantity-takeoff .editorial-copy > p {
+.route-service-detail .portfolio-top p {
+    color: #607b90;
     font-size: 14px;
     line-height: 1.8;
-  }
-
-  .route-service-quantity-takeoff .hero-mini-links {
-    gap: 4px 24px;
-    margin-top: 22px;
-  }
-
-  .route-service-quantity-takeoff .architecture-art:before {
-    inset: 13px;
-  }
-
-  .route-service-quantity-takeoff .art-label {
-    left: 23px;
-    top: 22px;
-    font-size: 8px;
-  }
-
-  .route-service-quantity-takeoff .service-explainer,
-  .route-service-quantity-takeoff .service-process {
-    padding: 55px 0;
-  }
-
-  .route-service-quantity-takeoff .portfolio-top h2,
-  .route-service-quantity-takeoff .service-explainer h2,
-  .route-service-quantity-takeoff .related-flex h2 {
+    max-width: 410px;
+    margin: 0;
+}
+.route-service-detail .service-hero .editorial-copy h1 {
+    font-size: clamp(41px, 5.15vw, 72px);
+}
+.route-service-detail .sample-visual-cols > div + div {
+    border-left: 1px solid #bad4e4;
+    padding-left: 15px;
+}
+:is(.route-service-construction-cost-estimating, .route-service-construction-scheduling) .sample-visual-plan
+  span:nth-child(even) {
+    border-color: #e69a60;
+}
+:is(.route-service-quantity-takeoff, .route-service-construction-planning) .sample-visual-plan span:nth-child(even) {
+    border-color: #e69a60;
+}
+.route-service-detail .service-explainer h2 {
+    margin-bottom: 20px;
+}
+.route-service-detail .service-explainer p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #617b8d;
+    max-width: 620px;
+}
+.route-service-detail .deliverable-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+}
+.route-service-detail .deliverable-card li {
+    display: flex;
+    gap: 11px;
+    font-size: 14px;
+    color: #28455c;
+    font-weight: 750;
+    padding: 15px 0;
+    line-height: 1.55;
+    border-bottom: 1px solid #d9e7f0;
+}
+.route-service-detail .deliverable-card li > span {
+    color: #eb8e45;
+    flex: none;
+}
+.route-service-detail .deliverable-card p {
+    font-size: 11px;
+    color: #738b9d;
+    margin: 16px 0 0;
+}
+.route-service-detail .service-process {
+    background: #f7fafc;
+    border-block: 1px solid #e6eef4;
+}
+.route-service-detail .service-step-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+.route-service-detail .service-step-grid article {
+    min-width: 0;
+    padding: 26px 24px 25px;
+    border: 1px solid #dce8ef;
+    background: #fff;
+    border-top: 3px solid #5f97b9;
+}
+.route-service-construction-cost-estimating .service-step-grid
+  article:first-child {
+    border-top-color: #f09c56;
+}
+:is(.route-service-quantity-takeoff, .route-service-construction-scheduling, .route-service-construction-planning) .service-step-grid article:first-child {
+    border-top-color: #f09c56;
+}
+.route-service-detail .step-index {
+    font-family: Cabin, sans-serif;
     font-size: 34px;
-  }
-
-  .route-service-quantity-takeoff .service-step-grid,
-  .route-service-quantity-takeoff .related-flex {
-    grid-template-columns: 1fr;
-  }
-
-  .route-service-quantity-takeoff .service-step-grid {
-    gap: 10px;
-  }
-
-  .route-service-quantity-takeoff .service-step-grid article {
-    padding: 18px 23px;
-  }
-
-  .route-service-quantity-takeoff .service-step-grid h3 {
-    margin: 8px 0;
-  }
-
-  .route-service-quantity-takeoff .art-sketch-note {
-    left: 20px;
-    bottom: 20px;
-    font-size: 6.5px;
-  }
-
-  .route-service-quantity-takeoff .visual-base {
-    right: 20px;
-    top: 22px;
-    font-size: 6px;
-  }
-
-  .route-service-quantity-takeoff .deliverable-card {
-    padding: 24px 22px;
-  }
-
-  .route-service-quantity-takeoff .related-areas {
-    padding: 54px 0;
-  }
+    color: #d1e0eb;
+    font-weight: 850;
+    letter-spacing: -0.05em;
 }
-
+.route-service-detail .service-step-grid h3 {
+    font-size: 17px;
+    line-height: 1.2;
+    margin: 19px 0 10px;
+    color: #173b54;
+}
+.route-service-detail .service-step-grid p {
+    font-size: 12px;
+    line-height: 1.75;
+    color: #72899a;
+    margin: 0;
+}
+.route-service-detail .related-areas {
+    padding: clamp(65px, 7vw, 95px) 0;
+}
+.route-service-detail .related-flex {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    align-items: start;
+}
+.route-service-detail .related-flex h2 {
+    margin-bottom: 22px;
+}
+.route-service-detail .related-flex p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #617c90;
+    max-width: 480px;
+    margin: 12px 0 25px;
+}
+.route-service-detail .related-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+.route-service-detail .related-links a {
+    display: inline-flex;
+    gap: 13px;
+    align-items: center;
+    padding: 13px 15px;
+    border: 1px solid #d7e5ee;
+    border-radius: 8px;
+    color: #275a7f;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+.route-service-detail .related-links a:hover {
+    background: #f0f7fa;
+}
+@media (max-width: 1100px) {
+    .route-service-detail .editorial-grid {
+        gap: 45px;
+    }
+    .route-service-detail .editorial-copy h1 {
+        font-size: clamp(41px, 5.5vw, 63px);
+    }
+}
+@media (max-width: 870px) {
+    .route-service-detail .editorial-hero {
+        padding: 128px 0 60px;
+    }
+    .route-service-detail .editorial-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .route-service-detail .editorial-copy h1 {
+        font-size: clamp(43px, 8vw, 62px);
+    }
+    .route-service-detail .explain-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    .route-service-detail .portfolio-top {
+        align-items: start;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .route-service-detail .portfolio-top p {
+        max-width: 630px;
+    }
+    .route-service-detail .service-step-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .route-service-detail .related-flex {
+        gap: 30px;
+    }
+}
+@media (max-width: 620px) {
+    .route-service-detail .editorial-hero {
+        padding: 108px 0 45px;
+    }
+    .route-service-detail .editorial-grid {
+        gap: 28px;
+    }
+    .route-service-detail .editorial-copy h1,
+.route-service-detail .service-hero .editorial-copy h1 {
+        font-size: clamp(37px, 10.15vw, 49px);
+        margin: 12px 0 16px;
+        line-height: 1.065;
+    }
+    .route-service-detail .editorial-copy > p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+    .route-service-detail .hero-mini-links {
+        gap: 4px 24px;
+        margin-top: 22px;
+    }
+    .route-service-detail .architecture-art:before {
+        inset: 13px;
+    }
+    .route-service-detail .art-label {
+        left: 23px;
+        top: 22px;
+        font-size: 8px;
+    }
+    .route-service-detail .service-explainer,
+.route-service-detail .service-process {
+        padding: 55px 0;
+    }
+    .route-service-detail .portfolio-top h2,
+.route-service-detail .service-explainer h2,
+.route-service-detail .related-flex h2 {
+        font-size: 34px;
+    }
+    .route-service-detail .service-step-grid,
+.route-service-detail .related-flex {
+        grid-template-columns: 1fr;
+    }
+    .route-service-detail .service-step-grid {
+        gap: 10px;
+    }
+    .route-service-detail .service-step-grid article {
+        padding: 18px 23px;
+    }
+    .route-service-detail .service-step-grid h3 {
+        margin: 8px 0;
+    }
+    .route-service-detail .art-sketch-note {
+        left: 20px;
+        bottom: 20px;
+        font-size: 6.5px;
+    }
+    .route-service-detail .visual-base {
+        right: 20px;
+        top: 22px;
+        font-size: 6px;
+    }
+    .route-service-detail .deliverable-card {
+        padding: 24px 22px;
+    }
+    .route-service-detail .related-areas {
+        padding: 54px 0;
+    }
+}
 @media (max-width: 350px) {
-  .route-service-quantity-takeoff .editorial-copy h1,
-  .route-service-quantity-takeoff .service-hero .editorial-copy h1 {
-    font-size: 36px;
-  }
+    .route-service-detail .editorial-copy h1,
+.route-service-detail .service-hero .editorial-copy h1 {
+        font-size: 36px;
+    }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .route-service-quantity-takeoff * {
-    scroll-behavior: auto !important;
-  }
+    .route-service-detail * {
+        scroll-behavior: auto !important;
+    }
 }
-
-.route-service-quantity-takeoff {
-  --header-height: 80px;
-  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.route-service-quantity-takeoff {
-  scroll-padding-top: calc(var(--header-height) + 18px);
-}
-
-@media (max-width: 1239px) {
-  .route-service-quantity-takeoff {
-    --header-height: 73px;
-  }
-}
-
-@media (max-width: 620px) {
-  .route-service-quantity-takeoff {
-    --header-height: 68px;
-  }
-}
-
-.route-service-quantity-takeoff {
-  --nav-safe-top: env(safe-area-inset-top, 0px);
-}
-
-.route-service-quantity-takeoff {
-  scroll-padding-top: calc(var(--header-height) + 22px);
-}
-
-@media (min-width: 1240px) {
-  .route-service-quantity-takeoff {
+.route-service-detail {
     --header-height: 80px;
-  }
+    --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
-
+.route-service-detail {
+    scroll-padding-top: calc(var(--header-height) + 18px);
+}
+@media (max-width: 1239px) {
+    .route-service-detail {
+        --header-height: 73px;
+    }
+}
+@media (max-width: 620px) {
+    .route-service-detail {
+        --header-height: 68px;
+    }
+}
+.route-service-detail {
+    --nav-safe-top: env(safe-area-inset-top, 0px);
+}
+.route-service-detail {
+    scroll-padding-top: calc(var(--header-height) + 22px);
+}
+@media (min-width: 1240px) {
+    .route-service-detail {
+        --header-height: 80px;
+    }
+}
 @media (min-width: 621px) and (max-width: 1239px) {
-  .route-service-quantity-takeoff {
-    --header-height: calc(73px + var(--nav-safe-top));
-  }
+    .route-service-detail {
+        --header-height: calc(73px + var(--nav-safe-top));
+    }
 }
-
 @media (max-width: 620px) {
-  .route-service-quantity-takeoff {
-    --header-height: calc(68px + var(--nav-safe-top));
-  }
+    .route-service-detail {
+        --header-height: calc(68px + var(--nav-safe-top));
+    }
 }
-
+:is(.route-service-construction-cost-estimating, .route-service-construction-scheduling, .route-service-construction-planning) .page-about
+  .tools-panel
+  > p:not(.tool-legal) {
+    margin-top: 20px;
+}
 .route-service-quantity-takeoff .page-about .tools-panel > p:not(.tool-legal) {
-  margin-top: 20px;
+    margin-top: 20px;
 }
-
 @media (max-width: 620px) {
-  .route-service-quantity-takeoff
-    .page-services
+    .route-service-detail .page-services
     .folio-line
     span:not(.folio-dash) {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-size: 12px !important;
-  }
+        min-width: 0;
+        overflow-wrap: anywhere;
+        font-size: 12px !important;
+    }
 }
-
-.route-service-quantity-takeoff {
-  --ui-ink: #102e4b;
-  --ui-steel: #47677f;
-  --ui-sky: #eaf3f9;
-  --ui-stroke: #d6e4ee;
-  --ui-copper: #e88642;
+.route-service-detail {
+    --ui-ink: #102e4b;
+    --ui-steel: #47677f;
+    --ui-sky: #eaf3f9;
+    --ui-stroke: #d6e4ee;
+    --ui-copper: #e88642;
 }
-
 @media (max-width: 1050px) and (min-width: 871px) {
-  .route-service-quantity-takeoff
-    .page-quote
+    .route-service-detail .page-quote
     .contact-fields
     > .field:nth-child(3) {
-    grid-column: 1/-1;
-  }
+        grid-column: 1/-1;
+    }
 }
-
-.route-service-quantity-takeoff
-  .page-testimonials
+.route-service-detail .page-testimonials
   .review-arrow:hover:not(:disabled) {
-  background: #e5f1f8;
-  border-color: #478bb4;
+    background: #e5f1f8;
+    border-color: #478bb4;
 }
-
-.route-service-quantity-takeoff
-  .page-testimonials
+.route-service-detail .page-testimonials
   .review-archive[open]
   .archive-icon {
-  transform: rotate(45deg);
+    transform: rotate(45deg);
 }
-
-.route-service-quantity-takeoff.page-work-samples
+.route-service-detail.page-work-samples
   .work-art-toolbar
   span:nth-child(2) {
-  opacity: 0.65;
+    opacity: 0.65;
 }
-
-.route-service-quantity-takeoff.page-work-samples
+.route-service-detail.page-work-samples
   .work-art-toolbar
   span:nth-child(3) {
-  opacity: 0.35;
+    opacity: 0.35;
 }
-
-.route-service-quantity-takeoff.page-work-samples .work-art-grid>div:nth-child(-n/**/+3) {
-  background: #e7f0f7;
-  color: #1b537b;
-  font-weight: 850;
-  font-size: 9px;
-  letter-spacing: 0.07em;
+.route-service-detail.page-work-samples .work-art-grid>div:nth-child(-n/**/+3) {
+    background: #e7f0f7;
+    color: #1b537b;
+    font-weight: 850;
+    font-size: 9px;
+    letter-spacing: 0.07em;
 }
-
-.route-service-quantity-takeoff .service-art {
-  background: #ecf6fb !important;
-  isolation: isolate;
+.route-service-detail .service-art {
+    background: #ecf6fb !important;
+    isolation: isolate;
 }
-
-.route-service-quantity-takeoff .service-art .service-diagram {
-  position: absolute;
-  inset: 73px 32px 65px;
-  width: calc(100% - 64px);
-  height: calc(100% - 138px);
-  overflow: visible;
-  color: #23668e;
-  filter: drop-shadow(0 9px 12px #164e761c);
+.route-service-detail .service-art .service-diagram {
+    position: absolute;
+    inset: 73px 32px 65px;
+    width: calc(100% - 64px);
+    height: calc(100% - 138px);
+    overflow: visible;
+    color: #23668e;
+    filter: drop-shadow(0 9px 12px #164e761c);
 }
-
-.route-service-quantity-takeoff .service-diagram .svg-baseline {
-  stroke: #76a9c7;
-  stroke-width: 1.5;
+.route-service-detail .service-diagram .svg-baseline {
+    stroke: #76a9c7;
+    stroke-width: 1.5;
 }
-
-.route-service-quantity-takeoff .service-diagram .chart-bars rect {
-  fill: #62a0c0;
-  opacity: 0.75;
+.route-service-detail .service-diagram .chart-bars rect {
+    fill: #62a0c0;
+    opacity: 0.75;
 }
-
+:is(.route-service-construction-cost-estimating, .route-service-construction-scheduling, .route-service-construction-planning) .service-diagram
+  .chart-bars
+  rect:nth-child(3) {
+    fill: #ed9b59;
+    opacity: 1;
+}
 .route-service-quantity-takeoff .service-diagram .chart-bars rect:nth-child(3) {
-  fill: #ed9b59;
-  opacity: 1;
+    fill: #ed9b59;
+    opacity: 1;
 }
-
-.route-service-quantity-takeoff .service-diagram .svg-accent {
-  fill: none;
-  stroke: #e89952;
-  stroke-width: 3.8;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+.route-service-detail .service-diagram .svg-accent {
+    fill: none;
+    stroke: #e89952;
+    stroke-width: 3.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
 }
-
-.route-service-quantity-takeoff .service-diagram .svg-plan {
-  fill: #cadfeb35;
-  stroke: #276a95;
-  stroke-width: 3;
+.route-service-detail .service-diagram .svg-plan {
+    fill: #cadfeb35;
+    stroke: #276a95;
+    stroke-width: 3;
 }
-
-.route-service-quantity-takeoff .service-diagram .svg-measure {
-  fill: none;
-  stroke: #e89952;
-  stroke-width: 2;
+.route-service-detail .service-diagram .svg-measure {
+    fill: none;
+    stroke: #e89952;
+    stroke-width: 2;
 }
-
-.route-service-quantity-takeoff .service-diagram .svg-ring {
-  fill: #ffca98;
-  stroke: #dc7a32;
-  stroke-width: 2;
+.route-service-detail .service-diagram .svg-ring {
+    fill: #ffca98;
+    stroke: #dc7a32;
+    stroke-width: 2;
 }
-
-.route-service-quantity-takeoff .service-diagram .svg-label {
-  fill: #23678b;
-  font:
-    800 11px Inter,
+.route-service-detail .service-diagram .svg-label {
+    fill: #23678b;
+    font: 800 11px Inter,
     "Segoe UI",
     sans-serif;
 }
-
-.route-service-quantity-takeoff .service-diagram .svg-micro text {
-  fill: #447d9d;
-  font:
-    800 9px Inter,
+.route-service-detail .service-diagram .svg-micro text {
+    fill: #447d9d;
+    font: 800 9px Inter,
     "Segoe UI",
     sans-serif;
-  letter-spacing: 0.05em;
+    letter-spacing: 0.05em;
 }
-
-.route-service-quantity-takeoff .service-diagram .svg-gantt rect {
-  fill: #427da6;
-  opacity: 0.8;
+.route-service-detail .service-diagram .svg-gantt rect {
+    fill: #427da6;
+    opacity: 0.8;
 }
-
+:is(.route-service-construction-cost-estimating, .route-service-construction-scheduling, .route-service-construction-planning) .service-diagram
+  .svg-gantt
+  rect:nth-child(3) {
+    fill: #e99755;
+    opacity: 1;
+}
 .route-service-quantity-takeoff .service-diagram .svg-gantt rect:nth-child(3) {
-  fill: #e99755;
-  opacity: 1;
+    fill: #e99755;
+    opacity: 1;
 }
-
-.route-service-quantity-takeoff .service-diagram .svg-gridline {
-  fill: none;
-  stroke: #a8cada;
-  stroke-width: 1;
+.route-service-detail .service-diagram .svg-gridline {
+    fill: none;
+    stroke: #a8cada;
+    stroke-width: 1;
 }
-
-.route-service-quantity-takeoff .service-diagram .svg-dots circle {
-  fill: #ffba80;
-  stroke: #d77736;
-  stroke-width: 2;
+.route-service-detail .service-diagram .svg-dots circle {
+    fill: #ffba80;
+    stroke: #d77736;
+    stroke-width: 2;
 }
-
-.route-service-quantity-takeoff .service-art .art-label {
-  z-index: 2;
+.route-service-detail .service-art .art-label {
+    z-index: 2;
 }
-
-.route-service-quantity-takeoff .service-art .visual-base {
-  z-index: 2;
+.route-service-detail .service-art .visual-base {
+    z-index: 2;
 }
-
-.route-service-quantity-takeoff .service-routebar {
-  background: #113855;
-  color: #fff;
-  border-top: 1px solid #25526d;
-  border-bottom: 1px solid #295671;
-  position: relative;
-  z-index: 2;
+.route-service-detail .service-routebar {
+    background: #113855;
+    color: #fff;
+    border-top: 1px solid #25526d;
+    border-bottom: 1px solid #295671;
+    position: relative;
+    z-index: 2;
 }
-
-.route-service-quantity-takeoff .service-routebar .container {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  justify-content: space-between;
-  min-height: 77px;
+.route-service-detail .service-routebar .container {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    justify-content: space-between;
+    min-height: 77px;
 }
-
-.route-service-quantity-takeoff .service-routebar-title {
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #a9cadd;
-  font-weight: 850;
-  white-space: nowrap;
+.route-service-detail .service-routebar-title {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a9cadd;
+    font-weight: 850;
+    white-space: nowrap;
 }
-
-.route-service-quantity-takeoff .service-routebar-list {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+.route-service-detail .service-routebar-list {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
 }
-
-.route-service-quantity-takeoff .service-routebar-list a {
-  color: #d4e9f3;
-  font-size: 11px;
-  text-decoration: none;
-  font-weight: 780;
-  line-height: 1.25;
-  padding: 12px 13px;
-  border-radius: 7px;
-  border: 1px solid transparent;
-  white-space: nowrap;
-  transition:
-    background 0.18s,
+.route-service-detail .service-routebar-list a {
+    color: #d4e9f3;
+    font-size: 11px;
+    text-decoration: none;
+    font-weight: 780;
+    line-height: 1.25;
+    padding: 12px 13px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition: background 0.18s,
     border-color 0.18s;
 }
-
-.route-service-quantity-takeoff .service-routebar-list a:hover {
-  background: #ffffff16;
+.route-service-detail .service-routebar-list a:hover {
+    background: #ffffff16;
 }
-
-.route-service-quantity-takeoff .service-routebar-list a.current {
-  background: #f3a66d;
-  color: #153a55;
-  border-color: #ffbf89;
+.route-service-detail .service-routebar-list a.current {
+    background: #f3a66d;
+    color: #153a55;
+    border-color: #ffbf89;
 }
-
-.route-service-quantity-takeoff .service-step-grid article {
-  transition:
-    background 0.2s,
+.route-service-detail .service-step-grid article {
+    transition: background 0.2s,
     border-color 0.2s;
 }
-
-.route-service-quantity-takeoff .service-step-grid article:hover {
-  background: #f0f8fc;
-  border-color: #b8d4e6;
+.route-service-detail .service-step-grid article:hover {
+    background: #f0f8fc;
+    border-color: #b8d4e6;
 }
-
 @media (max-width: 1050px) {
-  .route-service-quantity-takeoff .service-routebar .container {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 7px;
-    padding-top: 16px;
-    padding-bottom: 17px;
-  }
+    .route-service-detail .service-routebar .container {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+        padding-top: 16px;
+        padding-bottom: 17px;
+    }
 }
-
 @media (max-width: 650px) {
-  .route-service-quantity-takeoff .service-routebar .container {
-    gap: 10px;
-  }
-
-  .route-service-quantity-takeoff .service-routebar-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-  }
-
-  .route-service-quantity-takeoff .service-routebar-list a {
-    white-space: normal;
-    text-align: center;
-    padding: 12px 8px;
-    background: #ffffff0b;
-  }
-
-  .route-service-quantity-takeoff .service-art .service-diagram {
-    inset: 60px 20px 60px;
-    width: calc(100% - 40px);
-    height: calc(100% - 120px);
-  }
+    .route-service-detail .service-routebar .container {
+        gap: 10px;
+    }
+    .route-service-detail .service-routebar-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+    .route-service-detail .service-routebar-list a {
+        white-space: normal;
+        text-align: center;
+        padding: 12px 8px;
+        background: #ffffff0b;
+    }
+    .route-service-detail .service-art .service-diagram {
+        inset: 60px 20px 60px;
+        width: calc(100% - 40px);
+        height: calc(100% - 120px);
+    }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .route-service-quantity-takeoff .service-step-grid article,
-  .route-service-quantity-takeoff .service-routebar-list a {
-    transition: none !important;
-  }
+    .route-service-detail .service-step-grid article,
+.route-service-detail .service-routebar-list a {
+        transition: none !important;
+    }
 }
-
-.route-service-quantity-takeoff
-  .page-quote
+.route-service-detail .page-quote
   .inner-hero
   .design-breadcrumb
   [aria-current="page"],
-.route-service-quantity-takeoff
-  .page-quote
+.route-service-detail .page-quote
   .inner-hero
   .design-breadcrumb
   span:last-child {
-  color: #e1edf6 !important;
+    color: #e1edf6 !important;
 }
-
-.route-service-quantity-takeoff {
-  --drawing-ink: #153e5a;
-  --drawing-blue: #2e6f9b;
-  --drawing-line: #c1d8e7;
-  --drawing-paper: #fbfbf7;
-  --measuring-yellow: #f1b634;
-  --measure-orange: #e68a3d;
+.route-service-detail {
+    --drawing-ink: #153e5a;
+    --drawing-blue: #2e6f9b;
+    --drawing-line: #c1d8e7;
+    --drawing-paper: #fbfbf7;
+    --measuring-yellow: #f1b634;
+    --measure-orange: #e68a3d;
 }
-
-.route-service-quantity-takeoff .home #services {
-  position: relative;
-  background: #fff !important;
+.route-service-detail .home #services {
+    position: relative;
+    background: #fff !important;
 }
-
-.route-service-quantity-takeoff .home #services:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: clamp(12px, 4vw, 80px);
-  width: 1px;
-  background: linear-gradient(#bed6e4, transparent);
-  pointer-events: none;
+.route-service-detail .home #services:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: clamp(12px, 4vw, 80px);
+    width: 1px;
+    background: linear-gradient(#bed6e4, transparent);
+    pointer-events: none;
 }
-
-.route-service-quantity-takeoff .home .process-step:not(:last-child)::after {
-  content: "➜";
-  position: absolute;
-  top: 10px;
-  left: calc(100% + 9px);
-  color: #cc7835;
-  font-size: 18px;
-  font-family: Arial, sans-serif;
-  font-weight: 700;
-  z-index: 2;
+:is(.route-service-construction-cost-estimating, .route-service-construction-scheduling, .route-service-construction-planning) .home
+  .process-step:not(:last-child)::after {
+    content: "➜";
+    position: absolute;
+    top: 10px;
+    left: calc(100% + 9px);
+    color: #cc7835;
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    z-index: 2;
 }
-
 @media (max-width: 700px) {
-  .route-service-quantity-takeoff .home .process-step:not(:last-child)::after {
-    display: none;
-  }
+    :is(.route-service-construction-cost-estimating, .route-service-construction-scheduling, .route-service-construction-planning) .home
+    .process-step:not(:last-child)::after {
+        display: none;
+    }
 }
-
-/* From src/styles/base/breadcrumb-alignment.css — original relative rule order. */
-:is(.route-service-construction-cost-estimating,
-    .route-service-quantity-takeoff,
-    .route-service-construction-scheduling,
-    .route-service-construction-planning) .editorial-hero.service-hero {
-  padding-top: var(--site-breadcrumb-top) !important;
+.route-service-quantity-takeoff .home .process-step:not(:last-child)::after {
+    content: "➜";
+    position: absolute;
+    top: 10px;
+    left: calc(100% + 9px);
+    color: #cc7835;
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    z-index: 2;
 }
-
+@media (max-width: 700px) {
+    .route-service-quantity-takeoff .home .process-step:not(:last-child)::after {
+        display: none;
+    }
+}
+.route-service-detail .editorial-hero.service-hero {
+    padding-top: var(--site-breadcrumb-top) !important;
+}
 @media (min-width: 1021px) {
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) .editorial-hero .editorial-grid {
-    align-items: start !important;
-  }
-
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) .editorial-hero .architecture-art.service-art {
-    margin-top: 25px !important;
-  }
+    .route-service-detail .editorial-hero .editorial-grid {
+        align-items: start !important;
+    }
+    .route-service-detail .editorial-hero .architecture-art.service-art {
+        margin-top: 25px !important;
+    }
 }
-
 @media (max-width: 1020px) {
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) .editorial-hero .editorial-copy {
-    padding-top: 0 !important;
-  }
+    .route-service-detail .editorial-hero .editorial-copy {
+        padding-top: 0 !important;
+    }
 }
-
-:is(.route-service-construction-cost-estimating,
-    .route-service-quantity-takeoff,
-    .route-service-construction-scheduling,
-    .route-service-construction-planning) {
-  --site-crumb-local-gutter: max(40px, calc((100cqi - 1176px) / 2));
+.route-service-detail {
+    --site-crumb-local-gutter: max(40px, calc((100cqi - 1176px) / 2));
 }
-
 @media (max-width: 870px) {
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) { --site-crumb-local-gutter: var(--site-breadcrumb-gutter); }
+    .route-service-detail {
+        --site-crumb-local-gutter: var(--site-breadcrumb-gutter);
+    }
 }
-
-:is(.route-service-construction-cost-estimating,
-    .route-service-quantity-takeoff,
-    .route-service-construction-scheduling,
-    .route-service-construction-planning) .editorial-hero .design-breadcrumb {
-  position: relative;
-  inset-inline-start: calc(var(--site-breadcrumb-gutter) - var(--site-crumb-local-gutter));
-  inline-size: fit-content;
-  max-inline-size: calc(100% - var(--site-breadcrumb-gutter));
+.route-service-detail .editorial-hero .design-breadcrumb {
+    position: relative;
+    inset-inline-start: calc(var(--site-breadcrumb-gutter) - var(--site-crumb-local-gutter));
+    inline-size: fit-content;
+    max-inline-size: calc(100% - var(--site-breadcrumb-gutter));
 }
-
 @media (min-width: 871px) and (max-width: 1023px) {
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) { --site-crumb-local-gutter: var(--site-breadcrumb-gutter); }
+    .route-service-detail {
+        --site-crumb-local-gutter: var(--site-breadcrumb-gutter);
+    }
 }
-
 @media (min-width: 1024px) and (max-width: 1279px) {
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) { --site-crumb-local-gutter: var(--site-breadcrumb-gutter); }
+    .route-service-detail {
+        --site-crumb-local-gutter: var(--site-breadcrumb-gutter);
+    }
 }
-
 @media (max-width: 375px) {
-  :is(.route-service-construction-cost-estimating,
-      .route-service-quantity-takeoff,
-      .route-service-construction-scheduling,
-      .route-service-construction-planning) { --site-crumb-local-gutter: var(--site-breadcrumb-gutter); }
+    .route-service-detail {
+        --site-crumb-local-gutter: var(--site-breadcrumb-gutter);
+    }
 }
-
-/* From src/styles/base/inner-page-typography.css — original relative rule order. */
-:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
-    .route-service-construction-scheduling, .route-service-construction-planning)
-  .editorial-hero .editorial-copy h1 {
-  font-size: var(--us-type-hero) !important;
-  line-height: 1.06 !important;
-  letter-spacing: -.034em !important;
-  font-weight: 850;
-  text-wrap: balance;
+.route-service-detail .editorial-hero .editorial-copy h1 {
+    font-size: var(--us-type-hero) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -.034em !important;
+    font-weight: 850;
+    text-wrap: balance;
 }
-
-:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
-    .route-service-construction-scheduling, .route-service-construction-planning)
-  :is(.service-explainer, .service-process, .related-areas) h2 {
-  font-size: var(--us-type-section) !important;
-  line-height: 1.15 !important;
-  letter-spacing: -.028em !important;
-  font-weight: 800;
-  text-wrap: balance;
+.route-service-detail :is(.service-explainer, .service-process, .related-areas) h2 {
+    font-size: var(--us-type-section) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -.028em !important;
+    font-weight: 800;
+    text-wrap: balance;
 }
-
-:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
-    .route-service-construction-scheduling, .route-service-construction-planning)
-  .service-step-grid h3 {
-  font-size: var(--us-type-card) !important;
-  line-height: 1.32 !important;
-  letter-spacing: -.012em;
-  font-weight: 760;
+.route-service-detail .service-step-grid h3 {
+    font-size: var(--us-type-card) !important;
+    line-height: 1.32 !important;
+    letter-spacing: -.012em;
+    font-weight: 760;
 }
-
-:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
-    .route-service-construction-scheduling, .route-service-construction-planning)
-  .editorial-hero .editorial-copy > p {
-  font-size: var(--us-type-hero-copy) !important;
-  line-height: 1.63 !important;
-  text-wrap: pretty;
+.route-service-detail .editorial-hero .editorial-copy > p {
+    font-size: var(--us-type-hero-copy) !important;
+    line-height: 1.63 !important;
+    text-wrap: pretty;
 }
-
-:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
-    .route-service-construction-scheduling, .route-service-construction-planning)
-  :is(.service-explainer, .service-process, .related-areas) p {
-  font-size: var(--us-type-body) !important;
-  line-height: 1.65 !important;
-  text-wrap: pretty;
+.route-service-detail :is(.service-explainer, .service-process, .related-areas) p {
+    font-size: var(--us-type-body) !important;
+    line-height: 1.65 !important;
+    text-wrap: pretty;
 }
-
-:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
-    .route-service-construction-scheduling, .route-service-construction-planning)
-  .service-step-grid article p {
-  font-size: var(--us-type-compact) !important;
-  line-height: 1.55 !important;
+.route-service-detail .service-step-grid article p {
+    font-size: var(--us-type-compact) !important;
+    line-height: 1.55 !important;
 }
-
-:is(.route-service-construction-cost-estimating, .route-service-quantity-takeoff,
-    .route-service-construction-scheduling, .route-service-construction-planning)
-  :is(.eyebrow, .small-eyebrow) {
-  font-size: var(--us-type-label) !important;
-  line-height: 1.4 !important;
+.route-service-detail :is(.eyebrow, .small-eyebrow) {
+    font-size: var(--us-type-label) !important;
+    line-height: 1.4 !important;
 }
