@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight, FileCheck } from "lucide-react";
 
 import ServiceArtwork from "@/features/services/components/service-artwork";
 import {
@@ -37,7 +38,7 @@ export default function ServiceDetail({
               <p>{service.heroDescription}</p>
               <div className="hero-mini-links">
                 <Link href="/request-quote" prefetch={false}>
-                  Request a Quote <span aria-hidden="true">↗</span>
+                  Request a Quote <span aria-hidden="true" className="site-inline-icon site-action-icon"><ArrowRight size={17} strokeWidth={1.8} /></span>
                 </Link>
               </div>
             </div>
@@ -76,7 +77,7 @@ export default function ServiceDetail({
               <h2>A useful picture of the work.</h2>
               <p>{service.overview}</p>
               <Link className="simple-link" href="/work-samples" prefetch={false}>
-                See illustrative worksheet examples <span aria-hidden="true">↗</span>
+                See illustrative worksheet examples <span aria-hidden="true" className="site-inline-icon site-action-icon"><ArrowRight size={17} strokeWidth={1.8} /></span>
               </Link>
             </div>
             <aside className="deliverable-card" id="typical-outputs">
@@ -84,7 +85,7 @@ export default function ServiceDetail({
               <ul>
                 {service.outputs.map((output) => (
                   <li key={output}>
-                    <span aria-hidden="true">↗</span>
+                    <span aria-hidden="true" className="site-inline-icon"><FileCheck size={16} strokeWidth={1.8} /></span>
                     {output}
                   </li>
                 ))}
@@ -127,7 +128,7 @@ export default function ServiceDetail({
               <div className="related-links">
                 {service.related.map((related) => (
                   <Link key={related.label} href={related.href} prefetch={false}>
-                    {related.label} <span aria-hidden="true">↗</span>
+                    {related.label} <span aria-hidden="true" className="site-inline-icon site-action-icon"><ArrowRight size={17} strokeWidth={1.8} /></span>
                   </Link>
                 ))}
               </div>
@@ -139,7 +140,7 @@ export default function ServiceDetail({
                 with. We can review the request and clarify the intended scope.
               </p>
               <Link className="outro-button" href="/request-quote" prefetch={false}>
-                Request a Project Quote <span aria-hidden="true">↗</span>
+                Request a Project Quote <span aria-hidden="true" className="site-inline-icon site-action-icon"><ArrowRight size={17} strokeWidth={1.8} /></span>
               </Link>
             </div>
           </div>

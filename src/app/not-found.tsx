@@ -10,7 +10,7 @@ import ImageLoadingPlaceholder from "@/components/ui/image-loading-placeholder";
  */
 export default function NotFound() {
   return (
-    <main className="relative isolate w-full overflow-hidden bg-[#f9f7f1] text-[#173b57]">
+    <main id="main-content" tabIndex={-1} className="relative isolate w-full overflow-hidden bg-[#f9f7f1] text-[#173b57]">
       {/* Homepage-style blueprint paper; decorative layers never intercept taps. */}
       <div
         aria-hidden="true"

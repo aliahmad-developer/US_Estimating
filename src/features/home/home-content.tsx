@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Technical diagrams remain SVG to preserve sharp detail with a smaller payload. */
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import ProcessTimeline from "@/features/home/components/process-timeline";
 import HomeServiceGrid from "@/features/home/components/service-grid";
 import HomeSamplesGallery from "@/features/home/components/samples-gallery";
@@ -148,9 +149,9 @@ export default function HomeContent() {
                 <span>{"THE WORK BEHIND THE NUMBERS"}</span>
                 <span>
                   {"DRAWINGS "}
-                  <b>{"→"}</b>
+                  <b aria-hidden="true" className="site-inline-icon"><ArrowRight size={14} strokeWidth={1.8} /></b>
                   {" TAKEOFFS "}
-                  <b>{"→"}</b>
+                  <b aria-hidden="true" className="site-inline-icon"><ArrowRight size={14} strokeWidth={1.8} /></b>
                   {" ESTIMATES"}
                 </span>
               </div>
@@ -531,7 +532,7 @@ export default function HomeContent() {
                 href={"/testimonials"}
                 prefetch={false}
               >
-                {"Read all client reviews →"}
+                Read all client reviews <span aria-hidden="true" className="site-inline-icon site-action-icon"><ArrowRight size={16} strokeWidth={1.8} /></span>
               </Link>
             </p>
           </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import PageShell from "@/components/layout/page-shell";
 import { pageMetadata } from "@/lib/seo";
 import WorkSamplesViewer from "@/features/work-samples/work-samples-viewer";
@@ -29,7 +29,7 @@ export default function WorkSamplesPage() {
                 <p className="ws-eyebrow">CONSTRUCTION ESTIMATES & QUANTITY TAKEOFFS</p>
                 <h1 id="ws-page-title">See the work <span>behind the numbers.</span></h1>
                 <p className="ws-hero-description">Explore read-only examples of the worksheets we prepare for construction projects. Browse sample scopes, review quantities, and switch between worksheet views.</p>
-                <a className="ws-hero-link" href="#sample-viewer">Explore sample worksheets <span aria-hidden="true">↓</span></a>
+                <a className="ws-hero-link" href="#sample-viewer">Explore sample worksheets <span aria-hidden="true" className="site-inline-icon site-action-icon site-action-icon--down"><ArrowDown size={16} strokeWidth={1.8} /></span></a>
               </div>
             </div>
             <picture className="ws-hero-graphic">

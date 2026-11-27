@@ -5,6 +5,7 @@ import "@/styles/base/directory-hero-refinement.css";
 import "@/styles/base/inner-page-typography.css";
 import "@/styles/base/breadcrumb-typography.css";
 import "@/styles/base/audit-contrast.css";
+import "@/styles/base/site-shell.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import SiteHeader from "@/components/layout/site-header";
@@ -94,7 +95,7 @@ const organizationSchema = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      <body className="site-body">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c") }}
@@ -103,7 +104,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <SiteHeader />
-        {children}
+        <div className="site-route-content">{children}</div>
         <SiteFooter />
       </body>
     </html>

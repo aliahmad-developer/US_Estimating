@@ -2,6 +2,7 @@
    Semantic content and illustrations are preserved; forms and navigation are React components. */
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import ServiceShowcaseCarousel from "@/features/services/components/service-showcase-carousel";
 import ImageLoadingPlaceholder from "@/components/ui/image-loading-placeholder";
 
@@ -350,9 +351,7 @@ export default function ServicesContent() {
                   <small>{"Drywall / doors / flooring"}</small>
                 </div>
                 <div className={"teaser-footer"}>
-                  {
-                    "\n                Browse the complete, searchable directory →\n              "
-                  }
+                  Browse the complete, searchable directory <span aria-hidden="true" className="site-inline-icon"><ArrowRight size={15} strokeWidth={1.8} /></span>
                 </div>
               </div>
             </div>
