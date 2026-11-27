@@ -74,7 +74,7 @@ export default async function TradeDetailPage({ params }: Props) {
                 height={560}
                 sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 960px) calc((100vw - 72px) / 2), (max-width: 1600px) 52vw, 710px"
                 quality={80}
-                priority
+                preload
                 draggable={false}
                 className={styles.heroImage}
               />

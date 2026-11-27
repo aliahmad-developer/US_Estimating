@@ -144,7 +144,7 @@ export default function TradesContent() {
               src="/visuals/trade-blueprint-engineering-v7.webp"
               alt="Architectural engineering blueprint of an office building showing structure, services and foundation details"
               fill
-              priority
+              preload
               sizes="(max-width: 780px) 100vw, 55vw"
             />
           </div>

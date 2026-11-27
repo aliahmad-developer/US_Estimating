@@ -3,10 +3,6 @@
    locally hosted construction artwork; preserves the authored page content.
    Page-scoped selectors intentionally outrank the older route-scoped CSS. */
 
-.route-service-construction-cost-estimating { --service-hero-image: url('/visuals/service-construction-cost-estimating-hero.webp'); }
-.route-service-quantity-takeoff { --service-hero-image: url('/visuals/service-quantity-takeoff-hero.webp'); }
-.route-service-construction-scheduling { --service-hero-image: url('/visuals/service-construction-scheduling-hero.webp'); }
-.route-service-construction-planning { --service-hero-image: url('/visuals/service-construction-planning-hero.webp'); }
 
 .route-service-detail .editorial-hero.service-hero {
   padding-block: clamp(110px, 8.4vw, 144px) clamp(42px, 5vw, 72px);
@@ -47,9 +43,7 @@
   gap: 10px 26px;
 }
 
-/* The existing illustration wrapper has role=img and a descriptive aria-label.
-   Its old labels and SVG remain in source as a non-JS fallback, but are
-   hidden in the enhanced visual treatment to avoid duplicate visual noise. */
+/* The optimized image uses the same cover crop and wrapper masks as the previous background. */
 .route-service-detail .editorial-hero .architecture-art.service-art {
   width: 100%;
   max-width: none;
@@ -63,7 +57,7 @@
   box-shadow: none;
   filter: none;
   isolation: isolate;
-  background: #f6fbfd var(--service-hero-image) center / cover no-repeat !important;
+  background: #f6fbfd !important;
   /* Small, independent linear fades at the outer edges. Keep the entire
      construction subject opaque; do not vignette the illustration. The two
      masks INTERSECT so the corners soften without a radial cutout. */
@@ -82,8 +76,10 @@
   content: none !important;
 }
 
-.route-service-detail .editorial-hero .architecture-art.service-art > * {
-  display: none !important;
+.route-service-detail .editorial-hero .architecture-art.service-art > .service-hero-image {
+  display: block;
+  object-fit: cover;
+  object-position: center;
 }
 
 .route-service-detail #service-overview {
@@ -131,11 +127,13 @@
     height: calc(100% + 38px);
     aspect-ratio: auto;
     margin: 0;
-    background-position: 64% center !important;
-    background-size: cover !important;
     -webkit-mask-image: none;
     mask-image: none;
     pointer-events: none;
+  }
+
+  .route-service-detail .editorial-hero .architecture-art.service-art > .service-hero-image {
+    object-position: 64% center;
   }
 
   .route-service-detail .editorial-hero .editorial-grid::after {
@@ -165,8 +163,10 @@
     inset: 0 -22px -18px auto;
     width: calc(100% + 22px);
     height: calc(100% + 18px);
-    background-size: cover !important;
-    background-position: 61% 63% !important;
+  }
+
+  .route-service-detail .editorial-hero .architecture-art.service-art > .service-hero-image {
+    object-position: 61% 63%;
   }
 
   .route-service-detail .editorial-hero .editorial-grid::after {

@@ -56,7 +56,7 @@ img {
   font-weight: 750;
   letter-spacing: 0.04em;
   text-align: center;
-  animation: image-loading-sheen 1.8s ease-in-out infinite;
+  animation: image-loading-sheen 1.8s ease-in-out 2;
 }
 
 .image-loading-placeholder + img {

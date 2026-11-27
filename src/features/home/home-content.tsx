@@ -5,7 +5,6 @@ import { ArrowRight } from "lucide-react";
 import ProcessTimeline from "@/features/home/components/process-timeline";
 import HomeServiceGrid from "@/features/home/components/service-grid";
 import HomeSamplesGallery from "@/features/home/components/samples-gallery";
-import ImageLoadingPlaceholder from "@/components/ui/image-loading-placeholder";
 export default function HomeContent() {
   return (
     <>
@@ -62,16 +61,17 @@ export default function HomeContent() {
             </div>
             <div className={"hero-art"}>
               <div className={"blueprint-stage"}>
-                <ImageLoadingPlaceholder />
                 <Image
                   alt={
                     "Estimator worktable with dimensioned architectural plans, tape measure, drafting ruler, pen and calculator"
                   }
                   className={"hero-site-photo"}
                   draggable={false}
-                  fetchPriority="high"
+                  preload
                   fill
-                  loading="eager"
+                  placeholder="blur"
+                  blurDataURL="data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoKAAcAAwBSJaACdAD0pfW2Y/AA/u/gRGKQ7MxAlHSwFqVcxHoD2H3ETMcys5+ZRhIApQFjPIa+ASScZl/+HcUifarGTfAkAAA="
+                  style={{ zIndex: 1 }}
                   quality={75}
                   sizes="(max-width: 870px) calc(100vw - 38px), (max-width: 1280px) 48vw, 590px"
                   src={"/visuals/estimating-desk.webp"}

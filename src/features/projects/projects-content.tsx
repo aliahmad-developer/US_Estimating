@@ -7,11 +7,33 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, ClipboardCheck } fro
 import { portfolioRecords } from '@/features/projects/portfolio';
 import ImageLoadingPlaceholder from '@/components/ui/image-loading-placeholder';
 export default function ProjectsContent() {
-  const [index, setIndex] = useState(0);
+  const [selection, setSelection] = useState<{
+    index: number;
+    target: number;
+    requested: number[];
+    settled: number[];
+  }>({ index: 0, target: 0, requested: [0], settled: [] });
+  const { index, target, requested } = selection;
   const touchStart = useRef<number | null>(null);
   const project = portfolioRecords[index];
   const move = useCallback((delta: number) => {
-    setIndex(previous => (previous + delta + portfolioRecords.length) % portfolioRecords.length);
+    setSelection(previous => {
+      const target = (previous.target + delta + portfolioRecords.length) % portfolioRecords.length;
+      return {
+        ...previous,
+        target,
+        index: previous.settled.includes(target) ? target : previous.index,
+        requested: previous.requested.includes(target) ? previous.requested : [...previous.requested, target],
+      };
+    });
+  }, []);
+
+  const settleImage = useCallback((imageIndex: number) => {
+    setSelection(previous => ({
+      ...previous,
+      settled: previous.settled.includes(imageIndex) ? previous.settled : [...previous.settled, imageIndex],
+      index: previous.target === imageIndex ? imageIndex : previous.index,
+    }));
   }, []);
 
   return <main className="pv6-page" id="top">
@@ -28,10 +50,10 @@ export default function ProjectsContent() {
         touchStart.current = null;
         if(Math.abs(dx)>65) move(dx<0?1:-1);
       }}>
-        <div className={`pv6-media ${project.id==='commercial'?'is-wide':'is-portrait'}`}>
-          {portfolioRecords.map((item,i)=><div key={item.id} className={`pv6-image-layer ${i===index?'is-current':''}`} aria-hidden={i!==index}>
+        <div className={`pv6-media ${project.id==='commercial'?'is-wide':'is-portrait'}`} aria-busy={target !== index}>
+          {portfolioRecords.map((item,i)=>requested.includes(i) && <div key={item.id} className={`pv6-image-layer ${i===index?'is-current':''}`} aria-hidden={i!==index}>
             <ImageLoadingPlaceholder />
-            <Image src={item.visual} alt={i===index?item.visualAlt:""} fill priority={i===0} sizes="(max-width: 850px) 100vw, 60vw" quality={80} draggable={false} className={item.id==='commercial'?'pv6-image-wide':'pv6-image-portrait'}/>
+            <Image src={item.visual} alt={i===index?item.visualAlt:""} fill preload={i===0} loading={i===0 ? undefined : "eager"} onLoad={()=>settleImage(i)} onError={()=>settleImage(i)} sizes="(max-width: 850px) 100vw, 60vw" quality={80} draggable={false} className={item.id==='commercial'?'pv6-image-wide':'pv6-image-portrait'}/>
           </div>)}
           <span className="pv6-photo-label">{project.sector} / {project.kind}</span>
           <span className="pv6-photo-rule" aria-hidden="true"/>
@@ -52,7 +74,7 @@ export default function ProjectsContent() {
         </div>
       </section>
       <div className="pv6-footnote"><Link href="/request-quote">Discuss a similar project <ArrowUpRight size={16}/></Link></div>
-      <span className="sr-only" role="status" aria-live="polite">Project {index+1}: {project.title}</span>
+      <span className="sr-only" role="status" aria-live="polite">{target !== index ? "Loading selected project." : `Project ${index+1}: ${project.title}`}</span>
     </div>
   </main>;
 }
