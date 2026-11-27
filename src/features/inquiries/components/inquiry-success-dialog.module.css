@@ -1,0 +1,108 @@
+/* Shared, route-independent confirmation. Matches the approved Quote artwork. */
+.dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(410px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #203d52;
+  box-shadow: 0 25px 70px rgb(0 15 30 / 25%);
+}
+.dialog::backdrop { background: rgb(7 29 46 / 60%); }
+.card { position: relative; isolation: isolate; border-radius: inherit; }
+/* Responsive countdown follows the actual rounded card perimeter. */
+@property --inquiry-success-arc {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 180deg;
+}
+.card::before {
+  --inquiry-success-arc: 180deg;
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border: 3px solid transparent;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg at 50% 50%,
+    #ee8c2c 0deg var(--inquiry-success-arc),
+    transparent var(--inquiry-success-arc) calc(360deg - var(--inquiry-success-arc)),
+    #ee8c2c calc(360deg - var(--inquiry-success-arc)) 360deg) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: success-countdown 4000ms linear both;
+}
+@keyframes success-countdown { from { --inquiry-success-arc: 180deg; } to { --inquiry-success-arc: 0deg; } }
+.art {
+  display: grid;
+  place-items: center;
+  min-height: 162px;
+  padding: 9px 26px 0;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(160deg, #f0f7fa, #e4f1f6);
+}
+.artwork { display: block; width: min(278px, 100%); height: auto; }
+.message { padding: 19px 26px 18px; text-align: center; }
+.message .title { margin: 0 0 7px; color: #173f59; font-size: clamp(23px, 4.3vw, 28px); font-weight: 800; line-height: 1.2; letter-spacing: -.025em; }
+.title:focus { outline: none; }
+.message p { max-width: 32ch; margin: 0 auto; color: #476277; font-size: 14px; line-height: 1.55; }
+.reference { margin-top: 5px; }
+.clipboardFallback { position: absolute; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; font-size: 16px; }
+.copy {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #285779;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.copy svg { flex: none; }
+.copy:hover { background: #edf4f8; }
+.copy:focus-visible { outline: 2px solid #356789; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: success-enter 340ms cubic-bezier(.16, 1, .3, 1) both; }
+  .dialog[open]::backdrop { animation: success-backdrop 200ms ease-out both; }
+  .letter { animation: success-paper 1400ms 160ms cubic-bezier(.16, 1, .3, 1) both; }
+  .flight { transform-origin: 160px 130px; animation: success-flight 1700ms 160ms cubic-bezier(.16, 1, .3, 1) both; }
+  .stamp { transform-box: fill-box; transform-origin: center; animation: success-stamp 1880ms 180ms cubic-bezier(.16, 1, .3, 1) both; }
+  .handset { transform-box: fill-box; transform-origin: center; animation: success-handset 650ms 80ms cubic-bezier(.16, 1, .3, 1) both; }
+  .phone .trajectory { animation: success-ring 600ms 350ms ease-out both; }
+}
+@keyframes success-enter { from { opacity: .55; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes success-backdrop { from { opacity: 0; } to { opacity: 1; } }
+@keyframes success-paper { 0%, 16% { transform: translateY(-12px); } 67%, 100% { transform: translateY(34px); } }
+@keyframes success-flight { 0%, 61% { transform: translate(0, 0) rotate(0deg); } 100% { transform: translate(11px, -8px) rotate(-3deg); } }
+@keyframes success-stamp { 0%, 71% { opacity: 0; transform: scale(.5); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes success-handset { from { opacity: .5; transform: translateY(1px) rotate(-7deg); } to { opacity: 1; transform: none; } }
+@keyframes success-ring { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 540px) {
+  .dialog { border-radius: 15px; }
+  .art { min-height: 145px; padding: 6px 24px 0; border-radius: 15px 15px 0 0; }
+  .artwork { max-width: 240px; }
+  .message { padding: 17px 20px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card::before { animation: none; }
+  .copy { transition: none; }
+}

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, FileText, Grid3X3 } from 'lucide-react';
 import PageShell from '@/components/layout/page-shell';
+import ImageLoadingPlaceholder from '@/components/ui/image-loading-placeholder';
 import { pageMetadata } from '@/lib/seo';
 import { tradeHref, trades } from '@/features/trades/data/trades';
 import { getTradeDetailContent } from '@/features/trades/data/trade-detail-content';
@@ -65,6 +66,7 @@ export default async function TradeDetailPage({ params }: Props) {
               </ul>
             </div>
             <figure className={styles.heroVisual}>
+              <ImageLoadingPlaceholder />
               <Image
                 src={tradeArtworkPath(trade.slug)}
                 alt={detail.imageAlt}
@@ -133,6 +135,7 @@ export default async function TradeDetailPage({ params }: Props) {
               {related.map((item) => (
                 <Link key={item.slug} href={tradeHref(item)} prefetch={false} className={styles.relatedCard}>
                   <span className={styles.relatedVisual}>
+                    <ImageLoadingPlaceholder />
                     <Image
                       src={tradeArtworkPath(item.slug)}
                       alt=""

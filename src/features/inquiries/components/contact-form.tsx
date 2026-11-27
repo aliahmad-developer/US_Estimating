@@ -1,49 +1,36 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef } from "react";
+import { LoaderCircle, Send } from "lucide-react";
+import interaction from "@/styles/base/interaction.module.css";
 import { useInquiry } from "@/features/inquiries/hooks/use-inquiry";
-import { useModalFocus } from "@/features/inquiries/hooks/use-modal-focus";
+import InquirySuccessDialog from "./inquiry-success-dialog";
+import InquiryErrorDialog from "./inquiry-error-dialog";
 export default function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
-  const reviewDialog = useRef<HTMLDivElement>(null);
-  const [review, setReview] = useState(false);
-  const { pending, result, submit } = useInquiry();
-  useModalFocus(review, reviewDialog, () => setReview(false));
-  const [details, setDetails] = useState<Record<string, string>>({});
-  function preview(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = form.current;
-    if (!f?.reportValidity()) return;
-    const data = new FormData(f);
-    setDetails(
-      Object.fromEntries(
-        [...data.entries()].filter(([, v]) => typeof v === "string"),
-      ) as Record<string, string>,
-    );
-    setReview(true);
+  const { pending, result, submit, setResult } = useInquiry();
+  function dismissFeedback() {
+    setResult({ status: "idle", message: "" });
   }
-  async function send() {
-    if (!form.current) return;
-    const success = await submit(form.current);
-    if (success) setReview(false);
+
+  function retrySubmission() {
+    dismissFeedback();
+    // Let the modal release focus before running native form validation.
+    requestAnimationFrame(() => form.current?.requestSubmit());
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const currentForm = form.current;
+    if (!currentForm || pending || !currentForm.reportValidity()) return;
+    await submit(currentForm);
   }
   return (
     <>
-      {result.status === "success" && (
-        <div className="ui-success" role="status">
-          {result.message}
-          {result.reference && (
-            <>
-              {" "}
-              Reference: <strong>{result.reference}</strong>
-            </>
-          )}
-        </div>
-      )}
       <form
         id="contact-form"
         data-form-type="contact"
         ref={form}
-        onSubmit={preview}
+        onSubmit={handleSubmit}
       >
         <input type="hidden" name="kind" value="contact" />
         <div className="hidden" aria-hidden="true">
@@ -141,72 +128,36 @@ export default function ContactForm() {
           enquiry.{" "}
         </label>
         <div className="form-footer">
-          <button className="button button-primary" type="submit">
-            Review message →
-          </button>
-          <p>Review the details before submitting your enquiry.</p>
-        </div>
-        {result.status === "failure" && (
-          <p className="ui-error" role="alert">
-            {result.message}
-          </p>
-        )}
-      </form>
-      {review && (
-        <div
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/65 p-4"
-          role="presentation"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) setReview(false);
-          }}
-        >
-          <div
-            ref={reviewDialog}
-            tabIndex={-1}
-            className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="contact-review-title"
+          <button
+            className={`button button-primary ${interaction.action}`}
+            type="submit"
+            disabled={pending}
+            aria-busy={pending}
           >
-            <h2 className="mb-3 text-2xl font-bold" id="contact-review-title">
-              Review your message
-            </h2>
-            <dl className="max-h-64 space-y-2 overflow-y-auto text-sm">
-              {Object.entries(details)
-                .filter(([k]) => !["kind", "website"].includes(k))
-                .map(([k, v]) => (
-                  <div className="border-b border-slate-100 pb-2" key={k}>
-                    <dt className="font-bold capitalize text-slate-600">{k}</dt>
-                    <dd className="break-words whitespace-pre-wrap">
-                      {v || "—"}
-                    </dd>
-                  </div>
-                ))}
-            </dl>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => setReview(false)}
-                className="rounded-lg border border-slate-300 px-5 py-3 font-bold"
-              >
-                Edit details
-              </button>
-              <button
-                type="button"
-                disabled={pending}
-                onClick={send}
-                className="ui-button"
-              >
-                {pending ? "Submitting..." : "Confirm & send"}
-              </button>
-            </div>
-            {result.status === "failure" && (
-              <p className="ui-error" role="alert">
-                {result.message}
-              </p>
+            <span>{pending ? "Sending…" : "Send message"}</span>
+            {pending ? (
+              <LoaderCircle className={interaction.spinner} size={19} strokeWidth={1.8} aria-hidden="true" />
+            ) : (
+              <Send className={interaction.actionIcon} size={19} strokeWidth={1.8} aria-hidden="true" />
             )}
-          </div>
+          </button>
+          <p>Your message is sent only after the server confirms submission.</p>
         </div>
+      </form>
+      {result.status === "success" && (
+        <InquirySuccessDialog
+          key={result.reference}
+          kind="contact"
+          result={result}
+          onDismiss={dismissFeedback}
+        />
+      )}
+      {result.status === "failure" && (
+        <InquiryErrorDialog
+          result={result}
+          onDismiss={dismissFeedback}
+          onRetry={retrySubmission}
+        />
       )}
     </>
   );

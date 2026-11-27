@@ -1,0 +1,131 @@
+/* Opt-in interaction primitives. Existing brand colors and layouts stay intact.
+   The form IDs below resolve specificity against legacy route styles only. */
+.action,
+:global(#contact-form) .action,
+:global(#quote-form) .action {
+  --interaction-duration: 180ms;
+  --interaction-ease: cubic-bezier(.2, .75, .25, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  max-width: 100%;
+  transition: background-color var(--interaction-duration) ease,
+    border-color var(--interaction-duration) ease,
+    box-shadow var(--interaction-duration) ease,
+    filter var(--interaction-duration) ease,
+    transform var(--interaction-duration) var(--interaction-ease);
+}
+.actionIcon, .spinner {
+  display: block;
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+.actionIcon { transition: transform 180ms cubic-bezier(.2, .75, .25, 1); }
+.spinner { animation: interaction-spin 800ms linear infinite; }
+@keyframes interaction-spin { to { transform: rotate(360deg); } }
+.action:focus-visible,
+:global(#contact-form) .action:focus-visible,
+:global(#quote-form) .action:focus-visible {
+  outline: 2px solid #215d86;
+  outline-offset: 3px;
+}
+.action:disabled,
+:global(#contact-form) .action:disabled,
+:global(#quote-form) .action:disabled {
+  cursor: wait;
+  transform: none;
+  filter: none;
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .action:hover:not(:disabled),
+  :global(#contact-form) .action:hover:not(:disabled),
+  :global(#quote-form) .action:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(.98);
+    box-shadow: 0 5px 14px rgb(16 44 73 / 12%);
+  }
+  .action:hover:not(:disabled) .actionIcon { transform: translateX(2px); }
+}
+.action:active:not(:disabled),
+:global(#contact-form) .action:active:not(:disabled),
+:global(#quote-form) .action:active:not(:disabled) {
+  transform: translateY(0) scale(.985);
+  box-shadow: none;
+  filter: brightness(.96);
+}
+/* Document cards: visual response, without moving the file picker or text input. */
+:global(#quote-form) .documentCard {
+  min-width: 0;
+  transform: none;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+:global(#quote-form) .documentCard .iconTile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+:global(#quote-form) .documentCard input[type="file"],
+:global(#quote-form) .documentCard input[type="url"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+:global(#quote-form) .documentCard input[type="file"] {
+  padding: 5px 8px;
+  cursor: pointer;
+}
+:global(#quote-form) .documentCard input[type="file"]::file-selector-button {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-block: 6px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+:global(#quote-form) .documentCard input[type="file"]:active::file-selector-button {
+  background-color: #c7deed;
+}
+@media (hover: hover) and (pointer: fine) {
+  :global(#quote-form) .documentCard:hover {
+    transform: none;
+    border-color: #a0bed2;
+    box-shadow: 0 3px 10px rgb(16 44 73 / 5%);
+  }
+  :global(#quote-form) .documentCard:hover .iconTile { background-color: #dcebf5; }
+  :global(#quote-form) .documentCard input[type="file"]::file-selector-button:hover {
+    background-color: #d5e7f3;
+  }
+}
+:global(#quote-form) .documentCard:focus-within {
+  border-color: #4389b6;
+  box-shadow: 0 0 0 2px rgb(67 137 182 / 10%);
+}
+/* Keep the existing green uploaded-file state (including during hover). */
+:global(#quote-form) .documentCard:global(.has-files) {
+  border-color: #6baa8f;
+  background-color: #eff8f4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .action, .actionIcon, .spinner,
+  :global(#contact-form) .action,
+  :global(#quote-form) .action,
+  :global(#quote-form) .documentCard,
+  :global(#quote-form) .documentCard .iconTile,
+  :global(#quote-form) .documentCard input[type="file"],
+  :global(#quote-form) .documentCard input[type="url"],
+  :global(#quote-form) .documentCard input[type="file"]::file-selector-button {
+    animation: none;
+    transition: none;
+  }
+  .action:hover:not(:disabled), .action:active:not(:disabled),
+  .action:hover:not(:disabled) .actionIcon,
+  :global(#contact-form) .action:hover:not(:disabled),
+  :global(#contact-form) .action:active:not(:disabled),
+  :global(#quote-form) .action:hover:not(:disabled),
+  :global(#quote-form) .action:active:not(:disabled) { transform: none; }
+}

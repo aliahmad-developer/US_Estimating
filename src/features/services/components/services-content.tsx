@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import ServiceShowcaseCarousel from "@/features/services/components/service-showcase-carousel";
+import ImageLoadingPlaceholder from "@/components/ui/image-loading-placeholder";
 
 export default function ServicesContent() {
   return (
@@ -33,6 +34,7 @@ export default function ServicesContent() {
               </p>
             </div>
             <div className="shero-graphic shero-graphic--image">
+              <ImageLoadingPlaceholder />
               <Image
                 src="/visuals/services-technical-hero.webp"
                 alt="Technical illustration of an office-building cutaway with structural steel, concrete, blueprints, measuring equipment, takeoff documents and a construction schedule"

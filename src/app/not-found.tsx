@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import ImageLoadingPlaceholder from "@/components/ui/image-loading-placeholder";
 
 /**
  * App Router not-found page.
@@ -78,6 +79,7 @@ export default function NotFound() {
               className="pointer-events-none absolute -right-3 -top-3 bottom-5 left-6 rounded-[25px] border-2 border-dashed border-[#a8c4d3]/65 sm:-right-5 sm:-top-5"
             />
             <div className="relative overflow-hidden rounded-[20px] border border-[#dbe6ec] bg-white/90 p-2 shadow-[0_28px_60px_-38px_rgba(15,53,78,0.4)] sm:rounded-[26px] sm:p-3">
+              <ImageLoadingPlaceholder />
               <Image
                 src="/images/404-construction-illustration.webp"
                 width={925}

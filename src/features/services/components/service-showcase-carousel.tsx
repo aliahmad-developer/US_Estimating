@@ -6,6 +6,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type TransitionEvent } from "react";
 
 import { serviceDefinitions } from "@/features/services/service-definitions";
+import ImageLoadingPlaceholder from "@/components/ui/image-loading-placeholder";
 
 const INTERVAL_MS = 5000;
 // A manual choice interrupts rotation, but does not disable it for the session.
@@ -216,6 +217,7 @@ export default function ServiceShowcaseCarousel() {
                 </Link>
               </div>
               <div className="sov-slide-artwork">
+                <ImageLoadingPlaceholder />
                 <Image
                   src={service.image}
                   alt={service.alt}

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useCallback, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, ClipboardCheck } from 'lucide-react';
 import { portfolioRecords } from '@/features/projects/portfolio';
+import ImageLoadingPlaceholder from '@/components/ui/image-loading-placeholder';
 export default function ProjectsContent() {
   const [index, setIndex] = useState(0);
   const touchStart = useRef<number | null>(null);
@@ -29,6 +30,7 @@ export default function ProjectsContent() {
       }}>
         <div className={`pv6-media ${project.id==='commercial'?'is-wide':'is-portrait'}`}>
           {portfolioRecords.map((item,i)=><div key={item.id} className={`pv6-image-layer ${i===index?'is-current':''}`} aria-hidden={i!==index}>
+            <ImageLoadingPlaceholder />
             <Image src={item.visual} alt={i===index?item.visualAlt:""} fill priority={i===0} sizes="(max-width: 850px) 100vw, 60vw" quality={80} draggable={false} className={item.id==='commercial'?'pv6-image-wide':'pv6-image-portrait'}/>
           </div>)}
           <span className="pv6-photo-label">{project.sector} / {project.kind}</span>

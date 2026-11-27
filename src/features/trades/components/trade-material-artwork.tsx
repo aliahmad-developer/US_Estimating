@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import ImageLoadingPlaceholder from '@/components/ui/image-loading-placeholder';
 
 /**
  * Keep approved V11 assets untouched. New full-resolution artwork has unique
@@ -12,6 +13,7 @@ export default function TradeMaterialArtwork({ slug, fourAcross = false }: { slu
   const version = slug === 'mechanical' ? 'trades-v12-1' : v12Artwork.has(slug) ? 'trades-v12' : 'trades-v11';
   return (
     <span className="tv12-image-frame">
+      <ImageLoadingPlaceholder />
       <Image
         src={`/images/${version}/${slug}.webp`}
         alt=""

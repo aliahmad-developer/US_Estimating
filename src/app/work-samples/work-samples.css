@@ -30,10 +30,9 @@
 .route-work-samples .ws-hero-link { display: inline-flex; align-items: center; gap: 9px; color: var(--ws-blue); font-size: 13px; font-weight: 800; text-decoration: none; padding-bottom: 6px; border-bottom: 1px solid #d18a4d; margin-top: 18px; }
 .route-work-samples .ws-hero-link span { display: inline-block; transition: transform .2s ease; }
 .route-work-samples .ws-hero-link:hover span { transform: translateY(4px); }
-.route-work-samples .ws-hero-graphic { position: relative; height: 225px; display: grid; place-items: center; color: #668dab; opacity: .95; animation: ws-enter 800ms 140ms both; }
-.route-work-samples .ws-graphic-grid { position: absolute; inset: 4px; display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(3,1fr); border: 1px dashed #c2d8e8; opacity: .37; transform: rotate(2deg); }
-.route-work-samples .ws-graphic-grid span { border-right: 1px solid #c3d8e6; border-bottom: 1px solid #c3d8e6; }
-.route-work-samples .ws-hero-graphic svg { position: relative; width: min(100%,310px); filter: drop-shadow(0 9px 12px #14416012); }
+/* Decorative artwork: responsive, pre-optimized WebP; no layout shift or JS. */
+.route-work-samples .ws-hero-graphic { display: block; width: 100%; min-width: 0; aspect-ratio: 4 / 3; align-self: center; }
+.route-work-samples .ws-hero-graphic > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
 .route-work-samples .ws-work-area { background: #fff; padding: 38px 0 49px; scroll-margin-top: 94px; }
 .route-work-samples .ws-workspace-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 17px; }
 .route-work-samples .ws-workspace-heading h2 { font-size: clamp(24px,2.3vw,31px); font-weight: 800; letter-spacing: -.04em; color: var(--ws-navy); margin-top: 6px; }
@@ -131,10 +130,8 @@
 .route-work-samples .ws-dialog .ws-grid-scroll { flex: 1 1 auto; min-height: 0; height: 100%; overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
 .route-work-samples .ws-dialog .ws-sheet-tabs { flex: none; overscroll-behavior-x: contain; }
 @keyframes ws-copy-enter { from { transform: translateY(8px); } to { transform: translateY(0); } }
-@keyframes ws-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 950px) {
   .route-work-samples .ws-hero-inner { grid-template-columns: minmax(0,1fr) 260px; gap: 16px; }
-  .route-work-samples .ws-hero-graphic { height: 200px; }
   .route-work-samples .ws-workspace { grid-template-columns: 235px minmax(0,1fr); }
   .route-work-samples .ws-viewer-heading { padding: 17px 18px; }
 }

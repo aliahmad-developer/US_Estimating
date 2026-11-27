@@ -18,6 +18,7 @@ import {
 import { tradeGroups, trades, tradeHref, type TradeGroupId } from '@/features/trades/data/trades';
 import { getTradeScopeSummary } from '@/features/trades/data/trade-scope-summary';
 import TradeMaterialArtwork from '@/features/trades/components/trade-material-artwork';
+import ImageLoadingPlaceholder from '@/components/ui/image-loading-placeholder';
 import '../trades-content-responsive.css';
 
 const groupIcons = {
@@ -138,6 +139,7 @@ export default function TradesContent() {
             <p>Explore the materials and building systems we measure for construction estimates and quantity takeoffs.</p>
           </div>
           <div className="tv6-hero-art tv6-hero-art--blueprint">
+            <ImageLoadingPlaceholder />
             <Image
               src="/visuals/trade-blueprint-engineering-v7.webp"
               alt="Architectural engineering blueprint of an office building showing structure, services and foundation details"

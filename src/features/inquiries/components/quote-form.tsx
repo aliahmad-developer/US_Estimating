@@ -1,57 +1,28 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useRef, useState } from "react";
+import { ArrowRight, FileUp, Link2, LoaderCircle } from "lucide-react";
+import interaction from "@/styles/base/interaction.module.css";
 import { useInquiry } from "@/features/inquiries/hooks/use-inquiry";
+import InquirySuccessDialog from "./inquiry-success-dialog";
+import InquiryErrorDialog from "./inquiry-error-dialog";
 const MAX_BYTES = 4 * 1024 * 1024;
-// Local Next.js development previews can demonstrate the confirmation animation
-// without a backend. Production must receive an actual successful response from
-// useInquiry.submit() before displaying "Request submitted" or clearing inputs.
-const LOCAL_PREVIEW = process.env.NODE_ENV === "development";
-const CONFIRMATION_DURATION_MS = 4000;
 export default function QuoteForm() {
   const form = useRef<HTMLFormElement>(null);
   const [scope, setScope] = useState("");
   const [fileNames, setFileNames] = useState<string[]>([]);
   const [fileError, setFileError] = useState("");
-  const [submissionError, setSubmissionError] = useState("");
-  const [confirmation, setConfirmation] = useState(false);
-  const confirmationRef = useRef<HTMLDivElement>(null);
+  const { pending, result, submit, setResult } = useInquiry();
 
-  useEffect(() => {
-    if (!confirmation) return;
-    const previousFocus =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const frame = requestAnimationFrame(() => confirmationRef.current?.focus());
-    const timer = window.setTimeout(
-      () => setConfirmation(false),
-      CONFIRMATION_DURATION_MS,
-    );
+  function dismissFeedback() {
+    setResult({ status: "idle", message: "" });
+  }
 
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setConfirmation(false);
-      } else if (event.key === "Tab") {
-        // The status panel has no buttons. Keep keyboard focus from moving
-        // behind the temporary modal until it closes automatically.
-        event.preventDefault();
-      }
-    }
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-      previousFocus?.focus({ preventScroll: true });
-    };
-  }, [confirmation]);
+  function retrySubmission() {
+    dismissFeedback();
+    // Let the modal release focus before running native form validation.
+    requestAnimationFrame(() => form.current?.requestSubmit());
+  }
 
-  const { pending, result, submit } = useInquiry();
   const validateDocuments = () => {
     if (!form.current) return false;
     const fields = new FormData(form.current);
@@ -63,6 +34,10 @@ export default function QuoteForm() {
       setFileError(
         "Upload at least one project document or provide an accessible HTTPS link.",
       );
+      return false;
+    }
+    if (files.length > 10) {
+      setFileError("Upload up to 10 files or share an HTTPS document link.");
       return false;
     }
     if (
@@ -77,20 +52,11 @@ export default function QuoteForm() {
     setFileError("");
     return true;
   };
-  function resetAfterSuccess(currentForm: HTMLFormElement) {
-    currentForm.reset();
-    setScope("");
-    setFileNames([]);
-    setFileError("");
-    setConfirmation(true);
-  }
-
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const currentForm = form.current;
     if (!currentForm || pending) return;
     if (!currentForm.reportValidity()) return;
-    setSubmissionError("");
     if (!validateDocuments()) {
       document.getElementById("project-document-zone")?.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -101,138 +67,16 @@ export default function QuoteForm() {
       return;
     }
 
-    if (LOCAL_PREVIEW) {
-      // Frontend-only local preview; this branch is excluded from production.
-      resetAfterSuccess(currentForm);
-      return;
-    }
-
-    // Never acknowledge or discard an enquiry until the server confirms it.
-    try {
-      const success = await submit(currentForm);
-      if (success) resetAfterSuccess(currentForm);
-    } catch {
-      // Keep entered information available so a failed request can be retried.
-      setSubmissionError("We couldn't submit your request. Please try again.");
+    // The shared hook resets native fields only after server-confirmed success.
+    if (await submit(currentForm)) {
+      setScope("");
+      setFileNames([]);
+      setFileError("");
     }
   }
 
   return (
     <>
-      {confirmation &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            className="quote-send-overlay"
-            onPointerDown={(event) => {
-              // Dismiss on a backdrop click/tap, not on interaction inside the card.
-              if (event.target === event.currentTarget) setConfirmation(false);
-            }}
-          >
-            <div
-              ref={confirmationRef}
-              className="quote-send-dialog"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="quote-send-title"
-              aria-describedby="quote-send-description"
-              tabIndex={-1}
-              style={
-                {
-                  "--quote-confirmation-duration": `${CONFIRMATION_DURATION_MS}ms`,
-                } as React.CSSProperties
-              }
-            >
-              <div className="quote-send-art" aria-hidden="true">
-                <svg
-                  className="quote-send-artwork"
-                  viewBox="0 0 320 190"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    className="quote-send-trajectory"
-                    d="M34 135C64 140 76 126 88 113M232 85c23-24 43-16 60-26"
-                    stroke="#7BABC6"
-                    strokeWidth="2"
-                    strokeDasharray="3 8"
-                    strokeLinecap="round"
-                  />
-                  <g className="quote-send-envelope-flight">
-                    <g className="quote-send-letter">
-                      <rect
-                        x="105"
-                        y="18"
-                        width="110"
-                        height="119"
-                        rx="7"
-                        fill="#FFF"
-                        stroke="#A4C3D5"
-                        strokeWidth="2"
-                      />
-                      <rect
-                        x="121"
-                        y="38"
-                        width="30"
-                        height="5"
-                        rx="2.5"
-                        fill="#DFA15E"
-                      />
-                      <path
-                        d="M121 60h77M121 72h64M121 84h72M121 96h46"
-                        stroke="#BCD0DD"
-                        strokeWidth="4"
-                        strokeLinecap="round"
-                      />
-                    </g>
-                    <g className="quote-send-envelope">
-                      <rect
-                        x="83"
-                        y="88"
-                        width="154"
-                        height="88"
-                        rx="11"
-                        fill="#F1F6FA"
-                        stroke="#174864"
-                        strokeWidth="2.5"
-                      />
-                      <path
-                        d="m88 94 69 47a6 6 0 0 0 6 0l69-47"
-                        fill="#DEECF4"
-                        stroke="#174864"
-                        strokeWidth="2.5"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="m87 172 57-44m89 44-57-44"
-                        stroke="#86AEC5"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                      />
-                    </g>
-                  </g>
-                  <g className="quote-send-stamp">
-                    <circle cx="252" cy="45" r="20" fill="#27846C" />
-                    <path
-                      d="m242 45 7 7 14-15"
-                      stroke="white"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </g>
-                </svg>
-              </div>
-              <div className="quote-send-message">
-                <h2 id="quote-send-title">Request submitted</h2>
-                <p id="quote-send-description">
-                  Thank you. We’ll review your project details and be in touch.
-                </p>
-              </div>
-            </div>
-          </div>,
-          document.body,
-        )}
       <form
         id="quote-form"
         data-form-type="quote"
@@ -358,12 +202,12 @@ export default function QuoteForm() {
           </p>
           <div className="document-grid" id="project-document-zone">
             <div
-              className={`document-method${fileNames.length > 0 ? " has-files" : ""}`}
+              className={`document-method ${interaction.documentCard}${fileNames.length > 0 ? " has-files" : ""}`}
               id="file-method"
             >
               <div className="document-method-heading">
-                <span className="document-symbol" aria-hidden>
-                  ↑
+                <span className={`document-symbol ${interaction.iconTile}`} aria-hidden="true">
+                  <FileUp size={20} strokeWidth={1.8} className="block shrink-0" />
                 </span>
                 <label htmlFor="q-files">Upload project files</label>
               </div>
@@ -372,7 +216,7 @@ export default function QuoteForm() {
                 name="files"
                 type="file"
                 multiple
-                accept=".pdf,.dwg,.dxf,.xls,.xlsx,.zip"
+                accept=".pdf,.dwg,.dxf,.xls,.xlsx,.zip,.doc,.docx,.jpg,.jpeg,.png,.webp,.tif,.tiff"
                 onChange={(e) => {
                   setFileError("");
                   setFileNames(
@@ -383,7 +227,7 @@ export default function QuoteForm() {
                 }}
               />
               <span className="field-hint">
-                PDF, DWG, DXF, Excel or ZIP. 4 MB combined maximum; share a link
+                PDF, CAD (DWG/DXF), Excel, Word, images or ZIP. 4 MB combined maximum; share a link
                 for larger files.
               </span>
               <div aria-live="polite" className="file-list">
@@ -394,10 +238,10 @@ export default function QuoteForm() {
                 ))}
               </div>
             </div>
-            <div className="document-method" id="link-method">
+            <div className={`document-method ${interaction.documentCard}`} id="link-method">
               <div className="document-method-heading">
-                <span className="document-symbol link-symbol" aria-hidden>
-                  ↗
+                <span className={`document-symbol link-symbol ${interaction.iconTile}`} aria-hidden="true">
+                  <Link2 size={20} strokeWidth={1.8} className="block shrink-0" />
                 </span>
                 <label htmlFor="q-link">Share a document link</label>
               </div>
@@ -446,27 +290,15 @@ export default function QuoteForm() {
         <div className="form-footer">
           <button
             type="submit"
-            className="button button-primary quote-submit-button"
+            className={`button button-primary quote-submit-button ${interaction.action}`}
             disabled={pending}
+            aria-busy={pending}
           >
             <span>{pending ? "Submitting…" : "Submit request"}</span>
             {pending ? (
-              <span className="quote-submit-spinner" aria-hidden="true" />
+              <LoaderCircle className={interaction.spinner} size={19} strokeWidth={1.8} aria-hidden="true" />
             ) : (
-              <svg
-                className="quote-submit-arrow"
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                width="19"
-                height="19"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M4 12h16m-7-7 7 7-7 7" />
-              </svg>
+              <ArrowRight className={interaction.actionIcon} size={19} strokeWidth={1.8} aria-hidden="true" />
             )}
           </button>
           <p>
@@ -474,12 +306,22 @@ export default function QuoteForm() {
             approval.
           </p>
         </div>
-        {!LOCAL_PREVIEW && (submissionError || result.status === "failure") && (
-          <p className="ui-error" role="alert">
-            {submissionError || result.message}
-          </p>
-        )}
       </form>
+      {result.status === "success" && (
+        <InquirySuccessDialog
+          key={result.reference}
+          kind="quote"
+          result={result}
+          onDismiss={dismissFeedback}
+        />
+      )}
+      {result.status === "failure" && (
+        <InquiryErrorDialog
+          result={result}
+          onDismiss={dismissFeedback}
+          onRetry={retrySubmission}
+        />
+      )}
     </>
   );
 }

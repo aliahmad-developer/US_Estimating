@@ -26,7 +26,9 @@ assert actual_pages == expected_pages, (
     f"Route inventory changed. Expected {sorted(expected_pages)}, "
     f"found {sorted(actual_pages)}"
 )
-assert not (app / "api").exists(), "This development copy must not expose form APIs"
+assert (app / "api" / "inquiries" / "route.ts").is_file(), (
+    "The mounted inquiry forms require src/app/api/inquiries/route.ts"
+)
 
 required_directories = [
     src / "components" / "layout",
@@ -41,11 +43,14 @@ assert not missing_directories, f"Missing architecture directories: {missing_dir
 flat_components = list((src / "components").glob("*.tsx"))
 assert not flat_components, f"Shared components must be categorized: {flat_components}"
 
-asset_pattern = re.compile(r'["\'](/(?:brand-logos|images|visuals)/[^"\']+)["\']')
+# Match each literal path independently, including paths inside srcSet strings.
+asset_pattern = re.compile(r'(/(?:brand-logos|images|visuals)/[^\s,"\')]+)')
 missing_assets: list[str] = []
 for source in src.rglob("*.ts*"):
     text = source.read_text(encoding="utf-8")
     for asset_path in asset_pattern.findall(text):
+        if "${" in asset_path:
+            continue
         if not (root / "public" / asset_path.removeprefix("/")).is_file():
             missing_assets.append(f"{source.relative_to(root)} -> {asset_path}")
 

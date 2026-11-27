@@ -4,6 +4,7 @@ import Image from "next/image";
 import ProcessTimeline from "@/features/home/components/process-timeline";
 import HomeServiceGrid from "@/features/home/components/service-grid";
 import HomeSamplesGallery from "@/features/home/components/samples-gallery";
+import ImageLoadingPlaceholder from "@/components/ui/image-loading-placeholder";
 export default function HomeContent() {
   return (
     <>
@@ -60,6 +61,7 @@ export default function HomeContent() {
             </div>
             <div className={"hero-art"}>
               <div className={"blueprint-stage"}>
+                <ImageLoadingPlaceholder />
                 <Image
                   alt={
                     "Estimator worktable with dimensioned architectural plans, tape measure, drafting ruler, pen and calculator"

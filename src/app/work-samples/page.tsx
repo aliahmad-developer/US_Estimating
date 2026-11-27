@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import PageShell from "@/components/layout/page-shell";
 import { pageMetadata } from "@/lib/seo";
 import WorkSamplesViewer from "@/features/work-samples/work-samples-viewer";
+import "@/styles/base/breadcrumb-typography.css";
 import "./work-samples.css";
 
 const title = "Construction Estimating Work Samples";
@@ -31,10 +32,22 @@ export default function WorkSamplesPage() {
                 <a className="ws-hero-link" href="#sample-viewer">Explore sample worksheets <span aria-hidden="true">↓</span></a>
               </div>
             </div>
-            <div className="ws-hero-graphic" aria-hidden="true">
-              <div className="ws-graphic-grid"><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/></div>
-              <svg viewBox="0 0 320 190" fill="none" role="presentation"><path d="M31 155V37H284V155H31ZM31 66H284M31 97H284M31 128H284M105 37V155M201 37V155" stroke="currentColor" strokeWidth="1.3"/><path d="M42 80H91M118 80H185M215 80H267M42 111H91M118 111H164M216 111H255M42 140H91M118 140H183M215 140H264" stroke="currentColor" strokeWidth="4" strokeLinecap="round" opacity=".15"/><path d="M208 23L230 23M219 12V34M23 164L39 164M279 162L294 162" stroke="#d68c48" strokeWidth="2"/></svg>
-            </div>
+            <picture className="ws-hero-graphic">
+              <source
+                media="(min-width: 761px)"
+                type="image/webp"
+                srcSet="/images/work-samples/estimating-workbook-640.webp 640w, /images/work-samples/estimating-workbook-1024.webp 1024w"
+                sizes="(max-width: 950px) 260px, 340px"
+              />
+              <img
+                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                width={1024}
+                height={768}
+                alt=""
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
           </div>
         </header>
         <WorkSamplesViewer />

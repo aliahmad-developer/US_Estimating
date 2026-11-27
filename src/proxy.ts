@@ -15,6 +15,11 @@ export function proxy(request: NextRequest) {
     .trim()
     .toLowerCase()
     .replace(/:\d+$/, "");
+  const isLoopbackHost =
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "0.0.0.0" ||
+    hostname === "[::1]";
 
   // Canonicalize www; preserve path and query string.
   if (
@@ -33,9 +38,10 @@ export function proxy(request: NextRequest) {
   // Only approved pages on the production canonical hostname are indexable.
   // Keep held-back pages crawlable to expose X-Robots-Tag to search engines.
   if (
-    process.env.NODE_ENV !== "production" ||
-    hostname !== new URL(SITE_URL).hostname ||
-    !isIndexablePage(pathname)
+    !isIndexablePage(pathname) ||
+    (!isLoopbackHost &&
+      (process.env.NODE_ENV !== "production" ||
+        hostname !== new URL(SITE_URL).hostname))
   ) {
     response.headers.set("X-Robots-Tag", "noindex, follow");
   }

@@ -29,6 +29,37 @@ img {
   -webkit-user-drag: none;
   user-select: none;
 }
+.image-loading-placeholder {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: #5f7d91;
+  background:
+    linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.65) 45%, transparent 60%) -180% 0 / 220% 100% no-repeat,
+    #edf4f7;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-align: center;
+  animation: image-loading-sheen 1.8s ease-in-out infinite;
+}
+.image-loading-placeholder + img {
+  position: relative;
+  z-index: 1;
+}
+@keyframes image-loading-sheen {
+  to { background-position: 180% 0, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .image-loading-placeholder { animation: none; }
+}
 .skip-to-content {
   position: absolute;
   transform: translateY(-160%);
