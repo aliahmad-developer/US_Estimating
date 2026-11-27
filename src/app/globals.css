@@ -81,12 +81,6 @@ img {
 .ui-label {
   @apply mb-2 block text-sm font-bold text-slate-800;
 }
-.ui-error {
-  @apply mt-2 text-sm font-semibold text-red-700;
-}
-.ui-success {
-  @apply rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-sm text-emerald-900;
-}
 .ui-button {
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange-400 px-6 font-bold text-slate-950 transition hover:bg-orange-300 disabled:cursor-not-allowed disabled:opacity-50;
 }
@@ -249,23 +243,6 @@ img {
   transform: translateX(3px);
 }
 /* SHARED HEADER */
-.route-about .site-header {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 82px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(25, 63, 96, 0.1);
-  backdrop-filter: saturate(180%) blur(14px);
-  transition:
-    transform 0.28s var(--ease),
-    box-shadow 0.2s;
-}
-.route-about .site-header.scrolled {
-  box-shadow: 0 11px 30px rgba(16, 44, 73, 0.07);
-}
 .route-about .dropdown {
   position: absolute;
   left: -22px;
@@ -623,9 +600,6 @@ img {
   .route-about .container {
     width: min(100% - 54px, 760px);
   }
-  .route-about .site-header {
-    height: 73px;
-  }
   .route-about .intro {
     padding-top: 73px;
   }
@@ -672,9 +646,6 @@ img {
 @media (max-width: 620px) {
   .route-about .container {
     width: calc(100% - 38px);
-  }
-  .route-about .site-header {
-    height: 69px;
   }
   .route-about .intro {
     padding-top: 69px;
@@ -771,9 +742,6 @@ img {
     opacity: 1;
     transform: none;
   }
-  .route-about .site-header {
-    transition: none;
-  }
 }
 
 /* SOURCE navigation-v2.css */
@@ -786,84 +754,7 @@ img {
   --nav-v2-orange: #ff9c46;
   --nav-v2-line: #dce6ee;
 }
-.route-about .site-header {
-  z-index: 100 !important;
-}
-.route-about .site-header .dropdown {
-  top: calc(100% + 8px);
-  left: -25px;
-  z-index: 120;
-  white-space: normal;
-}
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-about .site-header .nav-link.active,
-.route-about .site-header .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-about .site-header .dropdown {
-  position: absolute;
-  width: 342px;
-  padding: 12px;
-  border: 1px solid #e1e9ef;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 24px 70px rgba(16, 44, 73, 0.13);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-.route-about .site-header .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 0;
-  right: 0;
-  height: 13px;
-}
-.route-about .site-header .dropdown a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 11px;
-  border-radius: 9px;
-  color: #152d42;
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.route-about .site-header .dropdown a:hover,
-.route-about .site-header .dropdown a:focus-visible {
-  background: #f1f7fb;
-}
-.route-about .site-header .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: #3474a7;
-}
-.route-about .site-header .dropdown a strong,
-.route-about .site-header .dropdown a small {
-  display: block;
-}
-.route-about .site-header .dropdown a strong {
-  font-size: 12px;
-  font-weight: 800;
-}
-.route-about .site-header .dropdown a small {
-  font-size: 10px;
-  color: #6f8292;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.route-about .mobile-services-list[hidden] {
-  display: none !important;
-}
 .route-about .design-breadcrumb {
   display: flex;
   align-items: center;
@@ -907,36 +798,7 @@ img {
   font-weight: 850;
 }
 /* Normalize keyboard navigation across prototypes. */
-.route-about .site-header a:focus-visible,
-.route-about .site-header button:focus-visible {
-  outline: 3px solid #ff9b43;
-  outline-offset: 3px;
-}
-@media (max-width: 1179px) {
-  .route-about .site-header {
-    height: 74px !important;
-  }
-  .route-about .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-about .mobile-panel a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-about .mobile-service-toggle[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
-}
 @media (max-width: 620px) {
-  .route-about .site-header {
-    height: 69px !important;
-  }
   .route-about
     .trade-teaser-visual
     > div:not(.teaser-header):not(.teaser-footer) {
@@ -951,11 +813,6 @@ img {
     overflow-wrap: anywhere;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .route-about .site-header .dropdown {
-    transition: none !important;
-  }
-}
 
 /* SOURCE navigation-v3.css */
 /* Iteration 02 — one header system, persistent quote CTA, resilient mobile navigation.
@@ -967,65 +824,14 @@ img {
 .route-about {
   scroll-padding-top: calc(var(--header-height) + 18px);
 }
-.route-about .site-header {
-  height: var(--header-height) !important;
-  transform: translateY(0) !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200 !important;
-  transition:
-    background 0.22s,
-    box-shadow 0.22s !important;
-}
-.route-about .site-header.scrolled {
-  box-shadow: 0 10px 30px rgba(12, 39, 63, 0.12) !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-}
-.route-about .site-header .dropdown {
-  width: 355px;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 25px 60px rgba(10, 41, 67, 0.18);
-}
-.route-about .site-header .dropdown a {
-  align-items: center;
-}
-.route-about .site-header .dropdown a strong {
-  font-size: 12.4px;
-}
-.route-about .site-header .dropdown a small {
-  font-size: 10.6px;
-  line-height: 1.5;
-}
 @media (max-width: 1239px) {
   .route-about {
     --header-height: 73px;
-  }
-  .route-about .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-about .mobile-panel a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
   }
 }
 @media (max-width: 620px) {
   .route-about {
     --header-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-about .site-header,
-  .route-about .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -1037,29 +843,6 @@ img {
 }
 .route-about {
   scroll-padding-top: calc(var(--header-height) + 22px);
-}
-.route-about .site-header,
-.route-about .site-header.scrolled {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: var(--header-height) !important;
-  transform: none !important;
-  translate: none !important;
-  margin: 0 !important;
-  padding: var(--nav-safe-top) 0 0 !important;
-  box-sizing: border-box !important;
-  z-index: 200 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(31, 77, 110, 0.12) !important;
-  box-shadow: 0 4px 16px rgba(16, 45, 70, 0.035) !important;
-  transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease !important;
-}
-.route-about .site-header.scrolled {
-  box-shadow: 0 8px 26px rgba(17, 47, 71, 0.11) !important;
 }
 @media (min-width: 1240px) {
   .route-about {
@@ -1081,19 +864,6 @@ img {
    selector, all eight supporting services, and the full trade-directory link. */
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-about .trades-v4 .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-about .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-about .trades-v4 .trade-directory-control button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
 .route-about .tools-panel {
@@ -1184,24 +954,6 @@ img {
 }
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-about .site-header,
-.route-about .site-header.scrolled {
-  transform: translateY(0) !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease,
-    background 0.22s ease !important;
-  will-change: transform;
-}
-.route-about .site-header[data-nav-hidden="true"],
-.route-about .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-about .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 .route-about .home .hero,
 .route-about .intro {
@@ -1329,14 +1081,6 @@ img {
 }
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-about .trades-v4 .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-about .trades-v4 .scope-table .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
 .route-about .outputs {
   position: relative;
@@ -1364,12 +1108,6 @@ img {
 @media (max-width: 480px) {
   .route-about .studio-panel {
     min-height: 260px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-about .site-header {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
@@ -1525,24 +1263,6 @@ img {
   box-shadow: 0 14px 28px rgba(240, 122, 39, 0.27);
 }
 /* HEADER — fixed with direction awareness */
-.route-contact .site-header {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 82px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(25, 63, 96, 0.1);
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  transition:
-    transform 0.28s var(--ease),
-    box-shadow 0.2s;
-}
-.route-contact .site-header.scrolled {
-  box-shadow: 0 11px 30px rgba(16, 44, 73, 0.07);
-}
 .route-contact .dropdown {
   position: absolute;
   left: -22px;
@@ -1777,9 +1497,6 @@ img {
   .route-contact .container {
     width: min(100% - 54px, 760px);
   }
-  .route-contact .site-header {
-    height: 73px;
-  }
   .route-contact .section {
     padding: 80px 0;
   }
@@ -1795,9 +1512,6 @@ img {
 @media (max-width: 620px) {
   .route-contact .container {
     width: calc(100% - 38px);
-  }
-  .route-contact .site-header {
-    height: 69px;
   }
   .route-contact .section {
     padding: 72px 0;
@@ -1845,9 +1559,6 @@ img {
   .route-contact .motion-ready [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-  .route-contact .site-header {
-    transition: none;
   }
 }
 
@@ -2336,84 +2047,7 @@ img {
   --nav-v2-orange: #ff9c46;
   --nav-v2-line: #dce6ee;
 }
-.route-contact .site-header {
-  z-index: 100 !important;
-}
-.route-contact .site-header .dropdown {
-  top: calc(100% + 8px);
-  left: -25px;
-  z-index: 120;
-  white-space: normal;
-}
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-contact .site-header .nav-link.active,
-.route-contact .site-header .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-contact .site-header .dropdown {
-  position: absolute;
-  width: 342px;
-  padding: 12px;
-  border: 1px solid #e1e9ef;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 24px 70px rgba(16, 44, 73, 0.13);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-.route-contact .site-header .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 0;
-  right: 0;
-  height: 13px;
-}
-.route-contact .site-header .dropdown a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 11px;
-  border-radius: 9px;
-  color: #152d42;
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.route-contact .site-header .dropdown a:hover,
-.route-contact .site-header .dropdown a:focus-visible {
-  background: #f1f7fb;
-}
-.route-contact .site-header .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: #3474a7;
-}
-.route-contact .site-header .dropdown a strong,
-.route-contact .site-header .dropdown a small {
-  display: block;
-}
-.route-contact .site-header .dropdown a strong {
-  font-size: 12px;
-  font-weight: 800;
-}
-.route-contact .site-header .dropdown a small {
-  font-size: 10px;
-  color: #6f8292;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.route-contact .mobile-services-list[hidden] {
-  display: none !important;
-}
 .route-contact .design-breadcrumb {
   display: flex;
   align-items: center;
@@ -2457,36 +2091,7 @@ img {
   font-weight: 850;
 }
 /* Normalize keyboard navigation across prototypes. */
-.route-contact .site-header a:focus-visible,
-.route-contact .site-header button:focus-visible {
-  outline: 3px solid #ff9b43;
-  outline-offset: 3px;
-}
-@media (max-width: 1179px) {
-  .route-contact .site-header {
-    height: 74px !important;
-  }
-  .route-contact .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-contact .mobile-panel a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-contact .mobile-service-toggle[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
-}
 @media (max-width: 620px) {
-  .route-contact .site-header {
-    height: 69px !important;
-  }
   .route-contact
     .trade-teaser-visual
     > div:not(.teaser-header):not(.teaser-footer) {
@@ -2501,11 +2106,6 @@ img {
     overflow-wrap: anywhere;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .route-contact .site-header .dropdown {
-    transition: none !important;
-  }
-}
 
 /* SOURCE navigation-v3.css */
 /* Iteration 02 — one header system, persistent quote CTA, resilient mobile navigation.
@@ -2517,65 +2117,14 @@ img {
 .route-contact {
   scroll-padding-top: calc(var(--header-height) + 18px);
 }
-.route-contact .site-header {
-  height: var(--header-height) !important;
-  transform: translateY(0) !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200 !important;
-  transition:
-    background 0.22s,
-    box-shadow 0.22s !important;
-}
-.route-contact .site-header.scrolled {
-  box-shadow: 0 10px 30px rgba(12, 39, 63, 0.12) !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-}
-.route-contact .site-header .dropdown {
-  width: 355px;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 25px 60px rgba(10, 41, 67, 0.18);
-}
-.route-contact .site-header .dropdown a {
-  align-items: center;
-}
-.route-contact .site-header .dropdown a strong {
-  font-size: 12.4px;
-}
-.route-contact .site-header .dropdown a small {
-  font-size: 10.6px;
-  line-height: 1.5;
-}
 @media (max-width: 1239px) {
   .route-contact {
     --header-height: 73px;
-  }
-  .route-contact .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-contact .mobile-panel a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
   }
 }
 @media (max-width: 620px) {
   .route-contact {
     --header-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-contact .site-header,
-  .route-contact .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -2587,29 +2136,6 @@ img {
 }
 .route-contact {
   scroll-padding-top: calc(var(--header-height) + 22px);
-}
-.route-contact .site-header,
-.route-contact .site-header.scrolled {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: var(--header-height) !important;
-  transform: none !important;
-  translate: none !important;
-  margin: 0 !important;
-  padding: var(--nav-safe-top) 0 0 !important;
-  box-sizing: border-box !important;
-  z-index: 200 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(31, 77, 110, 0.12) !important;
-  box-shadow: 0 4px 16px rgba(16, 45, 70, 0.035) !important;
-  transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease !important;
-}
-.route-contact .site-header.scrolled {
-  box-shadow: 0 8px 26px rgba(17, 47, 71, 0.11) !important;
 }
 @media (min-width: 1240px) {
   .route-contact {
@@ -2631,19 +2157,6 @@ img {
    selector, all eight supporting services, and the full trade-directory link. */
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-contact .trades-v4 .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-contact .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-contact .trades-v4 .trade-directory-control button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
 .route-contact .page-about .tools-panel > p:not(.tool-legal) {
@@ -2676,24 +2189,6 @@ img {
 }
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-contact .site-header,
-.route-contact .site-header.scrolled {
-  transform: translateY(0) !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease,
-    background 0.22s ease !important;
-  will-change: transform;
-}
-.route-contact .site-header[data-nav-hidden="true"],
-.route-contact .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-contact .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 .route-contact .inner-hero {
   background-color: var(--drawing-paper) !important;
@@ -2738,24 +2233,10 @@ img {
 /* Authentic software-identification marks, not drawings of what each app does. */
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-contact .trades-v4 .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-contact .trades-v4 .scope-table .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
 @media (max-width: 700px) {
   .route-contact .home .process-step:not(:last-child)::after {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-contact .site-header {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
@@ -2942,24 +2423,6 @@ img {
   transform: translateX(3px);
 }
 /* HEADER — fixed with direction awareness */
-.route-home .site-header {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 82px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(25, 63, 96, 0.1);
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  transition:
-    transform 0.28s var(--ease),
-    box-shadow 0.2s;
-}
-.route-home .site-header.scrolled {
-  box-shadow: 0 11px 30px rgba(16, 44, 73, 0.07);
-}
 .route-home .dropdown {
   position: absolute;
   left: -22px;
@@ -3622,9 +3085,6 @@ img {
   .route-home .container {
     width: min(100% - 54px, 760px);
   }
-  .route-home .site-header {
-    height: 73px;
-  }
   .route-home .hero {
     padding-top: 73px;
   }
@@ -3697,9 +3157,6 @@ img {
 @media (max-width: 620px) {
   .route-home .container {
     width: calc(100% - 38px);
-  }
-  .route-home .site-header {
-    height: 69px;
   }
   .route-home .hero {
     padding-top: 69px;
@@ -3904,9 +3361,6 @@ img {
   .route-home .process-track::after {
     transform: scaleX(1);
   }
-  .route-home .site-header {
-    transition: none;
-  }
 }
 
 /* Iteration 11 — compact homepage spacing (self-contained INDEX override).
@@ -3928,84 +3382,7 @@ img {
   --nav-v2-orange: #ff9c46;
   --nav-v2-line: #dce6ee;
 }
-.route-home .site-header {
-  z-index: 100 !important;
-}
-.route-home .site-header .dropdown {
-  top: calc(100% + 8px);
-  left: -25px;
-  z-index: 120;
-  white-space: normal;
-}
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-home .site-header .nav-link.active,
-.route-home .site-header .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-home .site-header .dropdown {
-  position: absolute;
-  width: 342px;
-  padding: 12px;
-  border: 1px solid #e1e9ef;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 24px 70px rgba(16, 44, 73, 0.13);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-.route-home .site-header .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 0;
-  right: 0;
-  height: 13px;
-}
-.route-home .site-header .dropdown a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 11px;
-  border-radius: 9px;
-  color: #152d42;
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.route-home .site-header .dropdown a:hover,
-.route-home .site-header .dropdown a:focus-visible {
-  background: #f1f7fb;
-}
-.route-home .site-header .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: #3474a7;
-}
-.route-home .site-header .dropdown a strong,
-.route-home .site-header .dropdown a small {
-  display: block;
-}
-.route-home .site-header .dropdown a strong {
-  font-size: 12px;
-  font-weight: 800;
-}
-.route-home .site-header .dropdown a small {
-  font-size: 10px;
-  color: #6f8292;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.route-home .mobile-services-list[hidden] {
-  display: none !important;
-}
 .route-home .design-breadcrumb span[aria-current] {
   color: #204b6b;
 }
@@ -4027,47 +3404,13 @@ img {
   font-weight: 850;
 }
 /* Normalize keyboard navigation across prototypes. */
-.route-home .site-header a:focus-visible,
-.route-home .site-header button:focus-visible {
-  outline: 3px solid #ff9b43;
-  outline-offset: 3px;
-}
-@media (max-width: 1179px) {
-  .route-home .site-header {
-    height: 74px !important;
-  }
-  .route-home .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-home .mobile-panel a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-home .mobile-service-toggle[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
-}
 @media (max-width: 620px) {
-  .route-home .site-header {
-    height: 69px !important;
-  }
   .route-home
     .trade-teaser-visual
     > div:not(.teaser-header):not(.teaser-footer) {
     grid-template-columns: 22px minmax(0, 1fr);
     gap: 8px 10px;
     padding: 14px 2px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-home .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -4081,65 +3424,14 @@ img {
 .route-home {
   scroll-padding-top: calc(var(--header-height) + 18px);
 }
-.route-home .site-header {
-  height: var(--header-height) !important;
-  transform: translateY(0) !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200 !important;
-  transition:
-    background 0.22s,
-    box-shadow 0.22s !important;
-}
-.route-home .site-header.scrolled {
-  box-shadow: 0 10px 30px rgba(12, 39, 63, 0.12) !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-}
-.route-home .site-header .dropdown {
-  width: 355px;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 25px 60px rgba(10, 41, 67, 0.18);
-}
-.route-home .site-header .dropdown a {
-  align-items: center;
-}
-.route-home .site-header .dropdown a strong {
-  font-size: 12.4px;
-}
-.route-home .site-header .dropdown a small {
-  font-size: 10.6px;
-  line-height: 1.5;
-}
 @media (max-width: 1239px) {
   .route-home {
     --header-height: 73px;
-  }
-  .route-home .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-home .mobile-panel a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
   }
 }
 @media (max-width: 620px) {
   .route-home {
     --header-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-home .site-header,
-  .route-home .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -4986,29 +4278,6 @@ img {
 .route-home {
   scroll-padding-top: calc(var(--header-height) + 22px);
 }
-.route-home .site-header,
-.route-home .site-header.scrolled {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: var(--header-height) !important;
-  transform: none !important;
-  translate: none !important;
-  margin: 0 !important;
-  padding: var(--nav-safe-top) 0 0 !important;
-  box-sizing: border-box !important;
-  z-index: 200 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(31, 77, 110, 0.12) !important;
-  box-shadow: 0 4px 16px rgba(16, 45, 70, 0.035) !important;
-  transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease !important;
-}
-.route-home .site-header.scrolled {
-  box-shadow: 0 8px 26px rgba(17, 47, 71, 0.11) !important;
-}
 @media (min-width: 1240px) {
   .route-home {
     --header-height: 80px;
@@ -5029,19 +4298,6 @@ img {
    selector, all eight supporting services, and the full trade-directory link. */
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-home .trades-v4 .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-home .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-home .trades-v4 .trade-directory-control button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
 .route-home .page-about .tools-panel > p:not(.tool-legal) {
@@ -5074,24 +4330,6 @@ img {
 }
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-home .site-header,
-.route-home .site-header.scrolled {
-  transform: translateY(0) !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease,
-    background 0.22s ease !important;
-  will-change: transform;
-}
-.route-home .site-header[data-nav-hidden="true"],
-.route-home .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-home .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 .route-home .hero {
   background-color: var(--drawing-paper) !important;
@@ -5311,14 +4549,6 @@ img {
 /* Authentic software-identification marks, not drawings of what each app does. */
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-home .trades-v4 .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-home .trades-v4 .scope-table .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
 @media (max-width: 900px) {
   .route-home .estimating-proof {
@@ -5354,7 +4584,6 @@ img {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .route-home .site-header,
   .route-home .estimating-proof-art img {
     transition: none !important;
     animation: none !important;
@@ -6071,23 +5300,6 @@ img {
   transform: translateY(-2px);
 }
 /* SHARED HEADER */
-.route-projects .site-header {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 82px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(25, 63, 96, 0.1);
-  backdrop-filter: saturate(180%) blur(14px);
-  transition:
-    transform 0.28s var(--ease),
-    box-shadow 0.2s;
-}
-.route-projects .site-header.scrolled {
-  box-shadow: 0 11px 30px rgba(16, 44, 73, 0.07);
-}
 .route-projects .dropdown {
   position: absolute;
   left: -22px;
@@ -6232,9 +5444,6 @@ img {
   transition-delay: 150ms;
 }
 @media (max-width: 870px) {
-  .route-projects .site-header {
-    height: 73px;
-  }
   .route-projects .section {
     padding: 79px 0;
   }
@@ -6243,9 +5452,6 @@ img {
   }
 }
 @media (max-width: 620px) {
-  .route-projects .site-header {
-    height: 69px;
-  }
   .route-projects .section {
     padding: 66px 0;
   }
@@ -6282,9 +5488,6 @@ img {
   .route-projects .motion-ready [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-  .route-projects .site-header {
-    transition: none;
   }
 }
 
@@ -6350,84 +5553,7 @@ img {
   --nav-v2-orange: #ff9c46;
   --nav-v2-line: #dce6ee;
 }
-.route-projects .site-header {
-  z-index: 100 !important;
-}
-.route-projects .site-header .dropdown {
-  top: calc(100% + 8px);
-  left: -25px;
-  z-index: 120;
-  white-space: normal;
-}
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-projects .site-header .nav-link.active,
-.route-projects .site-header .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-projects .site-header .dropdown {
-  position: absolute;
-  width: 342px;
-  padding: 12px;
-  border: 1px solid #e1e9ef;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 24px 70px rgba(16, 44, 73, 0.13);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-.route-projects .site-header .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 0;
-  right: 0;
-  height: 13px;
-}
-.route-projects .site-header .dropdown a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 11px;
-  border-radius: 9px;
-  color: #152d42;
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.route-projects .site-header .dropdown a:hover,
-.route-projects .site-header .dropdown a:focus-visible {
-  background: #f1f7fb;
-}
-.route-projects .site-header .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: #3474a7;
-}
-.route-projects .site-header .dropdown a strong,
-.route-projects .site-header .dropdown a small {
-  display: block;
-}
-.route-projects .site-header .dropdown a strong {
-  font-size: 12px;
-  font-weight: 800;
-}
-.route-projects .site-header .dropdown a small {
-  font-size: 10px;
-  color: #6f8292;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.route-projects .mobile-services-list[hidden] {
-  display: none !important;
-}
 .route-projects .design-breadcrumb span[aria-current] {
   color: #204b6b;
 }
@@ -6451,47 +5577,13 @@ img {
   font-weight: 850;
 }
 /* Normalize keyboard navigation across prototypes. */
-.route-projects .site-header a:focus-visible,
-.route-projects .site-header button:focus-visible {
-  outline: 3px solid #ff9b43;
-  outline-offset: 3px;
-}
-@media (max-width: 1179px) {
-  .route-projects .site-header {
-    height: 74px !important;
-  }
-  .route-projects .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-projects .mobile-panel a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-projects .mobile-service-toggle[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
-}
 @media (max-width: 620px) {
-  .route-projects .site-header {
-    height: 69px !important;
-  }
   .route-projects
     .trade-teaser-visual
     > div:not(.teaser-header):not(.teaser-footer) {
     grid-template-columns: 22px minmax(0, 1fr);
     gap: 8px 10px;
     padding: 14px 2px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-projects .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -6537,65 +5629,14 @@ img {
 .route-projects {
   scroll-padding-top: calc(var(--header-height) + 18px);
 }
-.route-projects .site-header {
-  height: var(--header-height) !important;
-  transform: translateY(0) !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200 !important;
-  transition:
-    background 0.22s,
-    box-shadow 0.22s !important;
-}
-.route-projects .site-header.scrolled {
-  box-shadow: 0 10px 30px rgba(12, 39, 63, 0.12) !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-}
-.route-projects .site-header .dropdown {
-  width: 355px;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 25px 60px rgba(10, 41, 67, 0.18);
-}
-.route-projects .site-header .dropdown a {
-  align-items: center;
-}
-.route-projects .site-header .dropdown a strong {
-  font-size: 12.4px;
-}
-.route-projects .site-header .dropdown a small {
-  font-size: 10.6px;
-  line-height: 1.5;
-}
 @media (max-width: 1239px) {
   .route-projects {
     --header-height: 73px;
-  }
-  .route-projects .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-projects .mobile-panel a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
   }
 }
 @media (max-width: 620px) {
   .route-projects {
     --header-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-projects .site-header,
-  .route-projects .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -6607,29 +5648,6 @@ img {
 }
 .route-projects {
   scroll-padding-top: calc(var(--header-height) + 22px);
-}
-.route-projects .site-header,
-.route-projects .site-header.scrolled {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: var(--header-height) !important;
-  transform: none !important;
-  translate: none !important;
-  margin: 0 !important;
-  padding: var(--nav-safe-top) 0 0 !important;
-  box-sizing: border-box !important;
-  z-index: 200 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(31, 77, 110, 0.12) !important;
-  box-shadow: 0 4px 16px rgba(16, 45, 70, 0.035) !important;
-  transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease !important;
-}
-.route-projects .site-header.scrolled {
-  box-shadow: 0 8px 26px rgba(17, 47, 71, 0.11) !important;
 }
 @media (min-width: 1240px) {
   .route-projects {
@@ -6651,19 +5669,6 @@ img {
    selector, all eight supporting services, and the full trade-directory link. */
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-projects .trades-v4 .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-projects .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-projects .trades-v4 .trade-directory-control button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
 .route-projects .page-about .tools-panel > p:not(.tool-legal) {
@@ -6769,24 +5774,6 @@ img {
 }
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-projects .site-header,
-.route-projects .site-header.scrolled {
-  transform: translateY(0) !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease,
-    background 0.22s ease !important;
-  will-change: transform;
-}
-.route-projects .site-header[data-nav-hidden="true"],
-.route-projects .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-projects .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 /* Real measuring tools and marked-up plans replace the monochrome 3D block. */
 /* A visually meaningful, content-backed first view of what estimating involves. */
@@ -6820,24 +5807,10 @@ img {
 /* Authentic software-identification marks, not drawings of what each app does. */
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-projects .trades-v4 .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-projects .trades-v4 .scope-table .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
 @media (max-width: 700px) {
   .route-projects .home .process-step:not(:last-child)::after {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-projects .site-header {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
@@ -6999,24 +5972,6 @@ img {
   box-shadow: 0 14px 28px rgba(240, 122, 39, 0.27);
 }
 /* HEADER — fixed with direction awareness */
-.route-quote .site-header {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 82px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(25, 63, 96, 0.1);
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  transition:
-    transform 0.28s var(--ease),
-    box-shadow 0.2s;
-}
-.route-quote .site-header.scrolled {
-  box-shadow: 0 11px 30px rgba(16, 44, 73, 0.07);
-}
 .route-quote .dropdown {
   position: absolute;
   left: -22px;
@@ -7254,9 +6209,6 @@ img {
   .route-quote .container {
     width: min(100% - 54px, 760px);
   }
-  .route-quote .site-header {
-    height: 73px;
-  }
   .route-quote .section {
     padding: 80px 0;
   }
@@ -7272,9 +6224,6 @@ img {
 @media (max-width: 620px) {
   .route-quote .container {
     width: calc(100% - 38px);
-  }
-  .route-quote .site-header {
-    height: 69px;
   }
   .route-quote .section {
     padding: 72px 0;
@@ -7322,9 +6271,6 @@ img {
   .route-quote .motion-ready [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-  .route-quote .site-header {
-    transition: none;
   }
 }
 
@@ -8215,84 +7161,7 @@ img {
   --nav-v2-orange: #ff9c46;
   --nav-v2-line: #dce6ee;
 }
-.route-quote .site-header {
-  z-index: 100 !important;
-}
-.route-quote .site-header .dropdown {
-  top: calc(100% + 8px);
-  left: -25px;
-  z-index: 120;
-  white-space: normal;
-}
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-quote .site-header .nav-link.active,
-.route-quote .site-header .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-quote .site-header .dropdown {
-  position: absolute;
-  width: 342px;
-  padding: 12px;
-  border: 1px solid #e1e9ef;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 24px 70px rgba(16, 44, 73, 0.13);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-.route-quote .site-header .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 0;
-  right: 0;
-  height: 13px;
-}
-.route-quote .site-header .dropdown a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 11px;
-  border-radius: 9px;
-  color: #152d42;
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.route-quote .site-header .dropdown a:hover,
-.route-quote .site-header .dropdown a:focus-visible {
-  background: #f1f7fb;
-}
-.route-quote .site-header .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: #3474a7;
-}
-.route-quote .site-header .dropdown a strong,
-.route-quote .site-header .dropdown a small {
-  display: block;
-}
-.route-quote .site-header .dropdown a strong {
-  font-size: 12px;
-  font-weight: 800;
-}
-.route-quote .site-header .dropdown a small {
-  font-size: 10px;
-  color: #6f8292;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.route-quote .mobile-services-list[hidden] {
-  display: none !important;
-}
 .route-quote .design-breadcrumb {
   display: flex;
   align-items: center;
@@ -8336,36 +7205,7 @@ img {
   font-weight: 850;
 }
 /* Normalize keyboard navigation across prototypes. */
-.route-quote .site-header a:focus-visible,
-.route-quote .site-header button:focus-visible {
-  outline: 3px solid #ff9b43;
-  outline-offset: 3px;
-}
-@media (max-width: 1179px) {
-  .route-quote .site-header {
-    height: 74px !important;
-  }
-  .route-quote .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-quote .mobile-panel a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-quote .mobile-service-toggle[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
-}
 @media (max-width: 620px) {
-  .route-quote .site-header {
-    height: 69px !important;
-  }
   .route-quote
     .trade-teaser-visual
     > div:not(.teaser-header):not(.teaser-footer) {
@@ -8380,11 +7220,6 @@ img {
     overflow-wrap: anywhere;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .route-quote .site-header .dropdown {
-    transition: none !important;
-  }
-}
 
 /* SOURCE navigation-v3.css */
 /* Iteration 02 — one header system, persistent quote CTA, resilient mobile navigation.
@@ -8396,65 +7231,14 @@ img {
 .route-quote {
   scroll-padding-top: calc(var(--header-height) + 18px);
 }
-.route-quote .site-header {
-  height: var(--header-height) !important;
-  transform: translateY(0) !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200 !important;
-  transition:
-    background 0.22s,
-    box-shadow 0.22s !important;
-}
-.route-quote .site-header.scrolled {
-  box-shadow: 0 10px 30px rgba(12, 39, 63, 0.12) !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-}
-.route-quote .site-header .dropdown {
-  width: 355px;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 25px 60px rgba(10, 41, 67, 0.18);
-}
-.route-quote .site-header .dropdown a {
-  align-items: center;
-}
-.route-quote .site-header .dropdown a strong {
-  font-size: 12.4px;
-}
-.route-quote .site-header .dropdown a small {
-  font-size: 10.6px;
-  line-height: 1.5;
-}
 @media (max-width: 1239px) {
   .route-quote {
     --header-height: 73px;
-  }
-  .route-quote .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-quote .mobile-panel a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
   }
 }
 @media (max-width: 620px) {
   .route-quote {
     --header-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-quote .site-header,
-  .route-quote .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -8466,29 +7250,6 @@ img {
 }
 .route-quote {
   scroll-padding-top: calc(var(--header-height) + 22px);
-}
-.route-quote .site-header,
-.route-quote .site-header.scrolled {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: var(--header-height) !important;
-  transform: none !important;
-  translate: none !important;
-  margin: 0 !important;
-  padding: var(--nav-safe-top) 0 0 !important;
-  box-sizing: border-box !important;
-  z-index: 200 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(31, 77, 110, 0.12) !important;
-  box-shadow: 0 4px 16px rgba(16, 45, 70, 0.035) !important;
-  transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease !important;
-}
-.route-quote .site-header.scrolled {
-  box-shadow: 0 8px 26px rgba(17, 47, 71, 0.11) !important;
 }
 @media (min-width: 1240px) {
   .route-quote {
@@ -8510,19 +7271,6 @@ img {
    selector, all eight supporting services, and the full trade-directory link. */
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-quote .trades-v4 .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-quote .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-quote .trades-v4 .trade-directory-control button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
 .route-quote .page-about .tools-panel > p:not(.tool-legal) {
@@ -9387,24 +8135,6 @@ img {
 }
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-quote .site-header,
-.route-quote .site-header.scrolled {
-  transform: translateY(0) !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease,
-    background 0.22s ease !important;
-  will-change: transform;
-}
-.route-quote .site-header[data-nav-hidden="true"],
-.route-quote .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-quote .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 /* Real measuring tools and marked-up plans replace the monochrome 3D block. */
 /* A visually meaningful, content-backed first view of what estimating involves. */
@@ -9438,24 +8168,10 @@ img {
 /* Authentic software-identification marks, not drawings of what each app does. */
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-quote .trades-v4 .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-quote .trades-v4 .scope-table .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
 @media (max-width: 700px) {
   .route-quote .home .process-step:not(:last-child)::after {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-quote .site-header {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
@@ -9463,39 +8179,10 @@ img {
 
 /* ===== EXISTING ROUTE: samples ===== */
 /* Scoped legacy styles for work-samples.html. Progressive Tailwind refactoring planned. */
-.route-samples button:focus-visible,
-.route-samples a:focus-visible,
-.route-samples input:focus-visible,
-.route-samples select:focus-visible,
-.route-samples [tabindex]:focus-visible {
-  outline: 3px solid #f7a352;
-  outline-offset: 3px;
-}
 /* Header shares the V6 proportions and tokens. */
 /* Compact page header, not a second homepage hero. */
 /* Workspace area, no repeated large intro cards. */
 /* Viewer header / sheet controls */
-.route-samples .tool-button:hover:not(:disabled) {
-  border-color: #83a9c7;
-  background: #f1f7fb;
-}
-.route-samples .sheet-grid .sheet-head td:not(:first-child) {
-  font-size: 11px;
-}
-.route-samples
-  .sheet-grid
-  tbody
-  tr:not(.sheet-head):not(.sheet-title):not(.sheet-subtitle):not(
-    .sheet-total
-  ):not(.sheet-note):hover
-  td:not(.row-num) {
-  background: #f7fafd;
-}
-.route-samples .sheet-tab[aria-selected="true"] {
-  background: #fff;
-  color: var(--blue);
-  box-shadow: inset 0 3px 0 var(--orange);
-}
 /* Closing CTA is quiet and contextual. */
 /* Native dialog handles focus containment and Escape. */
 /* Modal for routes not built yet; never pretend they're live pages. */
@@ -9505,82 +8192,12 @@ img {
    This layer intentionally overrides only navigation and the specifically new sections.
    Form, worksheet and prior page composition remain owned by their original CSS. */
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-samples .site-header .nav-link.active,
-.route-samples .site-header .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-samples .mobile-services-list[hidden] {
-  display: none !important;
-}
-.route-samples .design-breadcrumb span[aria-current] {
-  color: #204b6b;
-}
-.route-samples .design-breadcrumb [aria-hidden] {
-  color: #a2b8c9;
-}
 /* Services page -> real trade directory teaser, rather than duplicate full directory. */
-.route-samples
-  .trade-teaser-visual
-  > div:not(.teaser-header):not(.teaser-footer) {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  padding: 18px 2px;
-  border-bottom: 1px solid #e8edf2;
-}
-.route-samples .trade-teaser-visual > div > span:not(.teaser-header span) {
-  font-size: 12px;
-  color: #9aafbf;
-  font-weight: 850;
-}
 /* Normalize keyboard navigation across prototypes. */
-@media (max-width: 1179px) {
-  .route-samples .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-samples .mobile-panel a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-samples .mobile-service-toggle[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
-}
-@media (max-width: 620px) {
-  .route-samples
-    .trade-teaser-visual
-    > div:not(.teaser-header):not(.teaser-footer) {
-    grid-template-columns: 22px minmax(0, 1fr);
-    gap: 8px 10px;
-    padding: 14px 2px;
-  }
-}
 
 /* SOURCE navigation-v3.css */
 /* Iteration 02 — one header system, persistent quote CTA, resilient mobile navigation.
    Applies to all 13 static pages without replacing their individual page styles. */
-@media (max-width: 1239px) {
-  .route-samples .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-samples .mobile-panel a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
-  }
-}
 
 /* SOURCE design-v4.css */
 /* Iteration 03: stable global header + service/trade hierarchy + first-person tool panel.
@@ -9590,97 +8207,27 @@ img {
    selector, all eight supporting services, and the full trade-directory link. */
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-samples .trades-v4 .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-samples .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-samples .trades-v4 .trade-directory-control button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
-.route-samples .page-about .tools-panel > p:not(.tool-legal) {
-  margin-top: 20px;
-}
 
 /* Stable, task-first responsive adaptation. No tap-target relies on hover. */
 
 /* Keep the technical worksheet inside phone viewports rather than crop the final column. */
-@media (max-width: 620px) {
-  .route-samples .page-services .folio-line span:not(.folio-dash) {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-size: 12px !important;
-  }
-}
 
 /* SOURCE design-v5.css */
 /* Iteration 04 — focused persuasion and portfolio polish; extends V6/Iterations 01–03. */
 /* QUOTE: never let a negative sticky offset cover the proposal heading behind the navbar. */
 /* A sticky rail is only appropriate if the entire rail can fit below the fixed header. */
-@media (max-width: 1050px) and (min-width: 871px) {
-  .route-samples .page-quote .contact-fields > .field:nth-child(3) {
-    grid-column: 1/-1;
-  }
-}
 
 /* TESTIMONIALS: one full-width primary account; real thumb/pointer control, intact archive. */
-.route-samples .page-testimonials .review-arrow:hover:not(:disabled) {
-  background: #e5f1f8;
-  border-color: #478bb4;
-}
-.route-samples .page-testimonials .review-track::-webkit-scrollbar {
-  display: none;
-}
-.route-samples
-  .page-testimonials
-  .review-archive
-  summary::-webkit-details-marker {
-  display: none;
-}
-.route-samples .page-testimonials .review-archive[open] .archive-icon {
-  transform: rotate(45deg);
-}
 
 /* WORK SAMPLES: give the sample artifact a proper visual presence while keeping the usable viewer. */
-.route-samples .work-art-toolbar span:nth-child(2) {
-  opacity: 0.65;
-}
-.route-samples .work-art-toolbar span:nth-child(3) {
-  opacity: 0.35;
-}
-.route-samples .work-art-grid>div:nth-child(-n/**/+3) {
-  background: #e7f0f7;
-  color: #1b537b;
-  font-weight: 850;
-  font-size: 9px;
-  letter-spacing: 0.07em;
-}
 
 /* FOUR SERVICE ROUTES: technical, distinctive documents, common hierarchy. */
-.route-samples .new-design .service-diagram .chart-bars rect:nth-child(3) {
-  fill: #ed9b59;
-  opacity: 1;
-}
-.route-samples .new-design .service-diagram .svg-gantt rect:nth-child(3) {
-  fill: #e99755;
-  opacity: 1;
-}
 
 /* PROJECTS: honest empty-portfolio concept, useful next action instead of invented case studies. */
 
 /* Supporting focus and platform movement checks. */
-
-.route-samples .page-quote .inner-hero .design-breadcrumb [aria-current="page"],
-.route-samples .page-quote .inner-hero .design-breadcrumb span:last-child {
-  color: #e1edf6 !important;
-}
 
 /* SOURCE design-v7.css */
 /* ITERATION 06 — Construction estimating, not generic SaaS.
@@ -9689,48 +8236,15 @@ img {
    Read after all inherited styles; old interactions and page contracts stay intact. */
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-samples .site-header[data-nav-hidden="true"],
-.route-samples .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-samples .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 /* Real measuring tools and marked-up plans replace the monochrome 3D block. */
 /* A visually meaningful, content-backed first view of what estimating involves. */
 /* From drawings to decisions: separate dotted progress segments and arrowheads. */
-.route-samples .home .process-step:not(:last-child)::after {
-  content: "➜";
-  position: absolute;
-  top: 10px;
-  left: calc(100% + 9px);
-  color: #cc7835;
-  font-size: 18px;
-  font-family: Arial, sans-serif;
-  font-weight: 700;
-  z-index: 2;
-}
 /* The About page now has a clean takeoff board, not another generic blue window. */
 /* Authentic software-identification marks, not drawings of what each app does. */
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-samples .trades-v4 .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-samples .trades-v4 .scope-table .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
-@media (max-width: 700px) {
-  .route-samples .home .process-step:not(:last-child)::after {
-    display: none;
-  }
-}
 
 /* Keep nested vendor-brand typography from inheriting legacy icon-span padding. */
 
@@ -9841,23 +8355,6 @@ img {
   transform: translateY(-2px);
 }
 /* SHARED HEADER */
-.route-service-construction-cost-estimating .site-header {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 82px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(25, 63, 96, 0.1);
-  backdrop-filter: saturate(180%) blur(14px);
-  transition:
-    transform 0.28s var(--ease),
-    box-shadow 0.2s;
-}
-.route-service-construction-cost-estimating .site-header.scrolled {
-  box-shadow: 0 11px 30px rgba(16, 44, 73, 0.07);
-}
 .route-service-construction-cost-estimating .dropdown {
   position: absolute;
   left: -22px;
@@ -10014,9 +8511,6 @@ img {
   transition-delay: 150ms;
 }
 @media (max-width: 870px) {
-  .route-service-construction-cost-estimating .site-header {
-    height: 73px;
-  }
   .route-service-construction-cost-estimating .section {
     padding: 79px 0;
   }
@@ -10025,9 +8519,6 @@ img {
   }
 }
 @media (max-width: 620px) {
-  .route-service-construction-cost-estimating .site-header {
-    height: 69px;
-  }
   .route-service-construction-cost-estimating .section {
     padding: 66px 0;
   }
@@ -10069,9 +8560,6 @@ img {
   .route-service-construction-cost-estimating .motion-ready [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-  .route-service-construction-cost-estimating .site-header {
-    transition: none;
   }
 }
 
@@ -10145,89 +8633,7 @@ img {
   --nav-v2-orange: #ff9c46;
   --nav-v2-line: #dce6ee;
 }
-.route-service-construction-cost-estimating .site-header {
-  z-index: 100 !important;
-}
-.route-service-construction-cost-estimating .site-header .dropdown {
-  top: calc(100% + 8px);
-  left: -25px;
-  z-index: 120;
-  white-space: normal;
-}
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-service-construction-cost-estimating .site-header .nav-link.active,
-.route-service-construction-cost-estimating
-  .site-header
-  .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-service-construction-cost-estimating .site-header .dropdown {
-  position: absolute;
-  width: 342px;
-  padding: 12px;
-  border: 1px solid #e1e9ef;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 24px 70px rgba(16, 44, 73, 0.13);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-.route-service-construction-cost-estimating .site-header .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 0;
-  right: 0;
-  height: 13px;
-}
-.route-service-construction-cost-estimating .site-header .dropdown a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 11px;
-  border-radius: 9px;
-  color: #152d42;
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.route-service-construction-cost-estimating .site-header .dropdown a:hover,
-.route-service-construction-cost-estimating
-  .site-header
-  .dropdown
-  a:focus-visible {
-  background: #f1f7fb;
-}
-.route-service-construction-cost-estimating .site-header .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: #3474a7;
-}
-.route-service-construction-cost-estimating .site-header .dropdown a strong,
-.route-service-construction-cost-estimating .site-header .dropdown a small {
-  display: block;
-}
-.route-service-construction-cost-estimating .site-header .dropdown a strong {
-  font-size: 12px;
-  font-weight: 800;
-}
-.route-service-construction-cost-estimating .site-header .dropdown a small {
-  font-size: 10px;
-  color: #6f8292;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.route-service-construction-cost-estimating .mobile-services-list[hidden] {
-  display: none !important;
-}
 .route-service-construction-cost-estimating .design-breadcrumb {
   display: flex;
   align-items: center;
@@ -10276,40 +8682,7 @@ img {
   font-weight: 850;
 }
 /* Normalize keyboard navigation across prototypes. */
-.route-service-construction-cost-estimating .site-header a:focus-visible,
-.route-service-construction-cost-estimating .site-header button:focus-visible {
-  outline: 3px solid #ff9b43;
-  outline-offset: 3px;
-}
-@media (max-width: 1179px) {
-  .route-service-construction-cost-estimating .site-header {
-    height: 74px !important;
-  }
-  .route-service-construction-cost-estimating .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-service-construction-cost-estimating
-    .mobile-panel
-    a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-service-construction-cost-estimating
-    .mobile-service-toggle[aria-expanded="true"]
-    svg {
-    transform: rotate(180deg);
-  }
-}
 @media (max-width: 620px) {
-  .route-service-construction-cost-estimating .site-header {
-    height: 69px !important;
-  }
   .route-service-construction-cost-estimating
     .trade-teaser-visual
     > div:not(.teaser-header):not(.teaser-footer) {
@@ -10322,11 +8695,6 @@ img {
     font-size: 11px;
     max-width: 100%;
     overflow-wrap: anywhere;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-cost-estimating .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -10844,67 +9212,14 @@ img {
 .route-service-construction-cost-estimating {
   scroll-padding-top: calc(var(--header-height) + 18px);
 }
-.route-service-construction-cost-estimating .site-header {
-  height: var(--header-height) !important;
-  transform: translateY(0) !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200 !important;
-  transition:
-    background 0.22s,
-    box-shadow 0.22s !important;
-}
-.route-service-construction-cost-estimating .site-header.scrolled {
-  box-shadow: 0 10px 30px rgba(12, 39, 63, 0.12) !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-}
-.route-service-construction-cost-estimating .site-header .dropdown {
-  width: 355px;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 25px 60px rgba(10, 41, 67, 0.18);
-}
-.route-service-construction-cost-estimating .site-header .dropdown a {
-  align-items: center;
-}
-.route-service-construction-cost-estimating .site-header .dropdown a strong {
-  font-size: 12.4px;
-}
-.route-service-construction-cost-estimating .site-header .dropdown a small {
-  font-size: 10.6px;
-  line-height: 1.5;
-}
 @media (max-width: 1239px) {
   .route-service-construction-cost-estimating {
     --header-height: 73px;
-  }
-  .route-service-construction-cost-estimating .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-service-construction-cost-estimating
-    .mobile-panel
-    a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
   }
 }
 @media (max-width: 620px) {
   .route-service-construction-cost-estimating {
     --header-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-cost-estimating .site-header,
-  .route-service-construction-cost-estimating .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -10916,29 +9231,6 @@ img {
 }
 .route-service-construction-cost-estimating {
   scroll-padding-top: calc(var(--header-height) + 22px);
-}
-.route-service-construction-cost-estimating .site-header,
-.route-service-construction-cost-estimating .site-header.scrolled {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: var(--header-height) !important;
-  transform: none !important;
-  translate: none !important;
-  margin: 0 !important;
-  padding: var(--nav-safe-top) 0 0 !important;
-  box-sizing: border-box !important;
-  z-index: 200 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(31, 77, 110, 0.12) !important;
-  box-shadow: 0 4px 16px rgba(16, 45, 70, 0.035) !important;
-  transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease !important;
-}
-.route-service-construction-cost-estimating .site-header.scrolled {
-  box-shadow: 0 8px 26px rgba(17, 47, 71, 0.11) !important;
 }
 @media (min-width: 1240px) {
   .route-service-construction-cost-estimating {
@@ -10960,24 +9252,6 @@ img {
    selector, all eight supporting services, and the full trade-directory link. */
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-service-construction-cost-estimating
-  .trades-v4
-  .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-service-construction-cost-estimating .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-service-construction-cost-estimating
-  .trades-v4
-  .trade-directory-control
-  button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
 .route-service-construction-cost-estimating
@@ -11290,27 +9564,6 @@ img {
 }
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-service-construction-cost-estimating .site-header,
-.route-service-construction-cost-estimating .site-header.scrolled {
-  transform: translateY(0) !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease,
-    background 0.22s ease !important;
-  will-change: transform;
-}
-.route-service-construction-cost-estimating
-  .site-header[data-nav-hidden="true"],
-.route-service-construction-cost-estimating
-  .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-service-construction-cost-estimating
-  .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 /* Real measuring tools and marked-up plans replace the monochrome 3D block. */
 /* A visually meaningful, content-backed first view of what estimating involves. */
@@ -11346,31 +9599,12 @@ img {
 /* Authentic software-identification marks, not drawings of what each app does. */
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-service-construction-cost-estimating
-  .trades-v4
-  .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-service-construction-cost-estimating
-  .trades-v4
-  .scope-table
-  .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
 @media (max-width: 700px) {
   .route-service-construction-cost-estimating
     .home
     .process-step:not(:last-child)::after {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-cost-estimating .site-header {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
@@ -11483,23 +9717,6 @@ img {
   transform: translateY(-2px);
 }
 /* SHARED HEADER */
-.route-service-construction-planning .site-header {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 82px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(25, 63, 96, 0.1);
-  backdrop-filter: saturate(180%) blur(14px);
-  transition:
-    transform 0.28s var(--ease),
-    box-shadow 0.2s;
-}
-.route-service-construction-planning .site-header.scrolled {
-  box-shadow: 0 11px 30px rgba(16, 44, 73, 0.07);
-}
 .route-service-construction-planning .dropdown {
   position: absolute;
   left: -22px;
@@ -11656,9 +9873,6 @@ img {
   transition-delay: 150ms;
 }
 @media (max-width: 870px) {
-  .route-service-construction-planning .site-header {
-    height: 73px;
-  }
   .route-service-construction-planning .section {
     padding: 79px 0;
   }
@@ -11667,9 +9881,6 @@ img {
   }
 }
 @media (max-width: 620px) {
-  .route-service-construction-planning .site-header {
-    height: 69px;
-  }
   .route-service-construction-planning .section {
     padding: 66px 0;
   }
@@ -11711,9 +9922,6 @@ img {
   .route-service-construction-planning .motion-ready [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-  .route-service-construction-planning .site-header {
-    transition: none;
   }
 }
 
@@ -11783,86 +9991,7 @@ img {
   --nav-v2-orange: #ff9c46;
   --nav-v2-line: #dce6ee;
 }
-.route-service-construction-planning .site-header {
-  z-index: 100 !important;
-}
-.route-service-construction-planning .site-header .dropdown {
-  top: calc(100% + 8px);
-  left: -25px;
-  z-index: 120;
-  white-space: normal;
-}
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-service-construction-planning .site-header .nav-link.active,
-.route-service-construction-planning
-  .site-header
-  .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-service-construction-planning .site-header .dropdown {
-  position: absolute;
-  width: 342px;
-  padding: 12px;
-  border: 1px solid #e1e9ef;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 24px 70px rgba(16, 44, 73, 0.13);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-.route-service-construction-planning .site-header .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 0;
-  right: 0;
-  height: 13px;
-}
-.route-service-construction-planning .site-header .dropdown a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 11px;
-  border-radius: 9px;
-  color: #152d42;
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.route-service-construction-planning .site-header .dropdown a:hover,
-.route-service-construction-planning .site-header .dropdown a:focus-visible {
-  background: #f1f7fb;
-}
-.route-service-construction-planning .site-header .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: #3474a7;
-}
-.route-service-construction-planning .site-header .dropdown a strong,
-.route-service-construction-planning .site-header .dropdown a small {
-  display: block;
-}
-.route-service-construction-planning .site-header .dropdown a strong {
-  font-size: 12px;
-  font-weight: 800;
-}
-.route-service-construction-planning .site-header .dropdown a small {
-  font-size: 10px;
-  color: #6f8292;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.route-service-construction-planning .mobile-services-list[hidden] {
-  display: none !important;
-}
 .route-service-construction-planning .design-breadcrumb {
   display: flex;
   align-items: center;
@@ -11909,38 +10038,7 @@ img {
   font-weight: 850;
 }
 /* Normalize keyboard navigation across prototypes. */
-.route-service-construction-planning .site-header a:focus-visible,
-.route-service-construction-planning .site-header button:focus-visible {
-  outline: 3px solid #ff9b43;
-  outline-offset: 3px;
-}
-@media (max-width: 1179px) {
-  .route-service-construction-planning .site-header {
-    height: 74px !important;
-  }
-  .route-service-construction-planning .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-service-construction-planning .mobile-panel a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-service-construction-planning
-    .mobile-service-toggle[aria-expanded="true"]
-    svg {
-    transform: rotate(180deg);
-  }
-}
 @media (max-width: 620px) {
-  .route-service-construction-planning .site-header {
-    height: 69px !important;
-  }
   .route-service-construction-planning
     .trade-teaser-visual
     > div:not(.teaser-header):not(.teaser-footer) {
@@ -11953,11 +10051,6 @@ img {
     font-size: 11px;
     max-width: 100%;
     overflow-wrap: anywhere;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-planning .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -12471,65 +10564,14 @@ img {
 .route-service-construction-planning {
   scroll-padding-top: calc(var(--header-height) + 18px);
 }
-.route-service-construction-planning .site-header {
-  height: var(--header-height) !important;
-  transform: translateY(0) !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200 !important;
-  transition:
-    background 0.22s,
-    box-shadow 0.22s !important;
-}
-.route-service-construction-planning .site-header.scrolled {
-  box-shadow: 0 10px 30px rgba(12, 39, 63, 0.12) !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-}
-.route-service-construction-planning .site-header .dropdown {
-  width: 355px;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 25px 60px rgba(10, 41, 67, 0.18);
-}
-.route-service-construction-planning .site-header .dropdown a {
-  align-items: center;
-}
-.route-service-construction-planning .site-header .dropdown a strong {
-  font-size: 12.4px;
-}
-.route-service-construction-planning .site-header .dropdown a small {
-  font-size: 10.6px;
-  line-height: 1.5;
-}
 @media (max-width: 1239px) {
   .route-service-construction-planning {
     --header-height: 73px;
-  }
-  .route-service-construction-planning .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-service-construction-planning .mobile-panel a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
   }
 }
 @media (max-width: 620px) {
   .route-service-construction-planning {
     --header-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-planning .site-header,
-  .route-service-construction-planning .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -12541,29 +10583,6 @@ img {
 }
 .route-service-construction-planning {
   scroll-padding-top: calc(var(--header-height) + 22px);
-}
-.route-service-construction-planning .site-header,
-.route-service-construction-planning .site-header.scrolled {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: var(--header-height) !important;
-  transform: none !important;
-  translate: none !important;
-  margin: 0 !important;
-  padding: var(--nav-safe-top) 0 0 !important;
-  box-sizing: border-box !important;
-  z-index: 200 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(31, 77, 110, 0.12) !important;
-  box-shadow: 0 4px 16px rgba(16, 45, 70, 0.035) !important;
-  transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease !important;
-}
-.route-service-construction-planning .site-header.scrolled {
-  box-shadow: 0 8px 26px rgba(17, 47, 71, 0.11) !important;
 }
 @media (min-width: 1240px) {
   .route-service-construction-planning {
@@ -12585,24 +10604,6 @@ img {
    selector, all eight supporting services, and the full trade-directory link. */
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-service-construction-planning
-  .trades-v4
-  .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-service-construction-planning .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-service-construction-planning
-  .trades-v4
-  .trade-directory-control
-  button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
 .route-service-construction-planning
@@ -12915,25 +10916,6 @@ img {
 }
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-service-construction-planning .site-header,
-.route-service-construction-planning .site-header.scrolled {
-  transform: translateY(0) !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease,
-    background 0.22s ease !important;
-  will-change: transform;
-}
-.route-service-construction-planning .site-header[data-nav-hidden="true"],
-.route-service-construction-planning
-  .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-service-construction-planning .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 /* Real measuring tools and marked-up plans replace the monochrome 3D block. */
 /* A visually meaningful, content-backed first view of what estimating involves. */
@@ -12969,31 +10951,12 @@ img {
 /* Authentic software-identification marks, not drawings of what each app does. */
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-service-construction-planning
-  .trades-v4
-  .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-service-construction-planning
-  .trades-v4
-  .scope-table
-  .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
 @media (max-width: 700px) {
   .route-service-construction-planning
     .home
     .process-step:not(:last-child)::after {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-planning .site-header {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
@@ -13106,23 +11069,6 @@ img {
   transform: translateY(-2px);
 }
 /* SHARED HEADER */
-.route-service-construction-scheduling .site-header {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 82px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(25, 63, 96, 0.1);
-  backdrop-filter: saturate(180%) blur(14px);
-  transition:
-    transform 0.28s var(--ease),
-    box-shadow 0.2s;
-}
-.route-service-construction-scheduling .site-header.scrolled {
-  box-shadow: 0 11px 30px rgba(16, 44, 73, 0.07);
-}
 .route-service-construction-scheduling .dropdown {
   position: absolute;
   left: -22px;
@@ -13279,9 +11225,6 @@ img {
   transition-delay: 150ms;
 }
 @media (max-width: 870px) {
-  .route-service-construction-scheduling .site-header {
-    height: 73px;
-  }
   .route-service-construction-scheduling .section {
     padding: 79px 0;
   }
@@ -13290,9 +11233,6 @@ img {
   }
 }
 @media (max-width: 620px) {
-  .route-service-construction-scheduling .site-header {
-    height: 69px;
-  }
   .route-service-construction-scheduling .section {
     padding: 66px 0;
   }
@@ -13334,9 +11274,6 @@ img {
   .route-service-construction-scheduling .motion-ready [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-  .route-service-construction-scheduling .site-header {
-    transition: none;
   }
 }
 
@@ -13408,86 +11345,7 @@ img {
   --nav-v2-orange: #ff9c46;
   --nav-v2-line: #dce6ee;
 }
-.route-service-construction-scheduling .site-header {
-  z-index: 100 !important;
-}
-.route-service-construction-scheduling .site-header .dropdown {
-  top: calc(100% + 8px);
-  left: -25px;
-  z-index: 120;
-  white-space: normal;
-}
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-service-construction-scheduling .site-header .nav-link.active,
-.route-service-construction-scheduling
-  .site-header
-  .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-service-construction-scheduling .site-header .dropdown {
-  position: absolute;
-  width: 342px;
-  padding: 12px;
-  border: 1px solid #e1e9ef;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 24px 70px rgba(16, 44, 73, 0.13);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-.route-service-construction-scheduling .site-header .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 0;
-  right: 0;
-  height: 13px;
-}
-.route-service-construction-scheduling .site-header .dropdown a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 11px;
-  border-radius: 9px;
-  color: #152d42;
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.route-service-construction-scheduling .site-header .dropdown a:hover,
-.route-service-construction-scheduling .site-header .dropdown a:focus-visible {
-  background: #f1f7fb;
-}
-.route-service-construction-scheduling .site-header .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: #3474a7;
-}
-.route-service-construction-scheduling .site-header .dropdown a strong,
-.route-service-construction-scheduling .site-header .dropdown a small {
-  display: block;
-}
-.route-service-construction-scheduling .site-header .dropdown a strong {
-  font-size: 12px;
-  font-weight: 800;
-}
-.route-service-construction-scheduling .site-header .dropdown a small {
-  font-size: 10px;
-  color: #6f8292;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.route-service-construction-scheduling .mobile-services-list[hidden] {
-  display: none !important;
-}
 .route-service-construction-scheduling .design-breadcrumb {
   display: flex;
   align-items: center;
@@ -13534,38 +11392,7 @@ img {
   font-weight: 850;
 }
 /* Normalize keyboard navigation across prototypes. */
-.route-service-construction-scheduling .site-header a:focus-visible,
-.route-service-construction-scheduling .site-header button:focus-visible {
-  outline: 3px solid #ff9b43;
-  outline-offset: 3px;
-}
-@media (max-width: 1179px) {
-  .route-service-construction-scheduling .site-header {
-    height: 74px !important;
-  }
-  .route-service-construction-scheduling .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-service-construction-scheduling .mobile-panel a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-service-construction-scheduling
-    .mobile-service-toggle[aria-expanded="true"]
-    svg {
-    transform: rotate(180deg);
-  }
-}
 @media (max-width: 620px) {
-  .route-service-construction-scheduling .site-header {
-    height: 69px !important;
-  }
   .route-service-construction-scheduling
     .trade-teaser-visual
     > div:not(.teaser-header):not(.teaser-footer) {
@@ -13578,11 +11405,6 @@ img {
     font-size: 11px;
     max-width: 100%;
     overflow-wrap: anywhere;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-scheduling .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -14098,65 +11920,14 @@ img {
 .route-service-construction-scheduling {
   scroll-padding-top: calc(var(--header-height) + 18px);
 }
-.route-service-construction-scheduling .site-header {
-  height: var(--header-height) !important;
-  transform: translateY(0) !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200 !important;
-  transition:
-    background 0.22s,
-    box-shadow 0.22s !important;
-}
-.route-service-construction-scheduling .site-header.scrolled {
-  box-shadow: 0 10px 30px rgba(12, 39, 63, 0.12) !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-}
-.route-service-construction-scheduling .site-header .dropdown {
-  width: 355px;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 25px 60px rgba(10, 41, 67, 0.18);
-}
-.route-service-construction-scheduling .site-header .dropdown a {
-  align-items: center;
-}
-.route-service-construction-scheduling .site-header .dropdown a strong {
-  font-size: 12.4px;
-}
-.route-service-construction-scheduling .site-header .dropdown a small {
-  font-size: 10.6px;
-  line-height: 1.5;
-}
 @media (max-width: 1239px) {
   .route-service-construction-scheduling {
     --header-height: 73px;
-  }
-  .route-service-construction-scheduling .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-service-construction-scheduling .mobile-panel a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
   }
 }
 @media (max-width: 620px) {
   .route-service-construction-scheduling {
     --header-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-scheduling .site-header,
-  .route-service-construction-scheduling .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -14168,29 +11939,6 @@ img {
 }
 .route-service-construction-scheduling {
   scroll-padding-top: calc(var(--header-height) + 22px);
-}
-.route-service-construction-scheduling .site-header,
-.route-service-construction-scheduling .site-header.scrolled {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: var(--header-height) !important;
-  transform: none !important;
-  translate: none !important;
-  margin: 0 !important;
-  padding: var(--nav-safe-top) 0 0 !important;
-  box-sizing: border-box !important;
-  z-index: 200 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(31, 77, 110, 0.12) !important;
-  box-shadow: 0 4px 16px rgba(16, 45, 70, 0.035) !important;
-  transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease !important;
-}
-.route-service-construction-scheduling .site-header.scrolled {
-  box-shadow: 0 8px 26px rgba(17, 47, 71, 0.11) !important;
 }
 @media (min-width: 1240px) {
   .route-service-construction-scheduling {
@@ -14212,24 +11960,6 @@ img {
    selector, all eight supporting services, and the full trade-directory link. */
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-service-construction-scheduling
-  .trades-v4
-  .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-service-construction-scheduling .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-service-construction-scheduling
-  .trades-v4
-  .trade-directory-control
-  button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
 .route-service-construction-scheduling
@@ -14542,25 +12272,6 @@ img {
 }
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-service-construction-scheduling .site-header,
-.route-service-construction-scheduling .site-header.scrolled {
-  transform: translateY(0) !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease,
-    background 0.22s ease !important;
-  will-change: transform;
-}
-.route-service-construction-scheduling .site-header[data-nav-hidden="true"],
-.route-service-construction-scheduling
-  .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-service-construction-scheduling .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 /* Real measuring tools and marked-up plans replace the monochrome 3D block. */
 /* A visually meaningful, content-backed first view of what estimating involves. */
@@ -14596,31 +12307,12 @@ img {
 /* Authentic software-identification marks, not drawings of what each app does. */
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-service-construction-scheduling
-  .trades-v4
-  .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-service-construction-scheduling
-  .trades-v4
-  .scope-table
-  .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
 @media (max-width: 700px) {
   .route-service-construction-scheduling
     .home
     .process-step:not(:last-child)::after {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-service-construction-scheduling .site-header {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
@@ -14733,23 +12425,6 @@ img {
   transform: translateY(-2px);
 }
 /* SHARED HEADER */
-.route-service-quantity-takeoff .site-header {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 82px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(25, 63, 96, 0.1);
-  backdrop-filter: saturate(180%) blur(14px);
-  transition:
-    transform 0.28s var(--ease),
-    box-shadow 0.2s;
-}
-.route-service-quantity-takeoff .site-header.scrolled {
-  box-shadow: 0 11px 30px rgba(16, 44, 73, 0.07);
-}
 .route-service-quantity-takeoff .dropdown {
   position: absolute;
   left: -22px;
@@ -14900,9 +12575,6 @@ img {
   transition-delay: 150ms;
 }
 @media (max-width: 870px) {
-  .route-service-quantity-takeoff .site-header {
-    height: 73px;
-  }
   .route-service-quantity-takeoff .section {
     padding: 79px 0;
   }
@@ -14911,9 +12583,6 @@ img {
   }
 }
 @media (max-width: 620px) {
-  .route-service-quantity-takeoff .site-header {
-    height: 69px;
-  }
   .route-service-quantity-takeoff .section {
     padding: 66px 0;
   }
@@ -14955,9 +12624,6 @@ img {
   .route-service-quantity-takeoff .motion-ready [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-  .route-service-quantity-takeoff .site-header {
-    transition: none;
   }
 }
 
@@ -15025,84 +12691,7 @@ img {
   --nav-v2-orange: #ff9c46;
   --nav-v2-line: #dce6ee;
 }
-.route-service-quantity-takeoff .site-header {
-  z-index: 100 !important;
-}
-.route-service-quantity-takeoff .site-header .dropdown {
-  top: calc(100% + 8px);
-  left: -25px;
-  z-index: 120;
-  white-space: normal;
-}
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-service-quantity-takeoff .site-header .nav-link.active,
-.route-service-quantity-takeoff .site-header .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-service-quantity-takeoff .site-header .dropdown {
-  position: absolute;
-  width: 342px;
-  padding: 12px;
-  border: 1px solid #e1e9ef;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 24px 70px rgba(16, 44, 73, 0.13);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-.route-service-quantity-takeoff .site-header .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 0;
-  right: 0;
-  height: 13px;
-}
-.route-service-quantity-takeoff .site-header .dropdown a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 11px;
-  border-radius: 9px;
-  color: #152d42;
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.route-service-quantity-takeoff .site-header .dropdown a:hover,
-.route-service-quantity-takeoff .site-header .dropdown a:focus-visible {
-  background: #f1f7fb;
-}
-.route-service-quantity-takeoff .site-header .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: #3474a7;
-}
-.route-service-quantity-takeoff .site-header .dropdown a strong,
-.route-service-quantity-takeoff .site-header .dropdown a small {
-  display: block;
-}
-.route-service-quantity-takeoff .site-header .dropdown a strong {
-  font-size: 12px;
-  font-weight: 800;
-}
-.route-service-quantity-takeoff .site-header .dropdown a small {
-  font-size: 10px;
-  color: #6f8292;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.route-service-quantity-takeoff .mobile-services-list[hidden] {
-  display: none !important;
-}
 .route-service-quantity-takeoff .design-breadcrumb {
   display: flex;
   align-items: center;
@@ -15149,38 +12738,7 @@ img {
   font-weight: 850;
 }
 /* Normalize keyboard navigation across prototypes. */
-.route-service-quantity-takeoff .site-header a:focus-visible,
-.route-service-quantity-takeoff .site-header button:focus-visible {
-  outline: 3px solid #ff9b43;
-  outline-offset: 3px;
-}
-@media (max-width: 1179px) {
-  .route-service-quantity-takeoff .site-header {
-    height: 74px !important;
-  }
-  .route-service-quantity-takeoff .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-service-quantity-takeoff .mobile-panel a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-service-quantity-takeoff
-    .mobile-service-toggle[aria-expanded="true"]
-    svg {
-    transform: rotate(180deg);
-  }
-}
 @media (max-width: 620px) {
-  .route-service-quantity-takeoff .site-header {
-    height: 69px !important;
-  }
   .route-service-quantity-takeoff
     .trade-teaser-visual
     > div:not(.teaser-header):not(.teaser-footer) {
@@ -15193,11 +12751,6 @@ img {
     font-size: 11px;
     max-width: 100%;
     overflow-wrap: anywhere;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-service-quantity-takeoff .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -15711,65 +13264,14 @@ img {
 .route-service-quantity-takeoff {
   scroll-padding-top: calc(var(--header-height) + 18px);
 }
-.route-service-quantity-takeoff .site-header {
-  height: var(--header-height) !important;
-  transform: translateY(0) !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200 !important;
-  transition:
-    background 0.22s,
-    box-shadow 0.22s !important;
-}
-.route-service-quantity-takeoff .site-header.scrolled {
-  box-shadow: 0 10px 30px rgba(12, 39, 63, 0.12) !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-}
-.route-service-quantity-takeoff .site-header .dropdown {
-  width: 355px;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 25px 60px rgba(10, 41, 67, 0.18);
-}
-.route-service-quantity-takeoff .site-header .dropdown a {
-  align-items: center;
-}
-.route-service-quantity-takeoff .site-header .dropdown a strong {
-  font-size: 12.4px;
-}
-.route-service-quantity-takeoff .site-header .dropdown a small {
-  font-size: 10.6px;
-  line-height: 1.5;
-}
 @media (max-width: 1239px) {
   .route-service-quantity-takeoff {
     --header-height: 73px;
-  }
-  .route-service-quantity-takeoff .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-service-quantity-takeoff .mobile-panel a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
   }
 }
 @media (max-width: 620px) {
   .route-service-quantity-takeoff {
     --header-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-service-quantity-takeoff .site-header,
-  .route-service-quantity-takeoff .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -15781,29 +13283,6 @@ img {
 }
 .route-service-quantity-takeoff {
   scroll-padding-top: calc(var(--header-height) + 22px);
-}
-.route-service-quantity-takeoff .site-header,
-.route-service-quantity-takeoff .site-header.scrolled {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: var(--header-height) !important;
-  transform: none !important;
-  translate: none !important;
-  margin: 0 !important;
-  padding: var(--nav-safe-top) 0 0 !important;
-  box-sizing: border-box !important;
-  z-index: 200 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(31, 77, 110, 0.12) !important;
-  box-shadow: 0 4px 16px rgba(16, 45, 70, 0.035) !important;
-  transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease !important;
-}
-.route-service-quantity-takeoff .site-header.scrolled {
-  box-shadow: 0 8px 26px rgba(17, 47, 71, 0.11) !important;
 }
 @media (min-width: 1240px) {
   .route-service-quantity-takeoff {
@@ -15825,24 +13304,6 @@ img {
    selector, all eight supporting services, and the full trade-directory link. */
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-service-quantity-takeoff
-  .trades-v4
-  .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-service-quantity-takeoff .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-service-quantity-takeoff
-  .trades-v4
-  .trade-directory-control
-  button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
 .route-service-quantity-takeoff .page-about .tools-panel > p:not(.tool-legal) {
@@ -16146,24 +13607,6 @@ img {
 }
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-service-quantity-takeoff .site-header,
-.route-service-quantity-takeoff .site-header.scrolled {
-  transform: translateY(0) !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease,
-    background 0.22s ease !important;
-  will-change: transform;
-}
-.route-service-quantity-takeoff .site-header[data-nav-hidden="true"],
-.route-service-quantity-takeoff .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-service-quantity-takeoff .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 /* Real measuring tools and marked-up plans replace the monochrome 3D block. */
 /* A visually meaningful, content-backed first view of what estimating involves. */
@@ -16197,29 +13640,10 @@ img {
 /* Authentic software-identification marks, not drawings of what each app does. */
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-service-quantity-takeoff
-  .trades-v4
-  .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-service-quantity-takeoff
-  .trades-v4
-  .scope-table
-  .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
 @media (max-width: 700px) {
   .route-service-quantity-takeoff .home .process-step:not(:last-child)::after {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-service-quantity-takeoff .site-header {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
@@ -16340,23 +13764,6 @@ img {
   box-shadow: 0 12px 24px rgba(240, 122, 39, 0.28);
 }
 /* SHARED HEADER */
-.route-services .site-header {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 82px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(25, 63, 96, 0.1);
-  backdrop-filter: saturate(180%) blur(14px);
-  transition:
-    transform 0.28s var(--ease),
-    box-shadow 0.2s;
-}
-.route-services .site-header.scrolled {
-  box-shadow: 0 11px 30px rgba(16, 44, 73, 0.07);
-}
 .route-services .dropdown {
   position: absolute;
   left: -22px;
@@ -16510,9 +13917,6 @@ img {
   .route-services .container {
     width: min(100% - 54px, 760px);
   }
-  .route-services .site-header {
-    height: 73px;
-  }
   .route-services .section {
     padding: 79px 0;
   }
@@ -16523,9 +13927,6 @@ img {
 @media (max-width: 620px) {
   .route-services .container {
     width: calc(100% - 38px);
-  }
-  .route-services .site-header {
-    height: 69px;
   }
   .route-services .section {
     padding: 66px 0;
@@ -16568,9 +13969,6 @@ img {
   .route-services .motion-ready [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-  .route-services .site-header {
-    transition: none;
   }
 }
 
@@ -16865,84 +14263,7 @@ img {
   --nav-v2-orange: #ff9c46;
   --nav-v2-line: #dce6ee;
 }
-.route-services .site-header {
-  z-index: 100 !important;
-}
-.route-services .site-header .dropdown {
-  top: calc(100% + 8px);
-  left: -25px;
-  z-index: 120;
-  white-space: normal;
-}
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-services .site-header .nav-link.active,
-.route-services .site-header .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-services .site-header .dropdown {
-  position: absolute;
-  width: 342px;
-  padding: 12px;
-  border: 1px solid #e1e9ef;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 24px 70px rgba(16, 44, 73, 0.13);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-.route-services .site-header .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 0;
-  right: 0;
-  height: 13px;
-}
-.route-services .site-header .dropdown a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 11px;
-  border-radius: 9px;
-  color: #152d42;
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.route-services .site-header .dropdown a:hover,
-.route-services .site-header .dropdown a:focus-visible {
-  background: #f1f7fb;
-}
-.route-services .site-header .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: #3474a7;
-}
-.route-services .site-header .dropdown a strong,
-.route-services .site-header .dropdown a small {
-  display: block;
-}
-.route-services .site-header .dropdown a strong {
-  font-size: 12px;
-  font-weight: 800;
-}
-.route-services .site-header .dropdown a small {
-  font-size: 10px;
-  color: #6f8292;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.route-services .mobile-services-list[hidden] {
-  display: none !important;
-}
 .route-services .design-breadcrumb {
   display: flex;
   align-items: center;
@@ -17070,31 +14391,7 @@ img {
   font-weight: 850;
 }
 /* Normalize keyboard navigation across prototypes. */
-.route-services .site-header a:focus-visible,
-.route-services .site-header button:focus-visible {
-  outline: 3px solid #ff9b43;
-  outline-offset: 3px;
-}
 @media (max-width: 1179px) {
-  .route-services .site-header {
-    height: 74px !important;
-  }
-  .route-services .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-services .mobile-panel a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-services .mobile-service-toggle[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
   .route-services .trade-teaser-layout {
     gap: 35px;
   }
@@ -17109,9 +14406,6 @@ img {
   }
 }
 @media (max-width: 620px) {
-  .route-services .site-header {
-    height: 69px !important;
-  }
   .route-services .trade-teaser {
     padding: 54px 0;
   }
@@ -17145,9 +14439,6 @@ img {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .route-services .site-header .dropdown {
-    transition: none !important;
-  }
   .route-services .trade-teaser-visual {
     transform: none;
   }
@@ -17163,65 +14454,14 @@ img {
 .route-services {
   scroll-padding-top: calc(var(--header-height) + 18px);
 }
-.route-services .site-header {
-  height: var(--header-height) !important;
-  transform: translateY(0) !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200 !important;
-  transition:
-    background 0.22s,
-    box-shadow 0.22s !important;
-}
-.route-services .site-header.scrolled {
-  box-shadow: 0 10px 30px rgba(12, 39, 63, 0.12) !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-}
-.route-services .site-header .dropdown {
-  width: 355px;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 25px 60px rgba(10, 41, 67, 0.18);
-}
-.route-services .site-header .dropdown a {
-  align-items: center;
-}
-.route-services .site-header .dropdown a strong {
-  font-size: 12.4px;
-}
-.route-services .site-header .dropdown a small {
-  font-size: 10.6px;
-  line-height: 1.5;
-}
 @media (max-width: 1239px) {
   .route-services {
     --header-height: 73px;
-  }
-  .route-services .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-services .mobile-panel a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
   }
 }
 @media (max-width: 620px) {
   .route-services {
     --header-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-services .site-header,
-  .route-services .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -17233,29 +14473,6 @@ img {
 }
 .route-services {
   scroll-padding-top: calc(var(--header-height) + 22px);
-}
-.route-services .site-header,
-.route-services .site-header.scrolled {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: var(--header-height) !important;
-  transform: none !important;
-  translate: none !important;
-  margin: 0 !important;
-  padding: var(--nav-safe-top) 0 0 !important;
-  box-sizing: border-box !important;
-  z-index: 200 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(31, 77, 110, 0.12) !important;
-  box-shadow: 0 4px 16px rgba(16, 45, 70, 0.035) !important;
-  transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease !important;
-}
-.route-services .site-header.scrolled {
-  box-shadow: 0 8px 26px rgba(17, 47, 71, 0.11) !important;
 }
 @media (min-width: 1240px) {
   .route-services {
@@ -17418,19 +14635,6 @@ img {
 }
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-services .trades-v4 .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-services .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-services .trades-v4 .trade-directory-control button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
 .route-services .page-about .tools-panel > p:not(.tool-legal) {
@@ -17515,24 +14719,6 @@ img {
 }
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-services .site-header,
-.route-services .site-header.scrolled {
-  transform: translateY(0) !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease,
-    background 0.22s ease !important;
-  will-change: transform;
-}
-.route-services .site-header[data-nav-hidden="true"],
-.route-services .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-services .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 .route-services .shero {
   background-color: var(--drawing-paper) !important;
@@ -17577,14 +14763,6 @@ img {
 /* Authentic software-identification marks, not drawings of what each app does. */
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-services .trades-v4 .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-services .trades-v4 .scope-table .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
 .route-services .services-core {
   position: relative;
@@ -17604,12 +14782,6 @@ img {
 @media (max-width: 700px) {
   .route-services .home .process-step:not(:last-child)::after {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-services .site-header {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
@@ -17721,23 +14893,6 @@ img {
   transform: translateY(-2px);
 }
 /* SHARED HEADER */
-.route-testimonials .site-header {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 82px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(25, 63, 96, 0.1);
-  backdrop-filter: saturate(180%) blur(14px);
-  transition:
-    transform 0.28s var(--ease),
-    box-shadow 0.2s;
-}
-.route-testimonials .site-header.scrolled {
-  box-shadow: 0 11px 30px rgba(16, 44, 73, 0.07);
-}
 .route-testimonials .dropdown {
   position: absolute;
   left: -22px;
@@ -17885,9 +15040,6 @@ img {
   .route-testimonials .container {
     width: min(100% - 54px, 760px);
   }
-  .route-testimonials .site-header {
-    height: 73px;
-  }
   .route-testimonials .section {
     padding: 79px 0;
   }
@@ -17898,9 +15050,6 @@ img {
 @media (max-width: 620px) {
   .route-testimonials .container {
     width: calc(100% - 38px);
-  }
-  .route-testimonials .site-header {
-    height: 69px;
   }
   .route-testimonials .section {
     padding: 66px 0;
@@ -17944,9 +15093,6 @@ img {
     opacity: 1;
     transform: none;
   }
-  .route-testimonials .site-header {
-    transition: none;
-  }
 }
 
 /* Testimonials: an editorial proof index, not a generic carousel. */
@@ -17971,84 +15117,7 @@ img {
   --nav-v2-orange: #ff9c46;
   --nav-v2-line: #dce6ee;
 }
-.route-testimonials .site-header {
-  z-index: 100 !important;
-}
-.route-testimonials .site-header .dropdown {
-  top: calc(100% + 8px);
-  left: -25px;
-  z-index: 120;
-  white-space: normal;
-}
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-testimonials .site-header .nav-link.active,
-.route-testimonials .site-header .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-testimonials .site-header .dropdown {
-  position: absolute;
-  width: 342px;
-  padding: 12px;
-  border: 1px solid #e1e9ef;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 24px 70px rgba(16, 44, 73, 0.13);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-.route-testimonials .site-header .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 0;
-  right: 0;
-  height: 13px;
-}
-.route-testimonials .site-header .dropdown a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 11px;
-  border-radius: 9px;
-  color: #152d42;
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.route-testimonials .site-header .dropdown a:hover,
-.route-testimonials .site-header .dropdown a:focus-visible {
-  background: #f1f7fb;
-}
-.route-testimonials .site-header .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: #3474a7;
-}
-.route-testimonials .site-header .dropdown a strong,
-.route-testimonials .site-header .dropdown a small {
-  display: block;
-}
-.route-testimonials .site-header .dropdown a strong {
-  font-size: 12px;
-  font-weight: 800;
-}
-.route-testimonials .site-header .dropdown a small {
-  font-size: 10px;
-  color: #6f8292;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.route-testimonials .mobile-services-list[hidden] {
-  display: none !important;
-}
 .route-testimonials .design-breadcrumb {
   display: flex;
   align-items: center;
@@ -18092,36 +15161,7 @@ img {
   font-weight: 850;
 }
 /* Normalize keyboard navigation across prototypes. */
-.route-testimonials .site-header a:focus-visible,
-.route-testimonials .site-header button:focus-visible {
-  outline: 3px solid #ff9b43;
-  outline-offset: 3px;
-}
-@media (max-width: 1179px) {
-  .route-testimonials .site-header {
-    height: 74px !important;
-  }
-  .route-testimonials .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-testimonials .mobile-panel a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-testimonials .mobile-service-toggle[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
-}
 @media (max-width: 620px) {
-  .route-testimonials .site-header {
-    height: 69px !important;
-  }
   .route-testimonials
     .trade-teaser-visual
     > div:not(.teaser-header):not(.teaser-footer) {
@@ -18136,11 +15176,6 @@ img {
     overflow-wrap: anywhere;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .route-testimonials .site-header .dropdown {
-    transition: none !important;
-  }
-}
 
 /* SOURCE navigation-v3.css */
 /* Iteration 02 — one header system, persistent quote CTA, resilient mobile navigation.
@@ -18152,65 +15187,14 @@ img {
 .route-testimonials {
   scroll-padding-top: calc(var(--header-height) + 18px);
 }
-.route-testimonials .site-header {
-  height: var(--header-height) !important;
-  transform: translateY(0) !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200 !important;
-  transition:
-    background 0.22s,
-    box-shadow 0.22s !important;
-}
-.route-testimonials .site-header.scrolled {
-  box-shadow: 0 10px 30px rgba(12, 39, 63, 0.12) !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-}
-.route-testimonials .site-header .dropdown {
-  width: 355px;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 25px 60px rgba(10, 41, 67, 0.18);
-}
-.route-testimonials .site-header .dropdown a {
-  align-items: center;
-}
-.route-testimonials .site-header .dropdown a strong {
-  font-size: 12.4px;
-}
-.route-testimonials .site-header .dropdown a small {
-  font-size: 10.6px;
-  line-height: 1.5;
-}
 @media (max-width: 1239px) {
   .route-testimonials {
     --header-height: 73px;
-  }
-  .route-testimonials .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-testimonials .mobile-panel a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
   }
 }
 @media (max-width: 620px) {
   .route-testimonials {
     --header-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-testimonials .site-header,
-  .route-testimonials .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -18222,29 +15206,6 @@ img {
 }
 .route-testimonials {
   scroll-padding-top: calc(var(--header-height) + 22px);
-}
-.route-testimonials .site-header,
-.route-testimonials .site-header.scrolled {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: var(--header-height) !important;
-  transform: none !important;
-  translate: none !important;
-  margin: 0 !important;
-  padding: var(--nav-safe-top) 0 0 !important;
-  box-sizing: border-box !important;
-  z-index: 200 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(31, 77, 110, 0.12) !important;
-  box-shadow: 0 4px 16px rgba(16, 45, 70, 0.035) !important;
-  transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease !important;
-}
-.route-testimonials .site-header.scrolled {
-  box-shadow: 0 8px 26px rgba(17, 47, 71, 0.11) !important;
 }
 @media (min-width: 1240px) {
   .route-testimonials {
@@ -18266,19 +15227,6 @@ img {
    selector, all eight supporting services, and the full trade-directory link. */
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-testimonials .trades-v4 .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-testimonials .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-testimonials .trades-v4 .trade-directory-control button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
 .route-testimonials .page-about .tools-panel > p:not(.tool-legal) {
@@ -18426,24 +15374,6 @@ img {
 }
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-testimonials .site-header,
-.route-testimonials .site-header.scrolled {
-  transform: translateY(0) !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease,
-    background 0.22s ease !important;
-  will-change: transform;
-}
-.route-testimonials .site-header[data-nav-hidden="true"],
-.route-testimonials .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-testimonials .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 /* Real measuring tools and marked-up plans replace the monochrome 3D block. */
 /* A visually meaningful, content-backed first view of what estimating involves. */
@@ -18477,24 +15407,10 @@ img {
 /* Authentic software-identification marks, not drawings of what each app does. */
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-testimonials .trades-v4 .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-testimonials .trades-v4 .scope-table .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
 @media (max-width: 700px) {
   .route-testimonials .home .process-step:not(:last-child)::after {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-testimonials .site-header {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
@@ -18603,23 +15519,6 @@ img {
   transform: translateY(-2px);
 }
 /* SHARED HEADER */
-.route-trades .site-header {
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 82px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(25, 63, 96, 0.1);
-  backdrop-filter: saturate(180%) blur(14px);
-  transition:
-    transform 0.28s var(--ease),
-    box-shadow 0.2s;
-}
-.route-trades .site-header.scrolled {
-  box-shadow: 0 11px 30px rgba(16, 44, 73, 0.07);
-}
 .route-trades .dropdown {
   position: absolute;
   left: -22px;
@@ -18764,9 +15663,6 @@ img {
   transition-delay: 150ms;
 }
 @media (max-width: 870px) {
-  .route-trades .site-header {
-    height: 73px;
-  }
   .route-trades .section {
     padding: 79px 0;
   }
@@ -18775,9 +15671,6 @@ img {
   }
 }
 @media (max-width: 620px) {
-  .route-trades .site-header {
-    height: 69px;
-  }
   .route-trades .section {
     padding: 66px 0;
   }
@@ -18814,9 +15707,6 @@ img {
   .route-trades .motion-ready [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-  .route-trades .site-header {
-    transition: none;
   }
 }
 
@@ -18882,84 +15772,7 @@ img {
   --nav-v2-orange: #ff9c46;
   --nav-v2-line: #dce6ee;
 }
-.route-trades .site-header {
-  z-index: 100 !important;
-}
-.route-trades .site-header .dropdown {
-  top: calc(100% + 8px);
-  left: -25px;
-  z-index: 120;
-  white-space: normal;
-}
 /* Necessary for the original Work Samples stylesheet, which used a different header. */
-.route-trades .site-header .nav-link.active,
-.route-trades .site-header .nav-link[aria-current="page"] {
-  color: #1c507f;
-}
-.route-trades .site-header .dropdown {
-  position: absolute;
-  width: 342px;
-  padding: 12px;
-  border: 1px solid #e1e9ef;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 24px 70px rgba(16, 44, 73, 0.13);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s,
-    visibility 0.2s;
-}
-.route-trades .site-header .dropdown::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 0;
-  right: 0;
-  height: 13px;
-}
-.route-trades .site-header .dropdown a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 11px;
-  border-radius: 9px;
-  color: #152d42;
-  text-decoration: none;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.route-trades .site-header .dropdown a:hover,
-.route-trades .site-header .dropdown a:focus-visible {
-  background: #f1f7fb;
-}
-.route-trades .site-header .dropdown a svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  margin-top: 1px;
-  color: #3474a7;
-}
-.route-trades .site-header .dropdown a strong,
-.route-trades .site-header .dropdown a small {
-  display: block;
-}
-.route-trades .site-header .dropdown a strong {
-  font-size: 12px;
-  font-weight: 800;
-}
-.route-trades .site-header .dropdown a small {
-  font-size: 10px;
-  color: #6f8292;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.route-trades .mobile-services-list[hidden] {
-  display: none !important;
-}
 .route-trades .design-breadcrumb span[aria-current] {
   color: #204b6b;
 }
@@ -18983,47 +15796,13 @@ img {
   font-weight: 850;
 }
 /* Normalize keyboard navigation across prototypes. */
-.route-trades .site-header a:focus-visible,
-.route-trades .site-header button:focus-visible {
-  outline: 3px solid #ff9b43;
-  outline-offset: 3px;
-}
-@media (max-width: 1179px) {
-  .route-trades .site-header {
-    height: 74px !important;
-  }
-  .route-trades .mobile-panel a:not(.button) {
-    display: block;
-    padding: 17px 2px;
-    border-bottom: 1px solid #e8eef3;
-    color: #16354d;
-    font-size: 15px;
-    font-weight: 760;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .route-trades .mobile-panel a:not(.button):hover {
-    color: #155f91;
-  }
-  .route-trades .mobile-service-toggle[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
-}
 @media (max-width: 620px) {
-  .route-trades .site-header {
-    height: 69px !important;
-  }
   .route-trades
     .trade-teaser-visual
     > div:not(.teaser-header):not(.teaser-footer) {
     grid-template-columns: 22px minmax(0, 1fr);
     gap: 8px 10px;
     padding: 14px 2px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-trades .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -19069,65 +15848,14 @@ img {
 .route-trades {
   scroll-padding-top: calc(var(--header-height) + 18px);
 }
-.route-trades .site-header {
-  height: var(--header-height) !important;
-  transform: translateY(0) !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 200 !important;
-  transition:
-    background 0.22s,
-    box-shadow 0.22s !important;
-}
-.route-trades .site-header.scrolled {
-  box-shadow: 0 10px 30px rgba(12, 39, 63, 0.12) !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-}
-.route-trades .site-header .dropdown {
-  width: 355px;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 25px 60px rgba(10, 41, 67, 0.18);
-}
-.route-trades .site-header .dropdown a {
-  align-items: center;
-}
-.route-trades .site-header .dropdown a strong {
-  font-size: 12.4px;
-}
-.route-trades .site-header .dropdown a small {
-  font-size: 10.6px;
-  line-height: 1.5;
-}
 @media (max-width: 1239px) {
   .route-trades {
     --header-height: 73px;
-  }
-  .route-trades .mobile-panel a:not(.button) {
-    display: block !important;
-    font-size: 14.5px;
-    font-weight: 750;
-    color: #1c3a51;
-    padding: 15px 3px;
-    border-bottom: 1px solid #e7eef4;
-    line-height: 1.3;
-  }
-  .route-trades .mobile-panel a[aria-current="page"] {
-    color: #116396;
-    font-weight: 850;
   }
 }
 @media (max-width: 620px) {
   .route-trades {
     --header-height: 68px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-trades .site-header,
-  .route-trades .site-header .dropdown {
-    transition: none !important;
   }
 }
 
@@ -19139,29 +15867,6 @@ img {
 }
 .route-trades {
   scroll-padding-top: calc(var(--header-height) + 22px);
-}
-.route-trades .site-header,
-.route-trades .site-header.scrolled {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: var(--header-height) !important;
-  transform: none !important;
-  translate: none !important;
-  margin: 0 !important;
-  padding: var(--nav-safe-top) 0 0 !important;
-  box-sizing: border-box !important;
-  z-index: 200 !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(31, 77, 110, 0.12) !important;
-  box-shadow: 0 4px 16px rgba(16, 45, 70, 0.035) !important;
-  transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease !important;
-}
-.route-trades .site-header.scrolled {
-  box-shadow: 0 8px 26px rgba(17, 47, 71, 0.11) !important;
 }
 @media (min-width: 1240px) {
   .route-trades {
@@ -19183,19 +15888,6 @@ img {
    selector, all eight supporting services, and the full trade-directory link. */
 
 /* Trades: visual system selection precedes the full searchable directory. */
-.route-trades .trades-v4 .trade-system-card[aria-pressed="true"] {
-  border-color: #e68d47;
-  box-shadow:
-    inset 0 0 0 1px #e68d47,
-    0 13px 30px rgba(29, 67, 94, 0.09);
-  background: #fff9f3;
-}
-.route-trades .trades-v4 .scope-row[hidden] {
-  display: none !important;
-}
-.route-trades .trades-v4 .trade-directory-control button[hidden] {
-  display: none !important;
-}
 
 /* About: editorial first-person explanation and functional tool icons, not fake logos. */
 .route-trades .page-about .tools-panel > p:not(.tool-legal) {
@@ -19228,24 +15920,6 @@ img {
 }
 /* Restore the approved scroll behavior. All older is-hidden class toggles are
    normalized by the new data-nav-hidden attribute and final cascade. */
-.route-trades .site-header,
-.route-trades .site-header.scrolled {
-  transform: translateY(0) !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease,
-    background 0.22s ease !important;
-  will-change: transform;
-}
-.route-trades .site-header[data-nav-hidden="true"],
-.route-trades .site-header.is-hidden[data-nav-hidden="true"] {
-  transform: translateY(calc(-1 * var(--header-height) - 3px)) !important;
-  pointer-events: none !important;
-}
-.route-trades .site-header[data-nav-hidden="false"] {
-  transform: translateY(0) !important;
-  pointer-events: auto !important;
-}
 /* Drafting paper texture — faint enough for a genuine reading surface. */
 /* Real measuring tools and marked-up plans replace the monochrome 3D block. */
 /* A visually meaningful, content-backed first view of what estimating involves. */
@@ -19279,24 +15953,10 @@ img {
 /* Authentic software-identification marks, not drawings of what each app does. */
 /* Trades: technical building cutaway on white paper, useful system selector, and
    20 composed specimen cards. The cards are anchors to future routes only. */
-.route-trades .trades-v4 .trade-system-card[aria-pressed="true"] {
-  background: #fff7e9 !important;
-  border-color: #dd9a4e !important;
-  box-shadow: inset 0 0 0 1px #dd9a4e !important;
-}
-.route-trades .trades-v4 .scope-table .trade-specimen[hidden] {
-  display: none !important;
-}
 /* Blueprint corners and drawing discipline on the editorial supporting pages. */
 @media (max-width: 700px) {
   .route-trades .home .process-step:not(:last-child)::after {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-trades .site-header {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
@@ -20032,12 +16692,6 @@ body {
    Self-contained visual language for the project portfolio.
    React-controlled layered imagery, clipped editorial panel and value reveal.
    ============================================================================ */
-.route-projects .portfolio-v4 a:focus-visible,
-.route-projects .portfolio-v4 button:focus-visible,
-.route-projects .portfolio-v4 [tabindex]:focus-visible {
-  outline: 3px solid #f9a451;
-  outline-offset: 4px;
-}
 @keyframes pv4ImageWipe {
   from {
     clip-path: inset(0 100% 0 0);
@@ -20079,10 +16733,6 @@ body {
    Append to the existing single src/app/globals.css; no page CSS dependencies.
    Motion is limited to opacity/transform and has a reduced-motion fallback.
    -------------------------------------------------------------------------- */
-.route-projects .portfolio-v5 :is(a, button, [tabindex]):focus-visible {
-  outline: 3px solid #f4a65e;
-  outline-offset: 4px;
-}
 @keyframes pv5TextAppear {
   from {
     opacity: 0;
@@ -20105,10 +16755,6 @@ body {
 }
 
 /* Trades V5 */
-.route-trades .trades-v5 :is(a, button, input):focus-visible {
-  outline: 3px solid #eea15b;
-  outline-offset: 3px;
-}
 @keyframes tv5FadeIn {
   from {
     opacity: 0;
@@ -20122,9 +16768,6 @@ body {
 
 /* Small, local Work Samples navigation improvements. The workbook viewer and
    legacy sample controller are intentionally unchanged. */
-.route-samples :is(#sampleBrowser, #sampleList, #sampleViewer, #sampleSearch) {
-  scroll-margin-top: 115px;
-}
 
 /* ===== V6 | Projects, Trades and Work Samples: focused responsive presentation ===== */
 :root {
@@ -20765,9 +17408,7 @@ body {
 }
 
 /* V6.1 trades refinement */
-.route-trades .tv6-kicker,
-.route-trades-detail .tvd-kicker,
-.route-trades-detail .tvd-panel-kicker {
+.route-trades .tv6-kicker {
   display: inline-flex;
   align-items: center;
   gap: 11px;
@@ -20777,9 +17418,7 @@ body {
   color: #1f5070;
   text-transform: uppercase;
 }
-.route-trades .tv6-kicker::before,
-.route-trades-detail .tvd-kicker::before,
-.route-trades-detail .tvd-panel-kicker::before {
+.route-trades .tv6-kicker::before {
   content: "";
   width: 34px;
   height: 3px;
@@ -20802,163 +17441,6 @@ body {
   object-position: center;
 }
 
-.route-trades-detail .tvd-page {
-  background: #fff;
-}
-.route-trades-detail .tvd-hero {
-  padding: 26px 0 18px;
-  border-bottom: 1px solid #d9e7ee;
-  background: #fbfdfe;
-}
-.route-trades-detail .tvd-wrap {
-  width: min(1180px, calc(100vw - 48px));
-  margin: 0 auto;
-}
-.route-trades-detail .tvd-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 800;
-  color: #1f5577;
-}
-.route-trades-detail .tvd-grid {
-  display: grid;
-  grid-template-columns: minmax(280px, 0.88fr) minmax(0, 1.12fr);
-  gap: 28px;
-  align-items: center;
-  margin-top: 16px;
-}
-.route-trades-detail .tvd-copy h1 {
-  font-size: clamp(42px, 5vw, 66px);
-  line-height: 1.02;
-  letter-spacing: -0.034em;
-  color: #14354e;
-  font-weight: 850;
-  margin: 14px 0 14px;
-}
-.route-trades-detail .tvd-copy p {
-  max-width: 560px;
-  font-size: 15px;
-  line-height: 1.75;
-  color: #627f90;
-  margin: 0;
-}
-.route-trades-detail .tvd-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
-}
-.route-trades-detail .tvd-primary,
-.route-trades-detail .tvd-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 47px;
-  padding: 0 18px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 850;
-  text-decoration: none;
-}
-.route-trades-detail .tvd-primary {
-  background: #173e5b;
-  color: #fff;
-}
-.route-trades-detail .tvd-secondary {
-  border: 1px solid #d3e2ea;
-  color: #1e5679;
-  background: #fff;
-}
-.route-trades-detail .tvd-art {
-  min-height: 360px;
-  padding: 18px;
-  border: 1px solid #d8e6ee;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #f6fbfd, #edf5f8);
-}
-.route-trades-detail .tvd-art .tv6-material-drawing {
-  width: 100%;
-  height: 100%;
-  min-height: 320px;
-}
-.route-trades-detail .tvd-content {
-  padding: 28px 0 56px;
-}
-.route-trades-detail .tvd-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.78fr);
-  gap: 18px;
-}
-.route-trades-detail .tvd-panel {
-  padding: 24px 24px 22px;
-  border-radius: 14px;
-  background: #173e5b;
-  color: #fff;
-}
-.route-trades-detail .tvd-panel--light {
-  background: #f5fafc;
-  border: 1px solid #d7e5ed;
-  color: #173d58;
-}
-.route-trades-detail .tvd-panel h2 {
-  font-size: 28px;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  margin: 12px 0 18px;
-  font-weight: 850;
-}
-.route-trades-detail .tvd-list {
-  display: grid;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.route-trades-detail .tvd-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 14px;
-  line-height: 1.6;
-  color: inherit;
-}
-.route-trades-detail .tvd-list svg {
-  flex: none;
-  margin-top: 2px;
-  color: #f0a45b;
-}
-.route-trades-detail .tvd-related {
-  display: grid;
-  gap: 12px;
-}
-.route-trades-detail .tvd-related-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 15px;
-  border-radius: 10px;
-  background: #fff;
-  border: 1px solid #d9e5ec;
-  text-decoration: none;
-  color: #173f59;
-}
-.route-trades-detail .tvd-related-item strong {
-  font-size: 15px;
-  font-weight: 850;
-}
-.route-trades-detail .tvd-related-item small {
-  font-size: 12px;
-  line-height: 1.55;
-  color: #6c8594;
-}
-.route-trades-detail .tvd-related-item:hover {
-  border-color: #a2c2d2;
-  box-shadow: 0 10px 18px rgba(19, 55, 79, 0.06);
-}
-
 @media (max-width: 980px) {
   .route-trades .tv6-hero-layout {
     grid-template-columns: 1fr;
@@ -20971,16 +17453,6 @@ body {
     height: 300px;
     margin: 8px 0 18px;
   }
-  .route-trades-detail .tvd-wrap {
-    width: min(1180px, calc(100vw - 34px));
-  }
-  .route-trades-detail .tvd-grid,
-  .route-trades-detail .tvd-columns {
-    grid-template-columns: 1fr;
-  }
-  .route-trades-detail .tvd-art {
-    min-height: 300px;
-  }
 }
 @media (max-width: 640px) {
   .route-trades .tv6-hero-copy {
@@ -20989,48 +17461,6 @@ body {
   .route-trades .tv6-hero-art--blueprint {
     height: 220px;
     padding: 8px;
-  }
-  .route-trades-detail .tvd-hero {
-    padding-top: 20px;
-  }
-  .route-trades-detail .tvd-wrap {
-    width: min(1180px, calc(100vw - 28px));
-  }
-  .route-trades-detail .tvd-copy h1 {
-    font-size: clamp(34px, 11vw, 44px);
-    margin: 12px 0 10px;
-  }
-  .route-trades-detail .tvd-copy p {
-    font-size: 13px;
-    line-height: 1.6;
-  }
-  .route-trades-detail .tvd-actions {
-    gap: 10px;
-    margin-top: 18px;
-  }
-  .route-trades-detail .tvd-primary,
-  .route-trades-detail .tvd-secondary {
-    min-height: 42px;
-    padding: 0 14px;
-    font-size: 12px;
-  }
-  .route-trades-detail .tvd-art {
-    min-height: 220px;
-    padding: 12px;
-    border-radius: 10px;
-  }
-  .route-trades-detail .tvd-art .tv6-material-drawing {
-    min-height: 196px;
-  }
-  .route-trades-detail .tvd-panel {
-    padding: 18px 16px;
-  }
-  .route-trades-detail .tvd-panel h2 {
-    font-size: 22px;
-    margin: 10px 0 14px;
-  }
-  .route-trades-detail .tvd-list li {
-    font-size: 13px;
   }
 }
 
