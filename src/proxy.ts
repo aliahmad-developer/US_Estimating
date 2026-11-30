@@ -2,53 +2,39 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { isIndexablePage, SITE_URL } from "./lib/seo-policy";
 
-/**
- * Host normalization and search-index boundary only.
- * Never use Proxy as the sole authorization check for private data.
- */
-export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  // nextUrl can reflect the internal server address behind a reverse proxy.
-  // The HTTP Host header is the public request host and is safe here because
-  // it is compared only against the two exact hosts we recognize.
-  const hostname = (request.headers.get("host") ?? request.nextUrl.hostname)
-    .trim()
-    .toLowerCase()
-    .replace(/:\d+$/, "");
-  const isLoopbackHost =
-    hostname === "localhost" ||
-    hostname === "127.0.0.1" ||
-    hostname === "0.0.0.0" ||
-    hostname === "[::1]";
+const canonicalHost = new URL(SITE_URL).hostname;
 
-  // Canonicalize www; preserve path and query string.
-  if (
-    (request.method === "GET" || request.method === "HEAD") &&
-    hostname === "www.usestimating.com"
-  ) {
-    const target = new URL(request.url);
-    target.protocol = "https:";
-    target.hostname = new URL(SITE_URL).hostname;
-    target.port = "";
+/** Page-level canonicalization and indexing only. API authentication lives in handlers. */
+export function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  const host = (request.headers.get("host") ?? "").trim().toLowerCase();
+  const hostname = host.replace(/:\d+$/, "");
+  const production = process.env.NODE_ENV === "production";
+
+  // Use a fixed, trusted origin, never a request-supplied redirect destination.
+  if (production && hostname === `www.${canonicalHost}` &&
+      (request.method === "GET" || request.method === "HEAD")) {
+    const target = new URL(SITE_URL);
+    target.pathname = pathname;
+    target.search = search;
     return NextResponse.redirect(target, 308);
   }
 
   const response = NextResponse.next();
+  const publicRelease = production &&
+    process.env.SITE_INDEXING_ENABLED === "true" &&
+    hostname === canonicalHost;
 
-  // Only approved pages on the production canonical hostname are indexable.
-  // Keep held-back pages crawlable to expose X-Robots-Tag to search engines.
-  if (
-    !isIndexablePage(pathname) ||
-    (!isLoopbackHost &&
-      (process.env.NODE_ENV !== "production" ||
-        hostname !== new URL(SITE_URL).hostname))
-  ) {
+  // next start also uses NODE_ENV=production on localhost/preview. Never use
+  // NODE_ENV alone as permission to index. Route-level opt-outs remain intact.
+  if (!publicRelease || !isIndexablePage(pathname)) {
     response.headers.set("X-Robots-Tag", "noindex, follow");
   }
-
   return response;
 }
 
+// Keep uploads, signed webhooks, worker calls, framework assets and public
+// file resources outside this page-only proxy. Match segment boundaries too.
 export const config = {
-  matcher: ["/((?!api/|_next/|.*\\..*).*)"],
+  matcher: ["/((?!api(?:/|$)|_next(?:/|$)|.*\\..*).*)"],
 };

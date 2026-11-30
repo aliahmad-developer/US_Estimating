@@ -17,7 +17,21 @@
   box-shadow: 0 25px 70px rgb(0 15 30 / 25%);
 }
 .dialog::backdrop { background: rgb(7 29 46 / 60%); }
-.card { position: relative; isolation: isolate; border-radius: inherit; }
+/* Both submission outcomes use this shared, content-safe frame. */
+.card, .frame {
+  position: relative;
+  isolation: isolate;
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 352px;
+}
+.card > .message, .frame > .message {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 /* Responsive countdown follows the actual rounded card perimeter. */
 @property --inquiry-success-arc {
   syntax: "<angle>";
@@ -47,39 +61,18 @@
 .art {
   display: grid;
   place-items: center;
-  min-height: 162px;
+  box-sizing: border-box;
+  min-height: 174px;
   padding: 9px 26px 0;
   border-radius: 16px 16px 0 0;
   background: linear-gradient(160deg, #f0f7fa, #e4f1f6);
 }
 .artwork { display: block; width: min(278px, 100%); height: auto; }
-.message { padding: 19px 26px 18px; text-align: center; }
+.message { padding: 19px 18px 25px; text-align: center; }
 .message .title { margin: 0 0 7px; color: #173f59; font-size: clamp(23px, 4.3vw, 28px); font-weight: 800; line-height: 1.2; letter-spacing: -.025em; }
 .title:focus { outline: none; }
-.message p { max-width: 32ch; margin: 0 auto; color: #476277; font-size: 14px; line-height: 1.55; }
-.reference { margin-top: 5px; }
-.clipboardFallback { position: absolute; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; font-size: 16px; }
-.copy {
-  display: inline-flex;
-  box-sizing: border-box;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: #285779;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: background-color 150ms ease, scale var(--ui-press-duration) var(--ui-feedback-ease);
-}
-.copy svg { flex: none; }
-.copy:hover { background: #edf4f8; }
-.copy:focus-visible { outline: 2px solid #356789; outline-offset: 2px; }
+.message p { width: 100%; max-width: none; margin: 0 auto; color: #476277; font-size: 14px; line-height: 1.55; }
+.email { display: block; margin-top: 5px; color: #173f59; font-weight: 650; overflow-wrap: anywhere; user-select: text; }
 @media (prefers-reduced-motion: no-preference) {
   .dialog[open] { animation: success-enter 340ms cubic-bezier(.16, 1, .3, 1) both; }
   .dialog[open]::backdrop { animation: success-backdrop 200ms ease-out both; }
@@ -98,11 +91,11 @@
 @keyframes success-ring { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 540px) {
   .dialog { border-radius: 15px; }
-  .art { min-height: 145px; padding: 6px 24px 0; border-radius: 15px 15px 0 0; }
+  .card, .frame { min-block-size: 330px; }
+  .art { min-height: 149px; padding: 6px 24px 0; border-radius: 15px 15px 0 0; }
   .artwork { max-width: 240px; }
-  .message { padding: 17px 20px 16px; }
+  .message { padding: 17px 16px 23px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card::before { animation: none; }
-  .copy { transition: none; }
 }

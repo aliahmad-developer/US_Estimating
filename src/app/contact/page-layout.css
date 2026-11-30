@@ -906,3 +906,43 @@
   line-height: 1.63 !important;
   text-wrap: pretty;
 }
+
+/* Phase 6: keep the enquiry path in DOM order; desktop side information
+   shares a column, while phones reach the form before office details. */
+.route-contact .contact-main .inner-layout { grid-template-rows: auto 1fr; row-gap: 10px; }
+.route-contact .contact-direct { grid-column: 1; grid-row: 1; min-width: 0; }
+.route-contact .contact-support { grid-column: 1; grid-row: 2; min-width: 0; }
+.route-contact .contact-main .form-panel { grid-column: 2; grid-row: 1 / 3; min-width: 0; }
+.route-contact .field-hint, .route-contact .optional, .route-contact .method-content small { color: #526b7d; }
+.route-contact .field input::placeholder, .route-contact .field textarea::placeholder { color: #596f80; }
+@media (max-width: 870px) {
+  .route-contact .contact-main .inner-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 28px; }
+  .route-contact .contact-main .inner-layout > * { grid-column: auto; grid-row: auto; max-width: none; }
+  .route-contact .contact-direct .eyebrow, .route-contact .contact-direct h2, .route-contact .contact-direct > p { display: none; }
+  .route-contact .contact-direct .contact-methods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .route-contact .contact-method { min-height: 64px; align-items: center; padding: 12px 14px; }
+  .route-contact .contact-direct .method-content strong { font-size: 14px; line-height: 1.45; }
+  .route-contact .contact-support { display: grid; gap: 16px; }
+  .route-contact .contact-support .support-note { margin: 0; font-size: 14px; border-left: 0; padding: 0; overflow-wrap: anywhere; }
+  .route-contact .contact-main { padding-block: 24px 52px; }
+  .route-contact .form-intro { font-size: 15px; line-height: 1.55; }
+  .route-contact .field label { font-size: 14px; }
+  .route-contact .field :is(input, select, textarea) { font-size: 16px; min-height: 48px; }
+  .route-contact .field-hint { font-size: 13px; }
+  .route-contact .form-footer .button { min-height: 48px; }
+}
+@media (max-width: 620px) {
+  .route-contact .contact-direct .contact-methods { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .route-contact .contact-direct .contact-method { border: 0; border-bottom: 1px solid #dce6ee; border-radius: 0; padding: 8px 0; min-height: 48px; background: transparent; }
+  .route-contact .contact-direct .method-icon { width: 36px; height: 36px; }
+  .route-contact .contact-direct .method-content { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .route-contact .contact-direct .method-content small { margin: 0; min-width: 70px; }
+  .route-contact .contact-main .form-panel { padding: 22px 18px 26px; box-shadow: none; }
+  .route-contact .form-panel .form-badge { display: none; }
+  .route-contact .contact-main .field-grid { row-gap: 18px; }
+  .route-contact .inner-hero p { font-size: 15px; }
+}
+@media (min-width: 480px) and (max-width: 620px) {
+  .route-contact .contact-main .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .route-contact .contact-main .field.full { grid-column: 1 / -1; }
+}

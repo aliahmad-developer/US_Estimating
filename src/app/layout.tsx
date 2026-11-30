@@ -4,7 +4,6 @@ import "@/styles/base/breadcrumb-alignment.css";
 import "@/styles/base/directory-hero-refinement.css";
 import "@/styles/base/inner-page-typography.css";
 import "@/styles/base/breadcrumb-typography.css";
-import "@/styles/base/audit-contrast.css";
 import "@/styles/base/site-shell.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";

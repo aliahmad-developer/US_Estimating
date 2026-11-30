@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowRight,
   ArrowUpRight,
   Building2,
   ClipboardList,
@@ -14,6 +13,7 @@ import {
   Shovel,
   Wrench,
   X,
+  Send,
 } from 'lucide-react';
 import { tradeGroups, trades, tradeHref, type TradeGroupId } from '@/features/trades/data/trades';
 import { getTradeScopeSummary } from '@/features/trades/data/trade-scope-summary';
@@ -256,7 +256,7 @@ export default function TradesContent() {
               <strong>Estimating more than one trade?</strong>
               <p>Share your drawings and scope so we can review the takeoff requirements together.</p>
             </div>
-            <Link href="/request-quote" data-ui-press="button">Request a quote <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link href="/request-quote" data-ui-press="button">Request a quote <Send size={17} aria-hidden="true" strokeWidth={1.8} /></Link>
           </div>
         </div>
       </section>

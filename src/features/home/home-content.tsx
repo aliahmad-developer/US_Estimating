@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Technical diagrams remain SVG to preserve sharp detail with a smaller payload. */
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Send } from "lucide-react";
 import ProcessTimeline from "@/features/home/components/process-timeline";
 import HomeServiceGrid from "@/features/home/components/service-grid";
 import HomeSamplesGallery from "@/features/home/components/samples-gallery";
@@ -33,7 +33,7 @@ export default function HomeContent() {
                   prefetch={false}
                 >
                   {"Start with a quote "}
-                  <ArrowRight className="arrow-ico" size={18} strokeWidth={1.8} aria-hidden="true" />
+                  <Send className="arrow-ico" size={18} strokeWidth={1.8} aria-hidden="true" />
                 </Link>
                 <Link
                   className={"hero-text-link"}
@@ -549,7 +549,7 @@ export default function HomeContent() {
                 prefetch={false}
               >
                 {"Send Project Details\n              "}
-                <ArrowRight className="arrow-ico" size={18} strokeWidth={1.8} aria-hidden="true" />
+                <Send className="arrow-ico" size={18} strokeWidth={1.8} aria-hidden="true" />
               </Link>
             </div>
           </div>

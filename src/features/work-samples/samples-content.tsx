@@ -1,6 +1,7 @@
 /* Generated JSX from the accepted HTML design snapshot.
    Semantic content and illustrations are preserved; forms and navigation are React components. */
 import Link from "next/link";
+import { Send } from "lucide-react";
 export default function SamplesContent() {
   return (
     <>
@@ -182,7 +183,7 @@ export default function SamplesContent() {
               prefetch={false}
             >
               {"Request a Quote "}
-              <span aria-hidden={"true"}></span>
+              <Send size={18} strokeWidth={1.8} aria-hidden="true" className="inline-block shrink-0 align-middle" />
             </Link>
           </div>
         </section>

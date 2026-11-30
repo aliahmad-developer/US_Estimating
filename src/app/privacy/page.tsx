@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
 const handling = [
   { number: "01", label: "Received", detail: "You send an inquiry and any project documents.", Icon: FileText },
   { number: "02", label: "Reviewed", detail: "We use the information to respond to your request.", Icon: FileCheck2 },
-  { number: "03", label: "Deleted", detail: "We remove submitted data from active systems within seven days of receipt.", Icon: Trash2 },
+  { number: "03", label: "Deleted", detail: "Uploaded files are removed from website storage within seven days.", Icon: Trash2 },
 ] as const;
 
 const policy = [
@@ -45,13 +45,14 @@ const policy = [
     paragraphs: [
       "We use submissions only to consider your request, communicate with you, prepare a proposal, and maintain website security and operation. We aim to respond promptly and handle project materials with care.",
       "Authorized staff and necessary service providers may process these details. These can include Supabase for application data and Resend for inquiry emails. We do not publish your project documents, use them as work samples, or sell your information.",
+      "For quote requests, copies of submitted project documents and links are emailed to our team and the email address you provide. Please ensure your email address is correct and only submit materials you are authorized to share.",
     ],
   },
   {
     number: "03",
     title: "Retention and security",
     paragraphs: [
-      "Submitted inquiries and project files are deleted from our active systems within seven days of receiving them, unless we must retain particular information under applicable law.",
+      "Uploaded project files are scheduled for deletion from website storage seven days after receipt. Inquiry records and copies of documents sent by email may remain as needed to respond to your request or meet legal obligations. Email copies are not removed automatically when website files expire.",
       "Provider backups, delivery records, and security logs may follow separate technical retention cycles. We use reasonable measures to restrict access and protect submissions, but no online transmission or storage system can guarantee absolute security.",
     ],
   },
@@ -81,7 +82,7 @@ export default function PrivacyPage() {
                 <p className="privacy-kicker"><ShieldCheck size={15} aria-hidden="true"/> PRIVACY POLICY · HANDLING YOUR INFORMATION</p>
                 <h1 id="privacy-title">Built on plans.<br /><span>Grounded in trust.</span></h1>
                 <p className="privacy-intro">Your drawings and project details deserve the same precision and care as the estimates we prepare. Here is how we handle what you share with us.</p>
-                <p className="privacy-date">Effective <time dateTime="2026-11-25">November 25, 2026</time> <span aria-hidden="true">·</span> US Estimating</p>
+                <p className="privacy-date">Effective <time dateTime="2026-11-30">November 30, 2026</time> <span aria-hidden="true">·</span> US Estimating</p>
               </div>
               <div className="privacy-drawing" aria-hidden="true">
                 <svg viewBox="0 0 360 240" fill="none" role="presentation">

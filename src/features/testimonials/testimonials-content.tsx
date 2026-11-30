@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Send } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 
@@ -98,6 +98,15 @@ const accounts: readonly ClientAccount[] = [
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
+// Editorial ornament only: the accounts below are paraphrases, not quotations.
+function ReviewMark() {
+  return (
+    <svg className="utr-review-mark" viewBox="0 0 64 48" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M27 0v8C15 12 11 18 11 24h13v24H0V25C0 12 10 3 27 0ZM64 0v8C52 12 48 18 48 24h13v24H37V25C37 12 47 3 64 0Z" />
+    </svg>
+  );
+}
+
 function ArrowIcon({ direction = "right" }: { direction?: "left" | "right" }) {
   const Icon = direction === "left" ? ArrowLeft : ArrowRight;
   return <Icon size={23} strokeWidth={1.8} aria-hidden="true" />;
@@ -119,6 +128,7 @@ export default function TestimonialsContent() {
   }, [index]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === "ArrowRight") {
       event.preventDefault();
       move(1);
@@ -135,7 +145,7 @@ export default function TestimonialsContent() {
   }
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
     if ((event.target as HTMLElement).closest("a, button, summary")) return;
 
     gesture.current = {
@@ -204,7 +214,7 @@ export default function TestimonialsContent() {
           <div className="utr-section-heading">
             <div>
               <h2 id="utr-feature-title">From the client&apos;s side of the desk.</h2>
-              <p>One account at a time, with the details that mattered to each team.</p>
+              <p>Summarized client feedback, one account at a time, with the details that mattered to each team.</p>
             </div>
           </div>
 
@@ -230,25 +240,34 @@ export default function TestimonialsContent() {
                 <span className="utr-number-trace"><i /></span>
                 <span className="utr-number-topic">{current.topic}</span>
               </div>
-              <article
-                key={index}
-                className={`utr-feature-account utr-enter-${direction}`}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`Review ${index + 1} of ${accounts.length}`}
-              >
-                <div className="utr-account-type">
-                  <span>Review summary</span>
-                  <span>{current.topic}</span>
-                </div>
-                <p className="utr-account-summary">{current.summary}</p>
-                <div className="utr-account-footer">
-                  <div className="utr-person">
-                    <strong>{current.name}</strong>
-                    <span>{current.affiliation}</span>
-                  </div>
-                </div>
-              </article>
+              {/* All slides share one grid cell. Inactive slides reserve the longest
+                  account's natural height, without appearing or entering the a11y tree. */}
+              {accounts.map((account, accountIndex) => {
+                const active = accountIndex === index;
+                return (
+                  <article
+                    key={account.name}
+                    className={`utr-feature-account${active ? ` utr-enter-${direction}` : ""}`}
+                    data-active={active}
+                    aria-hidden={!active}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`Review ${accountIndex + 1} of ${accounts.length}`}
+                  >
+                    <div className="utr-review-body">
+                      <ReviewMark />
+                      <span className="utr-sr-only">{account.topic}</span>
+                      <p className="utr-account-summary">{account.summary}</p>
+                    </div>
+                    <div className="utr-account-footer">
+                      <div className="utr-person">
+                        <strong>{account.name}</strong>
+                        <span>{account.affiliation}</span>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
 
             <div className="utr-carousel-footer">
@@ -257,7 +276,7 @@ export default function TestimonialsContent() {
                   <strong>{pad(index + 1)}</strong> <span>/ {pad(accounts.length)}</span>
                 </span>
                 <span className="utr-progress-track" aria-hidden="true">
-                  <span style={{ width: `${((index + 1) / accounts.length) * 100}%` }} />
+                  <span style={{ transform: `scaleX(${(index + 1) / accounts.length})` }} />
                 </span>
                 <span className="utr-sr-only" role="status" aria-live="polite" aria-atomic="true">
                   Review {index + 1} of {accounts.length}: {current.name}
@@ -274,9 +293,6 @@ export default function TestimonialsContent() {
               </div>
             </div>
           </div>
-          <p className="utr-summary-note">
-            Reviews are summarized from client feedback rather than reproduced as verbatim quotations.
-          </p>
         </div>
       </section>
 
@@ -284,13 +300,12 @@ export default function TestimonialsContent() {
         <div className="container utr-container">
           <div className="utr-cta-panel">
             <div className="utr-cta-copy">
-              <span>Let&apos;s discuss the scope</span>
               <h2 id="utr-cta-title">Have drawings ready for your next bid?</h2>
               <p>Send us your project details and documents. We’ll review the scope and prepare a proposal for your approval.</p>
             </div>
             <div className="utr-cta-links">
               <Link href="/request-quote" prefetch={false} className="utr-cta-button" data-ui-press="button">
-                Request a project quote <ArrowIcon />
+                Request a project quote <Send size={23} strokeWidth={1.8} aria-hidden="true" />
               </Link>
               <Link href="/contact" prefetch={false} className="utr-cta-textlink">
                 Ask a general question <ArrowIcon />

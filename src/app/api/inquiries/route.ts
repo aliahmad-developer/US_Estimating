@@ -1,13 +1,17 @@
 import "server-only";
 import { createHmac, randomUUID } from "node:crypto";
 import { isIP } from "node:net";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { createInquiryReference } from "@/features/inquiries/server/inquiry-reference";
+import { readDispatchConfig } from "@/features/inquiries/server/inquiry-email-delivery";
+import { dispatchInquiryEmails } from "@/features/inquiries/server/inquiry-email";
 import { adminDb } from "@/lib/supabase";
 import { contactSchema, quoteSchema, allowedExtensions, FILE_LIMIT, MAX_FILES } from "@/features/inquiries/server/inquiry-validation";
 
 export const runtime = "nodejs";
 const BUCKET = "quote-documents";
 const MAX_BODY = FILE_LIMIT + 128 * 1024;
+const BODY_TIMEOUT_MS = 30_000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const common = ["kind", "fullName", "email", "phone", "website", "consent", "submissionKey"];
 const nullIfEmpty = (value: string) => value || null;
@@ -31,6 +35,23 @@ function safeErrorCode(error: unknown) {
     ? code : "UNKNOWN";
 }
 function success(reference: string) {
+  // Local-only wake-up: the hosted database cannot reach localhost. Production
+  // continues to use the signed database wake-up and conditional recovery job.
+  // Only schedule after an insert (or idempotent lookup) has confirmed persistence.
+  if (process.env.NODE_ENV === "development" &&
+      process.env.INQUIRY_EMAIL_LOCAL_AUTO_DISPATCH === "true" &&
+      process.env.INQUIRY_EMAIL_DISPATCH_ENABLED === "true") {
+    const config = readDispatchConfig(process.env);
+    if (!config) console.error("Local inquiry email dispatch not configured");
+    else {
+      try {
+        after(async () => {
+          try { await dispatchInquiryEmails(config); }
+          catch { console.error("Local inquiry email dispatch failed; inspect outbox"); }
+        });
+      } catch { console.error("Local inquiry email dispatch could not be scheduled"); }
+    }
+  }
   return reply(200, { ok: true, reference, message: "Thank you. Your enquiry has been received." });
 }
 
@@ -60,18 +81,26 @@ async function readForm(request: Request) {
   if (!reader) throw new RequestError(400, "Missing form data.");
   const chunks: Uint8Array[] = [];
   let total = 0;
+  let expired = false;
+  // Bound the application-level read. The public ingress must also enforce
+  // upload limits and timeouts before buffering or forwarding requests.
+  const timer = setTimeout(() => {
+    expired = true;
+    void reader.cancel().catch(() => undefined);
+  }, BODY_TIMEOUT_MS);
   try {
     for (;;) {
       const { value, done } = await reader.read();
+      if (expired) throw new RequestError(408, "Upload timed out. Please try again.");
       if (done) break;
       total += value.byteLength;
       if (total > MAX_BODY) {
-        await reader.cancel().catch(() => undefined);
+        void reader.cancel().catch(() => undefined);
         throw new RequestError(413, "Upload exceeds the 4 MB combined limit.");
       }
       chunks.push(value);
     }
-  } finally { reader.releaseLock(); }
+  } finally { clearTimeout(timer); reader.releaseLock(); }
   const bytes = new Uint8Array(total);
   let offset = 0;
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
@@ -125,12 +154,12 @@ export async function POST(request: Request) {
     stage = "database-client";
     const db = adminDb();
     stage = "rate-limit";
-    const { data: allowed, error: limitError } = await db.rpc("consume_inquiry_rate_limit", { p_identifier: ipKey });
-    if (limitError || typeof allowed !== "boolean") {
+    const { data: retryAfter, error: limitError } = await db.rpc("consume_inquiry_rate_limit_with_retry", { p_identifier: ipKey }).abortSignal(AbortSignal.timeout(5000));
+    if (limitError || typeof retryAfter !== "number" || !Number.isInteger(retryAfter) || retryAfter < 0 || retryAfter > 900) {
       console.error("Inquiry rate-limit failed", { diagnosticId, stage, code: safeErrorCode(limitError) });
       return fail(503, "Submission service is temporarily unavailable.", {}, diagnosticId);
     }
-    if (!allowed) return fail(429, "Too many attempts. Please try again later.", { "Retry-After": "900" });
+    if (retryAfter > 0) return fail(429, "Too many attempts. Please try again later.", { "Retry-After": String(retryAfter) });
     stage = "form-validation";
     const form = await readForm(request);
     const kind = textField(form, "kind");
@@ -158,7 +187,6 @@ export async function POST(request: Request) {
     if (previous.data) return success(previous.data.reference);
     // Each upload attempt has its own folder. Concurrent retries cannot overwrite each other.
     const id = randomUUID();
-    const reference = `US-${kind === "contact" ? "C" : "Q"}-${id.toUpperCase()}`;
     const storage = db.storage.from(BUCKET);
     const paths: string[] = [];
     const attachments: { original_name: string; object_path: string; content_type: string; size_bytes: number }[] = [];
@@ -179,30 +207,37 @@ export async function POST(request: Request) {
         attachments.push({ original_name: file.name, object_path: path, content_type: contentType, size_bytes: file.size });
       }
     } catch (error) { await removeAttemptFiles(); throw error; }
-    const base = { id, reference, submission_key: submissionKey, full_name: inquiry.fullName, email: inquiry.email, phone: nullIfEmpty(inquiry.phone) };
-    // Keep each insert separately narrowed; do not cast a contact/quote union.
+    // Public reference is separate from the immutable UUID and storage paths.
+    // Existing UNIQUE constraints are authoritative, even during concurrent inserts.
     stage = `insert:${table}`;
-    const { error: insertError } = inquiry.kind === "contact"
-      ? await db.from("contact_inquiries").insert({
-          ...base, topic: nullIfEmpty(inquiry.topic), message: inquiry.message,
-        })
-      : await db.from("quote_requests").insert({
-          ...base, project_name: inquiry.projectName,
-          scope: nullIfEmpty(inquiry.scope), trades: nullIfEmpty(inquiry.trades),
-          document_link: nullIfEmpty(inquiry.planLink), notes: nullIfEmpty(inquiry.notes), attachments,
-        });
-    if (!insertError) return success(reference);
-    // A failed HTTP response may still represent a committed insert. Never delete
-    // files on an ambiguous outcome; a retry can resolve the existing key.
-    const winner = await lookup();
-    if (!winner.error && winner.data) {
-      if (winner.data.id !== id) await removeAttemptFiles();
-      return success(winner.data.reference);
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const reference = createInquiryReference(kind);
+      const base = { id, reference, submission_key: submissionKey, full_name: inquiry.fullName, email: inquiry.email, phone: nullIfEmpty(inquiry.phone) };
+      const { error: insertError } = inquiry.kind === "contact"
+        ? await db.from("contact_inquiries").insert({
+            ...base, topic: nullIfEmpty(inquiry.topic), message: inquiry.message,
+          })
+        : await db.from("quote_requests").insert({
+            ...base, project_name: inquiry.projectName,
+            scope: nullIfEmpty(inquiry.scope), trades: nullIfEmpty(inquiry.trades),
+            document_link: nullIfEmpty(inquiry.planLink), notes: nullIfEmpty(inquiry.notes), attachments,
+          });
+      if (!insertError) return success(reference);
+      // A failed HTTP response may still represent a committed insert. Resolve
+      // submission idempotency before considering a reference collision retry.
+      const winner = await lookup();
+      if (!winner.error && winner.data) {
+        if (winner.data.id !== id) await removeAttemptFiles();
+        return success(winner.data.reference);
+      }
+      // Retry only an explicit UNIQUE violation with a successful empty lookup.
+      // Keep the same UUID and uploaded files; rejected inserts create no jobs.
+      if (insertError.code === "23505" && !winner.error && attempt < 3) continue;
+      if (/^(22|23)/.test(insertError.code ?? "")) await removeAttemptFiles();
+      else console.error("Inquiry insert outcome unresolved", { id });
+      throw insertError;
     }
-    // Explicit PostgreSQL data/constraint errors mean this insert was rejected.
-    if (/^(22|23)/.test(insertError.code ?? "")) await removeAttemptFiles();
-    else console.error("Inquiry insert outcome unresolved", { id });
-    throw insertError;
+    throw new Error("Reference generation exhausted");
   } catch (error) {
     if (error instanceof RequestError) return fail(error.status, error.message);
     console.error("Inquiry submission failed", { diagnosticId, stage, code: safeErrorCode(error) });

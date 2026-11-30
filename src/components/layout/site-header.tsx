@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { ArrowUpRight, BriefcaseBusiness, Building2, ChevronDown, FileSpreadsheet, Info, Layers3, Mail, Menu, X } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Building2, ChevronDown, FileSpreadsheet, Info, Layers3, Mail, Menu, X, Send } from "lucide-react";
 
 const services = [
   ["Cost Estimating", "/services/construction-cost-estimating", "Budgets & bids"],
@@ -243,7 +243,7 @@ export default function SiteHeader() {
           <Link ref={quoteAction} href="/request-quote" prefetch={false} aria-label="Get a Quote"
             data-ui-press="button" className="global-quote-cta inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#f3a150] px-4 text-[12px] font-extrabold text-[#183149] shadow-[0_8px_22px_rgba(219,126,46,.18)] transition-[transform,background-color] duration-200 hover:-translate-y-[1px] hover:bg-[#ffb46c] sm:px-5">
             <span className="global-quote-label"><span className="global-quote-prefix">Get a </span>Quote</span>
-            <ArrowUpRight className="global-quote-arrow" size={16} aria-hidden="true" />
+            <Send className="global-quote-arrow" size={16} aria-hidden="true" strokeWidth={1.8} />
           </Link>
           <button ref={menuButton} type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen} aria-controls="global-mobile-menu"

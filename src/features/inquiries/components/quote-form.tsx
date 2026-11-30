@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
-import { ArrowRight, FileUp, Link2, LoaderCircle } from "lucide-react";
+import Link from "next/link";
+import { FileUp, Link2, LoaderCircle, Send } from "lucide-react";
 import interaction from "@/styles/base/interaction.module.css";
 import { useInquiry } from "@/features/inquiries/hooks/use-inquiry";
 import InquirySuccessDialog from "./inquiry-success-dialog";
@@ -122,8 +123,12 @@ export default function QuoteForm() {
                 autoComplete="email"
                 maxLength={254}
                 placeholder="you@company.com"
+                aria-describedby="q-email-hint"
                 required
               />
+              <span id="q-email-hint" className="field-hint">
+                Check your address; your confirmation may include project documents.
+              </span>
             </div>
             <div className="field">
               <label htmlFor="q-phone">
@@ -276,17 +281,32 @@ export default function QuoteForm() {
             />
           </div>
         </fieldset>
-        <label className="my-4 flex items-start gap-3 text-sm text-slate-600">
+        <div className="my-4 flex items-start gap-3 text-sm text-slate-600">
           <input
-            className="mt-1 accent-orange-500"
+            id="q-consent"
+            className="mt-1 shrink-0 accent-orange-500"
             type="checkbox"
             name="consent"
             value="yes"
+            aria-describedby="q-consent-policy"
             required
-          />{" "}
-          I agree to the processing of my project information for this
-          enquiry.{" "}
-        </label>
+          />
+          <div>
+            <label htmlFor="q-consent">
+              I agree to the handling of my project information.
+            </label>{" "}
+            <Link
+              id="q-consent-policy"
+              href="/privacy#privacy-policy-02"
+              prefetch={false}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
+            </Link>
+          </div>
+        </div>
         <div className="form-footer">
           <button
             type="submit"
@@ -298,7 +318,7 @@ export default function QuoteForm() {
             {pending ? (
               <LoaderCircle className={interaction.spinner} size={19} strokeWidth={1.8} aria-hidden="true" />
             ) : (
-              <ArrowRight className={interaction.actionIcon} size={19} strokeWidth={1.8} aria-hidden="true" />
+              <Send className={interaction.actionIcon} size={19} strokeWidth={1.8} aria-hidden="true" />
             )}
           </button>
           <p>

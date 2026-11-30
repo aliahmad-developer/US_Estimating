@@ -560,3 +560,81 @@
 /* A four-second, two-sided countdown. Both orange arcs are anchored at
    the top center and retract toward it at the same speed; the corners retain
    the dialog's real rounded shape at any responsive width. */
+
+/* Phase 6: proposal disclosure is an independent mobile section, not a
+   wizard or a second submission. Desktop retains its existing sticky rail. */
+.route-quote .mobile-proposal-process { display: none; }
+@media (max-width: 870px) {
+  .route-quote .quote-main .quote-layout { gap: 24px !important; }
+  .route-quote .mobile-proposal-process { display: block; min-width: 0; border: 1px solid #274e6b; background: #173b57; color: #fff; border-radius: 12px; }
+  .route-quote .mobile-proposal-process summary { list-style: none; cursor: pointer; padding: 18px 20px; min-height: 44px; }
+  .route-quote .mobile-proposal-process summary::-webkit-details-marker { display: none; }
+  .route-quote .mobile-proposal-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 1.35; }
+  .route-quote .mobile-proposal-heading svg { flex: none; transition: transform .2s ease; }
+  .route-quote .mobile-proposal-process[open] .mobile-proposal-heading svg { transform: rotate(180deg); }
+  .route-quote .mobile-proposal-process summary:focus-visible { outline: 2px solid #e99142; outline-offset: 3px; border-radius: 10px; }
+  .route-quote .mobile-proposal-preview { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 16px; text-align: center; }
+  .route-quote .mobile-proposal-preview > span { display: grid; justify-items: center; gap: 5px; position: relative; font-size: 12px; line-height: 1.4; color: #e2edf5; }
+  .route-quote .mobile-proposal-preview b { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #91afc3; background: #244d6a; border-radius: 50%; color: #fff; font-size: 11px; position: relative; z-index: 1; }
+  .route-quote .mobile-proposal-preview > span:not(:last-child)::after { content: ""; position: absolute; height: 1px; background: #91afc3; top: 14px; left: 50%; width: calc(100% + 6px); }
+  .route-quote .mobile-proposal-body { border-top: 1px solid #54748c; padding: 18px 20px 20px; }
+  .route-quote .mobile-proposal-body > p { color: #e2edf5; font-size: 15px; line-height: 1.6; margin: 0 0 18px; }
+  .route-quote .mobile-proposal-body .rail-steps { margin: 0; }
+  .route-quote .mobile-proposal-body .rail-steps li { color: #fff; font-size: 14px; line-height: 1.5; padding-bottom: 12px; }
+  .route-quote .quote-rail .quote-rail-process { display: none !important; }
+  .route-quote .quote-rail-support { margin-top: 0; }
+  .route-quote .quote-rail-support .rail-note p { font-size: 14px; line-height: 1.55; }
+  .route-quote .quote-rail-support .rail-note h4 { font-size: 15px; }
+  .route-quote .quote-main .document-grid { border: 1px solid #d2e0e9; border-radius: 10px; background: #f8fbfd; gap: 0 !important; }
+  .route-quote .quote-main .document-grid .document-method { background: transparent; border: 0; box-shadow: none; border-radius: 0; min-width: 0; padding: 18px !important; }
+  .route-quote .quote-main .document-grid .document-method + .document-method { border-left: 1px solid #d2e0e9; }
+  .route-quote .quote-main .document-grid .document-method.has-files { background: #eff8f4; }
+  .route-quote .quote-main .document-method input { max-width: 100%; min-width: 0; }
+  .route-quote .quote-main .field-hint, .route-quote .quote-main .optional { color: #526b7d; }
+}
+@media (max-width: 620px) {
+  .route-quote .quote-main .document-grid .document-method + .document-method { border-left: 0; border-top: 1px solid #d2e0e9; }
+  .route-quote .quote-main .quote-layout .form-panel { padding: 22px 18px 26px !important; box-shadow: none; }
+  .route-quote .quote-main .quote-layout .field-grid { row-gap: 18px !important; }
+  .route-quote .quote-main .quote-layout .field label { font-size: 14px !important; }
+  .route-quote .quote-main .document-help, .route-quote .quote-main .field-hint { font-size: 13px; line-height: 1.55; }
+  .route-quote .quote-main .form-section legend { font-size: 18px; }
+  .route-quote .quote-main .quote-layout .form-panel > .quote-context { order: 1; margin: 4px 0 22px !important; }
+  .route-quote .quote-main .quote-layout .form-panel > form { order: 2; }
+  .route-quote .inner-hero > .container > p { font-size: 15px !important; line-height: 1.6 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-quote .mobile-proposal-heading svg { transition: none; }
+}
+
+@media (min-width: 540px) and (max-width: 620px) {
+  .route-quote .quote-main .quote-layout .contact-fields { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .route-quote .quote-main .contact-fields > .field:nth-child(3) { grid-column: 1 / -1; }
+  .route-quote .quote-main .quote-layout .project-fields { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .route-quote .quote-main .project-fields > .field.full { grid-column: 1 / -1; }
+}
+
+
+/* Consent: distinguish the policy link from the surrounding label text. */
+.route-quote #q-consent-policy {
+  color: #b45309;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+.route-quote #q-consent-policy:hover {
+  color: var(--navy, #102c49);
+}
+.route-quote #q-consent-policy:focus-visible {
+  color: var(--navy, #102c49);
+  outline: 2px solid #b45309;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-quote #q-consent-policy {
+    transition: none;
+  }
+}

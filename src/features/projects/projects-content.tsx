@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, ClipboardCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronRight, ClipboardCheck, Send } from 'lucide-react';
 import { portfolioRecords } from '@/features/projects/portfolio';
 import ImageLoadingPlaceholder from '@/components/ui/image-loading-placeholder';
 export default function ProjectsContent() {
@@ -41,7 +41,7 @@ export default function ProjectsContent() {
       <nav className="pv6-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={14} strokeWidth={1.8} aria-hidden="true"/><span aria-current="page">Projects</span></nav>
       <header className="pv6-intro">
         <div><h1>Projects we&apos;re <em>proud to support.</em></h1><p>Buildings tell the story. Our estimating work helps make the decisions behind them clearer.</p></div>
-        <Link href="/request-quote" className="pv6-intro-link">Plan your next project <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true"/></Link>
+        <Link href="/request-quote" className="pv6-intro-link">Plan your next project <Send size={17} strokeWidth={1.8} aria-hidden="true"/></Link>
       </header>
 
       <section className="pv6-feature" aria-label="Featured project" onTouchStart={event => {touchStart.current = event.touches[0]?.clientX ?? null;}} onTouchEnd={event => {
@@ -73,7 +73,7 @@ export default function ProjectsContent() {
           </div>
         </div>
       </section>
-      <div className="pv6-footnote"><Link href="/request-quote">Discuss a similar project <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true"/></Link></div>
+      <div className="pv6-footnote"><Link href="/request-quote">Discuss a similar project <Send size={16} strokeWidth={1.8} aria-hidden="true"/></Link></div>
       <span className="sr-only" role="status" aria-live="polite">{target !== index ? "Loading selected project." : `Project ${index+1}: ${project.title}`}</span>
     </div>
   </main>;

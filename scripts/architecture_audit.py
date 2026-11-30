@@ -51,7 +51,9 @@ for source in src.rglob("*.ts*"):
     for asset_path in asset_pattern.findall(text):
         if "${" in asset_path:
             continue
-        if not (root / "public" / asset_path.removeprefix("/")).is_file():
+        target = root / "public" / asset_path.removeprefix("/")
+        exists = target.is_dir() if asset_path.endswith("/") else target.is_file()
+        if not exists:
             missing_assets.append(f"{source.relative_to(root)} -> {asset_path}")
 
 assert not missing_assets, f"Missing literal public assets: {missing_assets}"

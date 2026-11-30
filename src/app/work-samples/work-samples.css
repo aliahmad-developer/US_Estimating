@@ -76,14 +76,15 @@
 .route-work-samples .ws-read-only { border: 1px solid #efd6bd; background: #fff9f1; color: #97622d; font-size: 10px; font-weight: 850; padding: 8px 11px; border-radius: 100px; white-space: nowrap; }
 .route-work-samples .ws-viewer-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--ws-line); background: #f8fbfd; padding: 11px 16px; }
 .route-work-samples .ws-file-label { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.route-work-samples .ws-file-label > div { min-width: 0; }
 .route-work-samples .ws-file-icon { display: grid; place-items: center; background: #e1f2e8; color: #22734f; width: 30px; height: 32px; flex: none; font-size: 13px; border-radius: 6px; font-weight: 900; }
 .route-work-samples .ws-file-label strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 225px; color: #2f536c; font-size: 12px; }
 .route-work-samples .ws-file-label small { display: block; color: #516d82; margin-top: 2px; font-size: 10px; }
 .route-work-samples .ws-actions { display: flex; align-items: center; justify-content: end; gap: 6px; flex: none; }
-.route-work-samples .ws-actions button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #cfdfe9; background: white; color: #315d78; min-width: 34px; min-height: 34px; padding: 6px 9px; border-radius: 7px; cursor: pointer; transition: color .2s,border-color .2s,background .2s, scale var(--ui-press-duration) var(--ui-feedback-ease); }
+.route-work-samples .ws-actions button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #cfdfe9; background: white; color: #315d78; box-sizing: border-box; width: 44px; height: 44px; flex: 0 0 44px; padding: 0; border-radius: 7px; cursor: pointer; transition: color .2s,border-color .2s,background .2s, scale var(--ui-press-duration) var(--ui-feedback-ease); }
 .route-work-samples .ws-actions button:hover:not(:disabled) { border-color: #8bb8d3; background: #eef6fb; }
 .route-work-samples .ws-actions button:disabled { opacity: .42; cursor: not-allowed; }
-.route-work-samples .ws-actions .ws-fullscreen-button { gap: 6px; margin-left: 5px; font-size: 11px; font-weight: 800; }
+.route-work-samples .ws-actions .ws-fullscreen-button { margin-left: 5px; }
 .route-work-samples .ws-zoom-label { min-width: 42px; text-align: center; color: #57778e; font-size: 11px; font-weight: 800; }
 .route-work-samples .ws-content-panel { flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
 .route-work-samples .ws-grid-scroll { flex: 1 1 auto; overflow: auto; height: 100%; min-height: 0; outline-offset: -3px; scrollbar-color: #b3c9d9 #f4f8fa; scrollbar-width: thin; }
@@ -120,13 +121,38 @@
 .route-work-samples button:focus-visible,.route-work-samples a:focus-visible,.route-work-samples [tabindex]:focus-visible { outline: 3px solid #e99e59; outline-offset: 2px; }
 .route-work-samples :is(.ws-sheet-tabs, .ws-library-list) button:focus-visible { outline-offset: -3px; }
 /* Native top-layer fullscreen dialog uses the same worksheet and tabs. */
-.route-work-samples .ws-dialog { width: calc(100vw - 36px); max-width: none; height: calc(100dvh - 36px); max-height: none; padding: 0; border: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 38px 110px #071c2da6; background: #fff; color: #173a55; }
+/* Explicit centering: Tailwind Preflight resets native dialog margins. */
+.route-work-samples .ws-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: calc(100% - 36px);
+  max-width: none;
+  height: calc(100vh - 36px);
+  height: calc(100dvh - 36px);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 38px 110px #071c2da6;
+  background: #fff;
+  color: #173a55;
+}
 .route-work-samples .ws-dialog::backdrop { background: #09243aca; backdrop-filter: blur(4px); }
 .route-work-samples .ws-dialog-layout { height: 100%; display: flex; flex-direction: column; }
 .route-work-samples .ws-dialog-header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 22px; border-bottom: 1px solid var(--ws-line); background: #f9fbfd; }
 .route-work-samples .ws-dialog-header h2 { font-size: 17px; font-weight: 800; color: var(--ws-navy); }
 .route-work-samples .ws-dialog-header p { font-size: 11px; color: var(--ws-muted); margin-top: 3px; }
-.route-work-samples .ws-dialog-header button { min-height: 44px; display: flex; align-items: center; gap: 7px; color: var(--ws-blue); background: white; border: 1px solid #cbdae5; border-radius: 8px; padding: 10px 12px; font-weight: 800; font-size: 12px; cursor: pointer; }
+.route-work-samples .ws-dialog-header button { box-sizing: border-box; flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--ws-blue); background: white; border: 1px solid #cbdae5; border-radius: 8px; padding: 0; cursor: pointer; transition: color .2s, border-color .2s, background .2s, scale var(--ui-press-duration) var(--ui-feedback-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .route-work-samples .ws-dialog-header button:hover { border-color: #8bb8d3; background: #eef6fb; }
+}
+.route-work-samples .ws-dialog-header button:active { background: #e4eff6; }
+@media (prefers-reduced-motion: reduce) {
+  .route-work-samples .ws-dialog-header button { transition: none; }
+}
 /* Keep wheel, trackpad and touch gestures inside the expanded worksheet.
  * Locking document scroll is handled by WorkSamplesViewer for mobile Safari.
  */
@@ -177,7 +203,7 @@
   .route-work-samples .ws-actions { width: 100%; justify-content: end; }
   .route-work-samples .ws-sheet-tabs button { padding: 12px; }
   .route-work-samples .ws-viewer-footnote { font-size: 9px; }
-  .route-work-samples .ws-dialog { width: 100vw; height: 100dvh; border-radius: 0; }
+  .route-work-samples .ws-dialog { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; }
   .route-work-samples .ws-dialog-header { padding: 12px 14px; }
 }
 @media (pointer: coarse) {
@@ -187,3 +213,39 @@
 @media (prefers-reduced-motion: reduce) {
   .route-work-samples .ws-page *, .route-work-samples .ws-page *::before,.route-work-samples .ws-page *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Phase 6: the inline preview tracks usable viewport height; fullscreen
+   retains its independent dialog sizing and scrolling. */
+@media (max-width: 760px) {
+  .route-work-samples .ws-workspace > .ws-viewer { height: clamp(420px, 68svh, 570px); }
+  .route-work-samples .ws-library-heading { padding-block: 16px 10px; }
+  .route-work-samples .ws-search input { min-height: 44px; font-size: 16px; }
+  .route-work-samples .ws-category-filters button { min-height: 44px; }
+}
+@media (max-width: 550px) {
+  .route-work-samples .ws-workspace > .ws-viewer { height: clamp(400px, 62svh, 530px); }
+  .route-work-samples .ws-hero-description { font-size: 15px; }
+  .route-work-samples .ws-actions button { min-height: 44px; min-width: 44px; }
+}
+
+/* One library, two presentations. The narrow-screen disclosure is separate
+   from the fixed worksheet region, with the same search/filter controls. */
+.route-work-samples .ws-library-toggle { display: none; }
+.route-work-samples .ws-library-controls { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
+@media (max-width: 760px) {
+  .route-work-samples .ws-library-toggle { display: grid; grid-template-columns: 26px minmax(0, 1fr) 20px; align-items: center; gap: 12px; width: 100%; border: 0; background: #f3f8fb; color: #244b68; font: inherit; text-align: left; padding: 16px; min-height: 60px; cursor: pointer; }
+  .route-work-samples .ws-library-toggle span { display: grid; gap: 3px; min-width: 0; }
+  .route-work-samples .ws-library-toggle small { font-size: 12px; color: #526b7d; }
+  .route-work-samples .ws-library-toggle strong { font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+  .route-work-samples .ws-library-toggle > svg:last-child { transition: transform 180ms ease; }
+  .route-work-samples .ws-library[data-library-open="true"] .ws-library-toggle > svg:last-child { transform: rotate(180deg); }
+  .route-work-samples .ws-library:not([data-library-open="true"]) .ws-library-controls { display: none; }
+  .route-work-samples .ws-library-controls { border-top: 1px solid var(--ws-line); padding-top: 16px; }
+  .route-work-samples .ws-library-heading { display: none; }
+  .route-work-samples .ws-library-list { display: grid; grid-template-columns: minmax(0, 1fr); overflow: auto; max-height: min(320px, 48svh); min-height: 0; gap: 4px; padding: 4px 12px 12px; }
+  .route-work-samples .ws-library-item { width: 100%; height: auto; min-height: 64px; padding: 12px; }
+  .route-work-samples .ws-library-item strong { font-size: 14px; }
+  .route-work-samples .ws-library-item small { display: block; font-size: 13px; line-height: 1.5; overflow: visible; }
+  .route-work-samples .ws-viewer-heading p:last-child { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .route-work-samples .ws-library-toggle > svg:last-child { transition: none; } }

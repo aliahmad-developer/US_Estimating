@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, FileCheck } from "lucide-react";
+import { ArrowRight, FileCheck, Send } from "lucide-react";
 
 import ServiceArtwork from "@/features/services/components/service-artwork";
 import {
@@ -38,7 +38,7 @@ export default function ServiceDetail({
               <p>{service.heroDescription}</p>
               <div className="hero-mini-links">
                 <Link href="/request-quote" prefetch={false}>
-                  Request a Quote <span aria-hidden="true" className="site-inline-icon site-action-icon"><ArrowRight size={17} strokeWidth={1.8} /></span>
+                  Request a Quote <span aria-hidden="true" className="site-inline-icon site-action-icon"><Send size={17} strokeWidth={1.8} /></span>
                 </Link>
               </div>
             </div>
@@ -141,7 +141,7 @@ export default function ServiceDetail({
                 with. We can review the request and clarify the intended scope.
               </p>
               <Link className="outro-button" data-ui-press="button" href="/request-quote" prefetch={false}>
-                Request a Project Quote <span aria-hidden="true" className="site-inline-icon site-action-icon"><ArrowRight size={17} strokeWidth={1.8} /></span>
+                Request a Project Quote <span aria-hidden="true" className="site-inline-icon site-action-icon"><Send size={17} strokeWidth={1.8} /></span>
               </Link>
             </div>
           </div>

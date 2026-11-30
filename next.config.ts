@@ -42,16 +42,17 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
           },
-          ...(isProduction
-            ? [
-                {
-                  key: "Strict-Transport-Security",
-                  value: "max-age=63072000; includeSubDomains; preload",
-                },
-              ]
-            : []),
         ],
       },
+      // Scope HSTS to the actual public website. Do not opt unrelated client
+      // subdomains into HSTS or preloading without a separate HTTPS audit.
+      ...(isProduction
+        ? ["usestimating.com", "www.usestimating.com"].map((host) => ({
+            source: "/:path*",
+            has: [{ type: "host" as const, value: host.replaceAll(".", "\\.") }],
+            headers: [{ key: "Strict-Transport-Security", value: "max-age=31536000" }],
+          }))
+        : []),
     ];
   },
   async redirects() {

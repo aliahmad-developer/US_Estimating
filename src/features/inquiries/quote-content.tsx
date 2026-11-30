@@ -1,6 +1,35 @@
 import Link from "next/link";
-import { FileText, ShieldCheck } from "lucide-react";
+import { ChevronDown, FileText, ShieldCheck } from "lucide-react";
 import QuoteForm from "@/features/inquiries/components/quote-form";
+
+const proposalSteps = [
+  { short: "Submit", description: "Submit your project requirements" },
+  { short: "Proposal", description: "Receive a custom proposal" },
+  { short: "Approve", description: "Clarify any questions, then approve the scope before work begins" },
+  { short: "Delivery", description: "Receive editable Excel estimates or other agreed deliverables" },
+];
+
+const proposalIntro = "We review the drawings or project link, then propose a project-specific scope, fee and delivery timeframe.";
+
+function ProposalSteps() {
+  return <ol className="rail-steps">{proposalSteps.map((step, index) => (
+    <li key={step.short}><b>{String(index + 1).padStart(2, "0")}</b><span>{step.description}</span></li>
+  ))}</ol>;
+}
+
+function MobileProposalProcess() {
+  return (
+    <details className="mobile-proposal-process">
+      <summary>
+        <span className="mobile-proposal-heading"><strong>What happens after your enquiry?</strong><ChevronDown size={19} aria-hidden="true" /></span>
+        <span className="mobile-proposal-preview" aria-hidden="true">{proposalSteps.map((step, index) => (
+          <span key={step.short}><b>{String(index + 1).padStart(2, "0")}</b>{step.short}</span>
+        ))}</span>
+      </summary>
+      <div className="mobile-proposal-body"><p>{proposalIntro}</p><ProposalSteps /></div>
+    </details>
+  );
+}
 
 export default function QuoteContent() {
   return (
@@ -35,6 +64,7 @@ export default function QuoteContent() {
 
       <section className="quote-main">
         <div className="container quote-layout">
+          <MobileProposalProcess />
           <div className="form-panel">
             <div className="form-badge">Your project, your proposal</div>
             <div className="quote-form-title">
@@ -82,22 +112,8 @@ export default function QuoteContent() {
                   Next steps
                 </div>
                 <h3>What happens after your enquiry?</h3>
-                <p>
-                  We review the drawings or project link, then propose a
-                  project-specific scope, fee and delivery timeframe.
-                </p>
-                <ol className="rail-steps">
-                  <li><b>01</b><span>Submit your project requirements</span></li>
-                  <li><b>02</b><span>Receive a custom proposal</span></li>
-                  <li>
-                    <b>03</b>
-                    <span>Clarify any questions, then approve the scope before work begins</span>
-                  </li>
-                  <li>
-                    <b>04</b>
-                    <span>Receive editable Excel estimates or other agreed deliverables</span>
-                  </li>
-                </ol>
+                <p>{proposalIntro}</p>
+                <ProposalSteps />
               </div>
             </div>
 

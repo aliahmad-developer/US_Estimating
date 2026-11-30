@@ -1964,3 +1964,31 @@
 .route-about .work-audiences .audience-no {
   color: #b94d19;
 }
+
+/* Phase 6: use the intermediate viewport instead of the phone's tall stack. */
+@media (max-width: 1023px) {
+  .route-about .tools-panel .tools-grid--brands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .route-about .tools-panel .tools-grid--brands .tool-brand-card { min-width: 0; }
+}
+@media (min-width: 760px) and (max-width: 1023px) {
+  .route-about .tools-panel .tools-grid--brands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .route-about .tools-panel .tools-grid--brands .tool-brand-card { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: 54px auto !important; justify-items: center; text-align: center; padding: 14px 10px !important; gap: 8px !important; }
+  .route-about .tools-panel .tools-grid--brands .tool-brand-media { width: 100% !important; height: 54px !important; border: 0; background: transparent; }
+  .route-about .tools-panel .tools-grid--brands .tool-brand-copy { min-width: 0; text-align: center; }
+}
+@media (max-width: 759px) {
+  .route-about .tools-panel .tools-grid--brands .tool-brand-card { min-height: 0 !important; border: 0; border-top: 1px solid #d3e1e9; background: transparent; border-radius: 0; padding: 14px 8px !important; }
+  .route-about .tools-panel .tools-grid--brands .tool-brand-copy small { display: block; font-size: 13px; line-height: 1.45; color: #526b7d; margin-top: 6px; }
+}
+
+@media (min-width: 720px) and (max-width: 1023px) {
+  .route-about .intro-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 24px; min-height: 0; }
+  .route-about .intro-copy { min-width: 0; padding-bottom: 40px; }
+  .route-about .intro-visual { padding-block: 40px; }
+  .route-about .studio-panel { height: clamp(250px, 40vw, 350px); }
+  .route-about .work-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .route-about .section { padding-block: 64px; }
+  .route-about .audience-line { padding-block: 14px; }
+  .route-about .output-panel, .route-about .tools-panel { padding: 24px; }
+  .route-about .tools-panel .tools-grid--brands .tool-brand-card { min-height: 0 !important; }
+}

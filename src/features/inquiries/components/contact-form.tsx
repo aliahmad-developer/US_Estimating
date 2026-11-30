@@ -88,7 +88,7 @@ export default function ContactForm() {
               Topic <span className="optional">Optional</span>
             </label>
             <select id="contact-topic" name="topic" defaultValue="">
-              <option value="">Select a topic (optional)</option>
+              <option value="">Select a topic</option>
               {[
                 "General question",
                 "Existing enquiry",

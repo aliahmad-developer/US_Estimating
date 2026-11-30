@@ -5,8 +5,10 @@ export type SubmissionResult = {
   status: "success" | "failure" | "idle";
   message: string;
   reference?: string;
+  email?: string;
   httpStatus?: number;
   diagnosticId?: string;
+  retryAfterSeconds?: number;
 };
 
 export function useInquiry() {
@@ -22,6 +24,7 @@ export function useInquiry() {
     setResult({ status: "idle", message: "" });
     try {
       const body = new FormData(form);
+      const submittedEmail = String(body.get("email") ?? "").trim();
       // Retain the same submission key for retries of the same form contents.
       // File contents are hashed too, so reselecting a different file is not a retry.
       const fields = await Promise.all(Array.from(body.entries()).map(async ([name, value]) => {
@@ -50,11 +53,14 @@ export function useInquiry() {
               ? "We could not confirm that your enquiry was received. Your details are still here. Please try again."
               : typeof data?.message === "string" && data.message.length <= 300
                 ? data.message : "Please review your details and try again.";
-        setResult({ status: "failure", message, httpStatus: response.ok ? 503 : response.status, diagnosticId });
+        const retryHeader = response.status === 429 ? response.headers.get("Retry-After") : null;
+        const retryAfter = retryHeader && /^\d{1,3}$/.test(retryHeader) ? Number(retryHeader) : undefined;
+        const retryAfterSeconds = retryAfter !== undefined && retryAfter >= 1 && retryAfter <= 900 ? retryAfter : undefined;
+        setResult({ status: "failure", message, httpStatus: response.ok ? 503 : response.status, diagnosticId, retryAfterSeconds });
         return false;
       }
       attempt.current = null;
-      setResult({ status: "success", message: data.message || "Thank you. Your enquiry has been received.", reference: data.reference });
+      setResult({ status: "success", message: data.message || "Thank you. Your enquiry has been received.", reference: data.reference, email: submittedEmail });
       form.reset();
       return true;
     } catch {

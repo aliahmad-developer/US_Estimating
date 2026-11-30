@@ -2,7 +2,7 @@
    Semantic content and illustrations are preserved; forms and navigation are React components. */
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Calculator, ClipboardCheck, ClipboardList, Layers3, LineChart, Monitor, PencilRuler, ShieldCheck } from "lucide-react";
+import { ArrowRight, Calculator, ClipboardCheck, ClipboardList, Layers3, LineChart, Monitor, PencilRuler, ShieldCheck, Send } from "lucide-react";
 import ServiceShowcaseCarousel from "@/features/services/components/service-showcase-carousel";
 import ImageLoadingPlaceholder from "@/components/ui/image-loading-placeholder";
 
@@ -265,7 +265,7 @@ export default function ServicesContent() {
               prefetch={false}
             >
               {"Request a Project Quote\n            "}
-              <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" className="site-action-icon" />
+              <Send size={18} strokeWidth={1.8} aria-hidden="true" className="site-action-icon" />
             </Link>
           </div>
         </section>

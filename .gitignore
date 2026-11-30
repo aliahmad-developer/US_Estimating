@@ -26,6 +26,10 @@ secrets/
 # Documentation and Markdown files
 *.md
 *.markdown
+!docs/database/production-baseline.md
+!docs/email/resend-outbox-plan.md
+!supabase/functions/purge-quote-documents/README.md
+!supabase/migrations-archive/obsolete-unified-inquiries/README.md
 
 # TypeScript and build caches
 *.tsbuildinfo

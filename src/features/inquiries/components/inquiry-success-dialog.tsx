@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
-import { Check, Copy } from "lucide-react";
 import type { SubmissionResult } from "../hooks/use-inquiry";
 import styles from "./inquiry-success-dialog.module.css";
 
@@ -22,9 +21,6 @@ export default function InquirySuccessDialog({ result, onDismiss, kind = "contac
   const dismiss = useRef(onDismiss);
   const titleId = useId();
   const descriptionId = useId();
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
-  const copying = useRef(false);
-
   useEffect(() => { dismiss.current = onDismiss; }, [onDismiss]);
 
   useEffect(() => {
@@ -48,55 +44,6 @@ export default function InquirySuccessDialog({ result, onDismiss, kind = "contac
     const timer = window.setTimeout(() => dismiss.current(), DURATION);
     return () => window.clearTimeout(timer);
   }, [visible, reference]);
-
-  // A native modal makes elements outside it inert. Keep the fallback input
-  // inside the dialog, so it remains focusable and selectable.
-  function copyWithSelection(value: string) {
-    const element = dialog.current;
-    if (!element?.open) return false;
-    const previous = document.activeElement instanceof HTMLElement
-      ? document.activeElement : null;
-    const field = document.createElement("textarea");
-    field.value = value;
-    field.readOnly = true;
-    field.tabIndex = -1;
-    field.className = styles.clipboardFallback;
-    element.appendChild(field);
-    try {
-      field.focus({ preventScroll: true });
-      field.select();
-      field.setSelectionRange(0, value.length);
-      return document.execCommand("copy");
-    } catch {
-      return false;
-    } finally {
-      field.remove();
-      if (element.open && previous?.isConnected) {
-        previous.focus({ preventScroll: true });
-      }
-    }
-  }
-
-  async function copyReference() {
-    if (!reference || copying.current) return;
-    copying.current = true;
-    let copied = false;
-    try {
-      if (navigator.clipboard?.writeText) {
-        try {
-          await navigator.clipboard.writeText(reference);
-          copied = true;
-        } catch {
-          copied = copyWithSelection(reference);
-        }
-      } else {
-        copied = copyWithSelection(reference);
-      }
-    } finally {
-      copying.current = false;
-      if (dialog.current?.open) setCopyState(copied ? "copied" : "failed");
-    }
-  }
 
   if (!visible) return null;
   return createPortal(
@@ -224,15 +171,16 @@ export default function InquirySuccessDialog({ result, onDismiss, kind = "contac
         </div>
         <div className={styles.message}>
           <h2 ref={heading} tabIndex={-1} id={titleId} className={styles.title}>{kind === "quote" ? "Request submitted" : "Message received"}</h2>
-          <p id={descriptionId}>{kind === "quote" ? "Thank you. We’ll review your project details and be in touch." : "Thank you for reaching out. We’ll review your message and be in touch."}</p>
-          {reference && (
-            <div className={styles.reference}>
-              <button type="button" className={styles.copy} data-ui-press="button" onClick={copyReference}>
-                {copyState === "copied" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-                <span aria-live="polite">{copyState === "copied" ? "Reference copied" : copyState === "failed" ? "Copy failed · Retry" : "Copy reference"}</span>
-              </button>
-            </div>
-          )}
+          <p id={descriptionId}>
+            {kind === "quote"
+              ? "We’ll review your project details and be in touch."
+              : "Thanks for reaching out. We’ll be in touch."}{" "}
+            {result.email ? (
+              <>Look out for a confirmation email at <strong className={styles.email}>{result.email}</strong></>
+            ) : (
+              "Look out for a confirmation email."
+            )}
+          </p>
         </div>
       </div>
     </dialog>,
