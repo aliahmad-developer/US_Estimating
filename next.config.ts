@@ -40,7 +40,8 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           {
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+            value:
+              "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
           },
         ],
       },
@@ -49,8 +50,12 @@ const nextConfig: NextConfig = {
       ...(isProduction
         ? ["usestimating.com", "www.usestimating.com"].map((host) => ({
             source: "/:path*",
-            has: [{ type: "host" as const, value: host.replaceAll(".", "\\.") }],
-            headers: [{ key: "Strict-Transport-Security", value: "max-age=31536000" }],
+            has: [
+              { type: "host" as const, value: host.replaceAll(".", "\\.") },
+            ],
+            headers: [
+              { key: "Strict-Transport-Security", value: "max-age=31536000" },
+            ],
           }))
         : []),
     ];
@@ -67,18 +72,71 @@ const nextConfig: NextConfig = {
         destination: "/request-quote",
         permanent: true,
       },
+      {
+        source: "/images/trades-v11/:path*",
+        destination: "/images/trades/:path*",
+        permanent: true,
+      },
+      {
+        source: "/images/trades-v12/:path*",
+        destination: "/images/trades/:path*",
+        permanent: true,
+      },
+      {
+        source: "/images/trades-v12-1/:path*",
+        destination: "/images/trades/:path*",
+        permanent: true,
+      },
+      {
+        source: "/brand-logos/planswift-current.webp",
+        destination: "/brand-logos/planswift.webp",
+        permanent: true,
+      },
+      {
+        source: "/visuals/trade-blueprint-engineering-v7.webp",
+        destination: "/visuals/trade-directory-blueprint.webp",
+        permanent: true,
+      },
       { source: "/index.html", destination: "/", permanent: true },
       // Exact URLs verified on the previous PHP website; never wildcard-redirect unknown pages.
       { source: "/index.php", destination: "/", permanent: true },
       { source: "/about.php", destination: "/about", permanent: true },
       { source: "/contact.php", destination: "/contact", permanent: true },
-      { source: "/constructioncostestiomation.php", destination: "/services/construction-cost-estimating", permanent: true },
-      { source: "/quantitytakeoff.php", destination: "/services/quantity-takeoff", permanent: true },
-      { source: "/scheduling.php", destination: "/services/construction-scheduling", permanent: true },
-      { source: "/planning.php", destination: "/services/construction-planning", permanent: true },
-      { source: "/worksample.php", destination: "/work-samples", permanent: true },
-      { source: "/testimonials.php", destination: "/testimonials", permanent: true },
-      { source: "/estimatingfee.php", destination: "/request-quote", permanent: true },
+      {
+        source: "/constructioncostestiomation.php",
+        destination: "/services/construction-cost-estimating",
+        permanent: true,
+      },
+      {
+        source: "/quantitytakeoff.php",
+        destination: "/services/quantity-takeoff",
+        permanent: true,
+      },
+      {
+        source: "/scheduling.php",
+        destination: "/services/construction-scheduling",
+        permanent: true,
+      },
+      {
+        source: "/planning.php",
+        destination: "/services/construction-planning",
+        permanent: true,
+      },
+      {
+        source: "/worksample.php",
+        destination: "/work-samples",
+        permanent: true,
+      },
+      {
+        source: "/testimonials.php",
+        destination: "/testimonials",
+        permanent: true,
+      },
+      {
+        source: "/estimatingfee.php",
+        destination: "/request-quote",
+        permanent: true,
+      },
     ];
   },
 };

@@ -141,7 +141,7 @@ export default function TradesContent() {
           <div className="tv6-hero-art tv6-hero-art--blueprint">
             <ImageLoadingPlaceholder />
             <Image
-              src="/visuals/trade-blueprint-engineering-v7.webp"
+              src="/visuals/trade-directory-blueprint.webp"
               alt="Architectural engineering blueprint of an office building showing structure, services and foundation details"
               fill
               preload

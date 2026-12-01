@@ -10,7 +10,7 @@ type Brand = { file: string; shape: 'symbol' | 'wide'; product: string; width: n
 /* Brand image data is stored under /public/brand-logos; no logos are drawn in JSX. */
 const BRAND_ASSETS: Record<ToolName, Brand> = {
   bluebeam: { file: '/brand-logos/bluebeam.webp', shape: 'symbol', product: 'Bluebeam', width: 600, height: 600 },
-  planswift: { file: '/brand-logos/planswift-current.webp', shape: 'wide', product: 'PlanSwift', width: 1496, height: 301 },
+  planswift: { file: '/brand-logos/planswift.webp', shape: 'wide', product: 'PlanSwift', width: 1496, height: 301 },
   callidus: { file: '/brand-logos/callidus.webp', shape: 'symbol', product: 'Callidus', width: 512, height: 512 },
   rsmeans: { file: '/brand-logos/gordian.webp', shape: 'symbol', product: 'RSMeans Data by Gordian', width: 600, height: 600 },
   autocad: { file: '/brand-logos/autocad.svg', shape: 'symbol', product: 'AutoCAD', width: 64, height: 64 },

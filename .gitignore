@@ -71,6 +71,8 @@ backups/
 .backups/
 .usestimating-*/
 *.zip
+*.rar
+project_structure.txt
 
 # Logs and debugging
 logs/

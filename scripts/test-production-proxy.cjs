@@ -71,6 +71,12 @@ test('production security headers keep CSP and scope HSTS to public hosts', asyn
   assert.equal(dev.length,1);
   assert.ok(dev[0].headers.find(h=>h.key==='Content-Security-Policy').value.includes('unsafe-eval'));
   const redirects = await c.redirects();
-  assert.equal(redirects.length,13);
+  assert.equal(redirects.length,18);
   assert.ok(redirects.every(r=>r.permanent));
+  const redirectsBySource = new Map(redirects.map(r => [r.source, r.destination]));
+  assert.equal(redirectsBySource.get('/images/trades-v11/:path*'), '/images/trades/:path*');
+  assert.equal(redirectsBySource.get('/images/trades-v12/:path*'), '/images/trades/:path*');
+  assert.equal(redirectsBySource.get('/images/trades-v12-1/:path*'), '/images/trades/:path*');
+  assert.equal(redirectsBySource.get('/brand-logos/planswift-current.webp'), '/brand-logos/planswift.webp');
+  assert.equal(redirectsBySource.get('/visuals/trade-blueprint-engineering-v7.webp'), '/visuals/trade-directory-blueprint.webp');
 });

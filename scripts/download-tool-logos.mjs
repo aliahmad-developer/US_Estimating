@@ -21,7 +21,7 @@ const brands = [
     provenance: 'Bluebeam, Inc. official organization page on Credly',
   },
   {
-    name: 'PlanSwift', file: 'planswift-current.webp',
+    name: 'PlanSwift', file: 'planswift.webp',
     source: 'https://www.planswift.com/wp-content/uploads/2026/05/Planswift-bycc-color.webp',
     expected: 'image/webp',
     provenance: 'PlanSwift official website',

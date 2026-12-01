@@ -33,16 +33,54 @@
   text-align: center;
 }
 .site-route-loading-status p { margin: 0; font-size: 14px; font-weight: 650; line-height: 1.5; }
-.site-route-spinner {
+.site-route-building {
   display: block;
-  width: 28px;
-  height: 28px;
-  border: 2.5px solid #d8e3eb;
-  border-top-color: #d9782c;
-  border-radius: 50%;
-  animation: site-route-spin 800ms linear infinite;
+  width: clamp(112px, 16vw, 152px);
+  height: auto;
+  overflow: visible;
+  color: #1f5c7d;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-@keyframes site-route-spin { to { transform: rotate(360deg); } }
+.site-route-building-grid {
+  opacity: .22;
+  stroke: #7fa7ba;
+  stroke-width: 1;
+}
+.site-route-building-frame,
+.site-route-building-floor,
+.site-route-building-door,
+.site-route-building-accent {
+  stroke-dasharray: 360;
+  stroke-dashoffset: 360;
+  animation: site-route-building-draw 1.8s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+.site-route-building-floor--one { animation-delay: 140ms; }
+.site-route-building-floor--two { animation-delay: 260ms; }
+.site-route-building-door { animation-delay: 380ms; }
+.site-route-building-accent { stroke: #d9782c; animation-delay: 500ms; }
+.site-route-building-window {
+  fill: #dfeef4;
+  stroke: #4f849f;
+  opacity: .25;
+  animation: site-route-building-window 1.8s ease-in-out infinite;
+}
+.site-route-building-window--two { animation-delay: 100ms; }
+.site-route-building-window--three { animation-delay: 200ms; }
+.site-route-building-window--four { animation-delay: 300ms; }
+.site-route-building-window--five { animation-delay: 400ms; }
+@keyframes site-route-building-draw {
+  0%, 12% { stroke-dashoffset: 360; opacity: .35; }
+  58%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: .35; }
+}
+@keyframes site-route-building-window {
+  0%, 34% { opacity: .2; }
+  55%, 88% { opacity: 1; }
+  100% { opacity: .2; }
+}
 /* At a previous page's deep scroll position, the browser may clamp scrollY
    to the shorter fallback. Avoid a footer flash while preserving its space. */
 .site-body > .site-route-content:has(.site-route-loading) + .global-footer {
@@ -68,7 +106,12 @@
 }
 a:active .site-action-icon { transform: translateX(0); }
 @media (prefers-reduced-motion: reduce) {
-  .site-route-spinner { animation: none; }
+  .site-route-building :is(.site-route-building-frame, .site-route-building-floor, .site-route-building-door, .site-route-building-accent) {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .site-route-building-window { animation: none; opacity: 1; }
   .site-action-icon { transition: none; }
   a:hover .site-action-icon, a:active .site-action-icon { transform: none; }
 }
