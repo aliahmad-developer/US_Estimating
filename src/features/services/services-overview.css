@@ -194,7 +194,10 @@
   transition: background-color 150ms ease, border-color 150ms ease, scale var(--ui-press-duration) var(--ui-feedback-ease);
 }
 .route-services .sov-carousel-arrow:last-child { justify-self: end; }
-.route-services .sov-carousel-arrow:hover { background: #eaf3f8; border-color: #9bb9cc; }
+@media (hover: hover) and (pointer: fine) {
+  .route-services .sov-carousel-arrow:hover { background: #eaf3f8; border-color: #9bb9cc; }
+}
+.route-services .sov-carousel-arrow:active { background: #dcebf3; border-color: #9bb9cc; }
 .route-services .sov-carousel-dots {
   min-width: 0;
   display: flex;
@@ -205,7 +208,7 @@
 .route-services .sov-carousel-dot {
   display: grid;
   place-items: center;
-  width: 32px;
+  width: 44px;
   height: 44px;
   border: 0;
   background: none;
@@ -217,12 +220,12 @@
   width: 8px;
   height: 8px;
   border-radius: 20px;
-  background: #b9cbd6;
+  background: #718b9b;
   transition: background-color 220ms ease, width 260ms ease;
 }
-.route-services .sov-carousel-dot.is-active span { width: 23px; background: #c77736; }
+.route-services .sov-carousel-dot.is-active span { width: 23px; background: #a35319; }
 @media (hover: hover) and (pointer: fine) {
-  .route-services .sov-carousel-dot:not(.is-active):hover span { background: #7499b0; }
+  .route-services .sov-carousel-dot:not(.is-active):hover span { background: #285e80; }
 }
 .route-services .sov-carousel-arrow:focus-visible,
 .route-services .sov-carousel-dot:focus-visible,
@@ -333,8 +336,10 @@
 .route-services .services-additional .cap-row p { color: #526b7d; margin: 0; }
 .route-services .trade-teaser-visual { transform: none; box-shadow: 0 12px 25px rgba(18,61,94,.055); }
 @media (max-width: 620px) {
+  .route-services .services-additional { padding-block: 40px; }
+  .route-services .services-additional .s-section-head { margin-bottom: 20px; }
   .route-services .services-additional .cap-grid { grid-template-columns: minmax(0, 1fr); }
-  .route-services .services-additional .cap-row { padding: 18px 0 !important; }
+  .route-services .services-additional .cap-row { padding: 15px 0 !important; }
 }
 @media (min-width: 400px) and (max-width: 620px) {
   .route-services .services-additional .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px !important; }
@@ -346,13 +351,31 @@
   .route-services .trade-teaser-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
 }
 @media (max-width: 620px) {
-  .route-services .trade-teaser { padding-block: 48px; }
-  .route-services .trade-teaser-layout { gap: 24px; }
+  .route-services .trade-teaser { padding-block: 40px; }
+  .route-services .trade-teaser-layout { gap: 20px; }
   .route-services .trade-teaser-visual { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
   .route-services .trade-teaser-visual > .teaser-header { padding-bottom: 12px; }
   .route-services .trade-teaser-visual > div:not(.teaser-header):not(.teaser-footer) { padding: 12px 0; gap: 3px 10px; }
   .route-services .trade-teaser-visual > div > small { font-size: 13px; color: #526b7d; }
   .route-services .trade-teaser-visual .teaser-footer { margin: 16px 0 0; padding: 0; color: #315e7e; background: transparent; font-size: 13px; }
-  .route-services .service-close { padding-bottom: 48px; }
+  .route-services .service-close { padding-bottom: 40px; }
   .route-services .service-close .service-close-panel { gap: 20px; padding: 26px 22px; }
+}
+
+@media (max-width: 640px) {
+  .route-services .sov-carousel-viewport { touch-action: pan-y pinch-zoom; }
+  .route-services .sov-slide-description { font-size: 15px; line-height: 1.6; }
+  .route-services .sov-slide-outputs {
+    display: grid;
+    gap: 5px;
+    width: 100%;
+    padding-block: 12px;
+    margin-block: 12px 6px;
+    border-top: 1px solid #d7e4eb;
+  }
+  .route-services .sov-slide-outputs > p { font-size: 13px; }
+  .route-services .sov-slide-outputs li { font-size: 14px; line-height: 1.5; }
+  .route-services .sov-carousel-controls { gap: 4px; padding-inline: 6px; }
+  .route-services .sov-carousel-dots { gap: 0; }
+  .route-services .sov-carousel-dot { width: 44px; flex: 0 1 44px; min-width: 0; }
 }

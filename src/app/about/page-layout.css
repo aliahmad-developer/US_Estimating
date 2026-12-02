@@ -1992,3 +1992,59 @@
   .route-about .output-panel, .route-about .tools-panel { padding: 24px; }
   .route-about .tools-panel .tools-grid--brands .tool-brand-card { min-height: 0 !important; }
 }
+
+
+/* Phone editorial register: retain the audience context and legible deliverables. */
+@media (max-width: 620px) {
+  .route-about .work-left p,
+  .route-about .toolkit-summary > p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .route-about .work-audiences { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .route-about .audience-line {
+    grid-template-columns: 26px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: start;
+    min-height: 0;
+    gap: 4px 10px;
+    padding: 13px 0;
+    border: 0;
+    border-bottom: 1px solid #dce6ee;
+    border-radius: 0;
+    background: transparent;
+  }
+  .route-about .audience-no { grid-row: 1 / 3; font-size: 12px; line-height: 1.65; }
+  .route-about .audience-line strong { font-size: 15px; line-height: 1.4; }
+  .route-about .work-audiences .audience-kind {
+    display: block;
+    grid-column: 2;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: .035em;
+  }
+  .route-about .audience-note {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 14px 0 0;
+    color: #526b7d;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .route-about .format-title { flex-wrap: wrap; gap: 3px 8px; }
+  .route-about .format-title strong { font-size: 15px; }
+  .route-about .format-title > span { font-size: 10px; color: #526b7d; }
+  .route-about .format-row small { font-size: 14px; color: #526b7d; line-height: 1.5; }
+  .route-about .tools-panel .tools-grid--brands { gap: 12px; }
+  .route-about .tools-panel .tools-grid--brands .tool-brand-card .tool-brand-copy strong {
+    font-size: 14px !important;
+    overflow-wrap: anywhere;
+  }
+  .route-about .tools-panel .tools-grid--brands .tool-brand-card .tool-brand-copy small {
+    font-size: 13px !important;
+    color: #526b7d !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere;
+  }
+}

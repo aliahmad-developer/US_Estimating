@@ -213,6 +213,51 @@
 }
 @media (max-width: 620px) {
   .route-service-detail .service-process .service-step-grid { grid-template-columns: minmax(0, 1fr); }
-  .route-service-detail .service-process .service-step-grid article { padding-block: 20px; }
+  /* A continuous numbered route: the line explains sequence, not progress. */
+  .route-service-detail .service-process .service-step-grid article,
+  .route-service-detail .service-process .service-step-grid article:hover {
+    position: relative;
+    grid-template-columns: 38px minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 16px 0 24px;
+    border: 0;
+  }
+  .route-service-detail .service-process .service-step-grid article:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset: 54px auto -16px 18px;
+    width: 1px;
+    background: #aac2d2;
+    pointer-events: none;
+  }
+  .route-service-detail .service-process .step-index {
+    display: grid;
+    place-items: center;
+    align-self: start;
+    width: 37px;
+    height: 37px;
+    border: 1px solid #a9c0d0;
+    border-radius: 50%;
+    background: #f7fafc;
+    color: #315b76;
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+  .route-service-detail .service-process .service-step-grid article:first-child .step-index {
+    border-color: #bd713e;
+    color: #a34d17;
+    background: #fff6ee;
+  }
+  .route-service-detail .service-process .service-step-grid h3 {
+    align-self: center;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  .route-service-detail .service-process .service-step-grid article p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .route-service-detail .service-process .service-step-grid article:last-child { padding-bottom: 0; }
   .route-service-detail .service-process { padding-block: 48px; }
 }

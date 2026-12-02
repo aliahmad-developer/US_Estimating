@@ -9,6 +9,14 @@
   --tv12-stroke: #d2e1e9;
   --tv12-orange: #a45119;
   --tv12-focus: #c46b1e;
+  --tv12-tab-hover: #e4eff6;
+  --tv12-tab-hover-stroke: #477b9d;
+  /* Match the header Get a Quote CTA (bg-[#f3a150]); use it as linework,
+     not a solid fill, so the primary CTA retains visual priority. */
+  --tv12-quote-accent: #f3a150;
+  --tv12-tab-selected: #edf5f9;
+  --tv12-tab-selected-hover: #eaf3f7;
+  --tv12-tab-pressed: #e7f1f6;
   --tv12-gutter: clamp(13px, 1.3vw, 18px);
 }
 
@@ -84,7 +92,7 @@
 .tv12-page .tv12-search-clear:focus-visible { outline: 3px solid var(--tv12-focus); outline-offset: -3px; }
 
 /* Scroll without overlay controls. Clipped next chip and passive dots reveal overflow.
-   Phone icons use the all-six-visible grid defined below. */
+   Phone filters use the all-six-visible labelled grid defined below. */
 .tv12-page .tv12-category-nav {
   display: block;
   min-width: 0;
@@ -139,15 +147,27 @@
   white-space: nowrap;
   cursor: pointer;
   scroll-snap-align: start;
-  transition: background .17s, border-color .17s, color .17s, scale var(--ui-press-duration) var(--ui-feedback-ease);
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
 }
-.tv12-page .tv12-tab svg { flex: none; }
+.tv12-page .tv12-tab svg { flex: none; transition: transform .18s ease-out; }
+/* Selection changes color, never the label metrics or button dimensions. */
 .tv12-page .tv12-tab.is-active {
-  border-color: var(--tv12-ink);
-  color: #fff;
-  background: var(--tv12-ink);
+  border-color: var(--tv12-quote-accent);
+  color: var(--tv12-orange);
+  background-color: var(--tv12-tab-selected);
+  /* Opaque blueprint lines stay visible without darkening at intersections.
+     The orange label retains contrast across the complete grid. */
+  background-image: linear-gradient(#dceaf3 1px, transparent 1px),
+    linear-gradient(90deg, #dceaf3 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px var(--tv12-quote-accent);
 }
+.tv12-page .tv12-tab.is-active svg,
+.tv12-page .tv12-tab.is-active .tv12-tab-label { color: inherit; }
 .tv12-page .tv12-tab:focus-visible { outline: 3px solid var(--tv12-focus); outline-offset: -3px; }
+.tv12-page .tv12-tab.is-active:focus-visible,
+.tv12-page .tv12-tab:active:not(:disabled):focus-visible { outline-color: var(--tv12-ink); }
 /* Passive pagination clue: never sits on top of controls or takes focus. */
 .tv12-page .tv12-rail-pagination {
   display: flex;
@@ -172,8 +192,30 @@
   background: var(--tv12-ink);
 }
 @media (hover:hover) and (pointer:fine) {
-  .tv12-page .tv12-tab:hover:not(.is-active) { background: #eaf3f8; border-color: #95b6c8; }
+  .tv12-page .tv12-tab:hover:not(.is-active) {
+    background: var(--tv12-tab-hover);
+    border-color: var(--tv12-tab-hover-stroke);
+    color: var(--tv12-ink);
+  }
+  .tv12-page .tv12-tab:hover:not(.is-active) svg { color: var(--tv12-orange); transform: translateY(-2px); }
+  .tv12-page .tv12-tab.is-active:hover {
+    background-color: var(--tv12-tab-selected-hover);
+    border-color: var(--tv12-quote-accent);
+  }
 }
+.tv12-page .tv12-tab:active:not(:disabled) {
+  background-color: var(--tv12-tab-pressed);
+  border-color: var(--tv12-quote-accent);
+  color: var(--tv12-orange);
+  box-shadow: inset 0 0 0 1px var(--tv12-quote-accent);
+  scale: none;
+}
+.tv12-page .tv12-tab:active:not(:disabled) svg {
+  color: inherit;
+  transform: translateY(0);
+}
+.tv12-page .tv12-tab:active:not(:disabled) .tv12-tab-label { color: inherit; }
+
 
 .tv12-page .tv12-section-heading {
   display: flex;
@@ -381,15 +423,15 @@
   .tv12-page .tv12-bar { flex-direction: column; align-items: stretch; }
   .tv12-page .tv12-search { flex: none; min-width: 0; max-width: none; margin-top: 6px; }
   .tv12-page .tv12-search input { font-size: 1rem; }
-  /* Six genuine icon buttons fit side-by-side on 320px phones. No native
-     selector, scroll rail, extra row, or hidden off-screen categories. */
+  /* Two rows keep all six filters visible with their full category names. */
   .tv12-page .tv12-category-nav { display: block; margin-top: 12px; }
   .tv12-page .tv12-rail-pagination { display: none; }
   .tv12-page .tv12-rail-window { width: 100%; }
   .tv12-page .tv12-tabs {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 4px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 6px;
     overflow: visible;
     width: 100%;
     padding: 0;
@@ -398,15 +440,22 @@
   .tv12-page .tv12-tab {
     width: 100%;
     min-width: 0;
-    min-height: 46px;
-    padding: 0;
-    gap: 0;
+    min-height: 62px;
+    padding: 8px 5px;
+    gap: 5px;
+    flex-direction: column;
     border-radius: 9px;
     scroll-snap-align: none;
+    white-space: normal;
+    text-align: center;
   }
-  .tv12-page .tv12-tab-label { display: none; }
-  .tv12-page .tv12-tab svg { width: 21px; height: 21px; }
-  .tv12-page .tv12-tab.is-active { box-shadow: inset 0 -3px 0 #ed9c49; }
+  .tv12-page .tv12-tab-label {
+    display: block;
+    font-size: .8125rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .tv12-page .tv12-tab svg { width: 20px; height: 20px; }
   .tv12-page .tv12-section-heading { align-items: flex-start; margin: 20px 0 13px; }
   .tv12-page .tv12-section-heading h3 { font-size: 1.32rem; }
   .tv12-page .tv12-section-heading p { font-size: .86rem; }
@@ -437,6 +486,7 @@
   .tv12-page .tv12-bottom a,
   .tv12-page .tv12-search,
   .tv12-page .tv12-tab { transition: none !important; transform: none !important; }
+  .tv12-page .tv12-tab svg { transition: none !important; transform: none !important; }
   .tv12-page .tv12-tabs { scroll-behavior: auto; }
   .tv12-page .tv12-rail-dot { transition: none; }
 }
@@ -470,34 +520,6 @@
   .tv12-page .tv12-section-heading[data-searching="false"] { margin: 16px 0 12px; }
   .tv12-page .tv12-section-heading h3 { margin-bottom: 3px; }
 }
-/* A compact explanatory affordance appears only on hover/focus and does not
-   push any content, change card heights or add new client JS. */
-@media (hover:hover) and (pointer:fine) {
-  .tv12-page .tv12-card-arrow { position: relative; }
-  .tv12-page .tv12-card-arrow::after {
-    content: attr(data-hint);
-    position: absolute;
-    right: 0;
-    bottom: calc(100% + 8px);
-    z-index: 3;
-    padding: 5px 9px;
-    border-radius: 6px;
-    color: #fff;
-    background: #153b54;
-    font-size: .78rem;
-    font-weight: 650;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .15s ease;
-  }
-  .tv12-page .tv12-card:hover .tv12-card-arrow::after,
-  .tv12-page .tv12-card:focus-visible .tv12-card-arrow::after { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tv12-page .tv12-card-arrow::after { transition: none !important; }
-}
-
 /* Mid-sized screens: category labels remain beside their icons. */
 @media (min-width: 640px) and (max-width: 799px) {
   .tv12-page .tv12-tab { gap: 6px; padding-inline: 11px; }

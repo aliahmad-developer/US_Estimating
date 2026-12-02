@@ -13,7 +13,13 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TradesPage() {
   return (
-    <PageShell className="route-trades new-design" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Trades", path: "/trades" }]}>
+    <PageShell
+      className="route-trades new-design"
+      breadcrumbs={[
+        { name: "Home", path: "/" },
+        { name: "Trades", path: "/trades" },
+      ]}
+    >
       <TradesContent />
     </PageShell>
   );

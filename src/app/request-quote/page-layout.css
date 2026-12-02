@@ -1445,7 +1445,7 @@
 
 .route-quote .quote-layout .field input::placeholder,
 .route-quote .quote-layout .field textarea::placeholder {
-  color: #788b9c !important;
+  color: #596f80 !important;
 }
 
 .route-quote .quote-layout .field input:focus-visible,
@@ -1453,8 +1453,8 @@
 .route-quote .quote-layout .field textarea:focus-visible,
 .route-quote .quote-layout .document-method input:focus-visible {
   border-color: #2b729f !important;
-  outline: 3px solid #b5d6ea !important;
-  outline-offset: 1px;
+  outline: 2px solid #245b85 !important;
+  outline-offset: 2px;
 }
 
 .route-quote .quote-layout .document-method {

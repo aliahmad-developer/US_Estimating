@@ -914,7 +914,11 @@
 .route-contact .contact-support { grid-column: 1; grid-row: 2; min-width: 0; }
 .route-contact .contact-main .form-panel { grid-column: 2; grid-row: 1 / 3; min-width: 0; }
 .route-contact .field-hint, .route-contact .optional, .route-contact .method-content small { color: #526b7d; }
-.route-contact .field input::placeholder, .route-contact .field textarea::placeholder { color: #596f80; }
+.route-contact .field input::placeholder, .route-contact .field textarea::placeholder { color: #596f80; opacity: 1; }
+.route-contact .field :is(input, select, textarea):focus-visible {
+  outline: 2px solid #245b85;
+  outline-offset: 2px;
+}
 @media (max-width: 870px) {
   .route-contact .contact-main .inner-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 28px; }
   .route-contact .contact-main .inner-layout > * { grid-column: auto; grid-row: auto; max-width: none; }

@@ -10,413 +10,153 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+
 import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from "react";
+  samples,
+  filterSamples,
+  type CellStyle,
+  type PreviewSheet,
+  type WorkbookPreview,
+} from "./sample-catalog";
 
-/**
- * Self-contained, route-scoped sample viewer.
- * All quantities and rates are illustrative, NOT customer deliverables or quotations.
- * The previous samples-content.tsx is deliberately left untouched for safe rollback.
- */
-type SampleGroup = "general" | "division";
-type LineItem = readonly [
-  item: string,
-  unit: string,
-  quantity: number,
-  unitRate: number,
-];
-type Sample = {
-  id: string;
-  title: string;
-  group: SampleGroup;
-  description: string;
-  rows: readonly LineItem[];
-};
-type Sheet = "estimate" | "takeoff" | "summary";
-
-const examples: readonly Sample[] = [
-  {
-    id: "whole-project",
-    title: "Complete Project Estimate",
-    group: "general",
-    description:
-      "Materials, labor, equipment, and typical bid item breakdowns.",
-    rows: [
-      ["Cast-in-place concrete", "CY", 135, 165],
-      ["Structural framing", "TON", 22, 3260],
-      ["Interior partitions", "SF", 10400, 12.8],
-      ["Roofing membrane", "SF", 8250, 6.95],
-      ["HVAC ductwork", "LF", 725, 38],
-      ["Electrical fixtures", "EA", 118, 225],
-      ["Plumbing fixtures", "EA", 28, 680],
-      ["General installation labor", "HR", 840, 51],
-    ],
-  },
-  {
-    id: "quantity-takeoff",
-    title: "Quantity & Material Takeoff",
-    group: "general",
-    description: "Measured items and quantities prepared for scope review.",
-    rows: [
-      ["Concrete footings", "CY", 35.5, 165],
-      ["Slab-on-grade concrete", "CY", 92, 158],
-      ["Reinforcing steel", "LB", 16800, 1.42],
-      ["Wall sheathing", "SF", 9450, 2.95],
-      ["Supply ductwork", "LF", 485, 38],
-      ["Wall paint", "SF", 24000, 1.45],
-    ],
-  },
-  {
-    id: "concrete",
-    title: "Concrete",
-    group: "division",
-    description: "Footings, slabs, reinforcing steel, and formwork quantities.",
-    rows: [
-      ["Spread footings", "CY", 35.5, 165],
-      ["Slab on grade", "CY", 92, 158],
-      ["Grade beams", "CY", 24, 184],
-      ["Reinforcing steel", "LB", 16800, 1.42],
-      ["Formwork", "SF", 4650, 7.8],
-    ],
-  },
-  {
-    id: "demolition",
-    title: "Demolition",
-    group: "division",
-    description: "Selective removals, measured quantities, and disposal items.",
-    rows: [
-      ["Interior partitions", "SF", 4200, 3.75],
-      ["Suspended ceilings", "SF", 3800, 2.15],
-      ["Existing flooring", "SF", 3100, 2.65],
-      ["Concrete removal", "CY", 45, 105],
-      ["Disposal containers", "EA", 9, 440],
-    ],
-  },
-  {
-    id: "mep",
-    title: "Mechanical, Electrical & Plumbing",
-    group: "division",
-    description: "Representative HVAC, electrical, and plumbing scope items.",
-    rows: [
-      ["Supply ductwork", "LF", 485, 38],
-      ["Air diffusers", "EA", 28, 190],
-      ["LED fixtures", "EA", 96, 215],
-      ["Domestic piping", "LF", 390, 23],
-      ["Plumbing fixtures", "EA", 19, 680],
-    ],
-  },
-  {
-    id: "metal-framing",
-    title: "Metal Framing",
-    group: "division",
-    description: "Studs, tracks, headers, and installation measurements.",
-    rows: [
-      ["Metal studs", "EA", 620, 13.2],
-      ["Top/bottom track", "LF", 1980, 3.15],
-      ["Door headers", "EA", 24, 72],
-      ["Framing clips", "EA", 250, 5.5],
-      ["Installation labor", "HR", 310, 48],
-    ],
-  },
-  {
-    id: "roofing",
-    title: "Roofing",
-    group: "division",
-    description: "Roof membrane, insulation, flashing, and drainage.",
-    rows: [
-      ["Roof membrane", "SF", 12600, 4.65],
-      ["Rigid insulation", "SF", 12600, 3.2],
-      ["Metal flashing", "LF", 820, 15.5],
-      ["Roof drains", "EA", 12, 390],
-      ["Roof access hatch", "EA", 2, 1850],
-    ],
-  },
-  {
-    id: "wood",
-    title: "Wood Framing",
-    group: "division",
-    description: "Timber framing and sheathing takeoffs.",
-    rows: [
-      ["2×6 studs", "EA", 840, 8.6],
-      ["Floor joists", "EA", 215, 35],
-      ["Roof rafters", "EA", 148, 52],
-      ["Wall sheathing", "SF", 9450, 2.95],
-      ["Connectors", "EA", 460, 7.8],
-    ],
-  },
-  {
-    id: "millwork",
-    title: "Millwork",
-    group: "division",
-    description: "Cabinetry, countertops, trim, and joinery schedules.",
-    rows: [
-      ["Base cabinets", "LF", 168, 185],
-      ["Wall cabinets", "LF", 135, 165],
-      ["Countertop", "SF", 260, 92],
-      ["Wood trim", "LF", 890, 9.8],
-      ["Reception desk", "EA", 1, 8800],
-    ],
-  },
-  {
-    id: "masonry",
-    title: "Masonry",
-    group: "division",
-    description: "Masonry wall areas, grout, and reinforcement.",
-    rows: [
-      ["8 in CMU", "SF", 7100, 12.2],
-      ["Grouted cells", "CY", 42, 205],
-      ["Reinforcing steel", "LB", 3600, 1.55],
-      ["Bond beam", "LF", 680, 16.8],
-      ["Masonry labor", "HR", 450, 52],
-    ],
-  },
-  {
-    id: "finishes",
-    title: "Finishes & Drywall",
-    group: "division",
-    description: "Drywall, painting, flooring, and ceiling quantities.",
-    rows: [
-      ["Gypsum board", "SF", 18600, 2.85],
-      ["Joint finishing", "SF", 18600, 1.15],
-      ["Interior painting", "SF", 24000, 1.45],
-      ["Vinyl flooring", "SF", 7200, 5.6],
-      ["Acoustical ceilings", "SF", 5800, 6.4],
-    ],
-  },
-  {
-    id: "sitework",
-    title: "Sitework",
-    group: "division",
-    description: "Earthwork, aggregates, paving, and site utilities.",
-    rows: [
-      ["Excavation", "CY", 850, 22],
-      ["Compacted aggregate", "TON", 390, 38],
-      ["Asphalt paving", "SY", 1250, 56],
-      ["Storm drainage", "LF", 480, 92],
-      ["Curb and gutter", "LF", 760, 34],
-    ],
-  },
-] as const;
-
-const currency = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 2,
-});
-const quantity = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
-const sheets: readonly { key: Sheet; label: string }[] = [
-  { key: "estimate", label: "Cost estimate" },
-  { key: "takeoff", label: "Quantity takeoff" },
-  { key: "summary", label: "Summary" },
+const categories = [
+  "All samples",
+  ...new Set(samples.map((sample) => sample.category)),
 ];
 const zoomValues = [0.85, 1, 1.15] as const;
+const initialSample = samples[0]!;
 
-function SheetTable({
-  sample,
-  sheet,
-  zoom,
-}: {
-  sample: Sample;
-  sheet: Sheet;
-  zoom: number;
-}) {
-  const total = sample.rows.reduce(
-    (sum, [, , count, rate]) => sum + count * rate,
-    0,
+function sourceStyle(style?: CellStyle) {
+  return style
+    ? { color: style.color, backgroundColor: style.background ?? "#FFFFFF" }
+    : undefined;
+}
+
+function CellText({ value, style }: { value: string; style?: CellStyle }) {
+  return style?.runs ? (
+    <>
+      {style.runs.map((run, index) => (
+        <span key={index} style={{ color: run.color }}>
+          {run.text}
+        </span>
+      ))}
+    </>
+  ) : (
+    <>{value}</>
   );
+}
 
+function ViewSwitch({
+  summary,
+  onChange,
+}: {
+  summary: boolean;
+  onChange: (summary: boolean) => void;
+}) {
   return (
-    <div
-      className="ws-grid-scroll"
-      tabIndex={0}
-      aria-label={`${sample.title}: ${sheets.find((entry) => entry.key === sheet)?.label} worksheet, scroll to inspect`}
-    >
-      <table
-        className="ws-sheet"
-        aria-label={`${sample.title} — ${sheets.find((entry) => entry.key === sheet)?.label}`}
-        style={{ fontSize: `${12 * zoom}px` }}
+    <div className="ws-view-switch" role="group" aria-label="Worksheet view">
+      <button
+        type="button"
+        aria-pressed={!summary}
+        onClick={() => onChange(false)}
       >
-        <thead>
-          <tr className="ws-column-letters" aria-hidden="true">
-            <th>#</th>
-            <th>A</th>
-            <th>B</th>
-            <th>C</th>
-            <th>D</th>
-            <th>E</th>
-          </tr>
-          {sheet === "estimate" ? (
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">Description</th>
-              <th scope="col">Unit</th>
-              <th scope="col">Quantity</th>
-              <th scope="col">Unit rate</th>
-              <th scope="col">Amount</th>
-            </tr>
-          ) : sheet === "takeoff" ? (
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">Measured item</th>
-              <th scope="col">Basis</th>
-              <th scope="col">Unit</th>
-              <th scope="col">Quantity</th>
-              <th scope="col">Reference</th>
-            </tr>
-          ) : (
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">Summary item</th>
-              <th scope="col">Value</th>
-              <th scope="col">Status</th>
-              <th scope="col">Type</th>
-              <th scope="col">Source</th>
-            </tr>
-          )}
-        </thead>
-        <tbody>
-          {sheet === "summary" ? (
-            <>
-              <tr>
-                <th scope="row">1</th>
-                <td>Selected sample</td>
-                <td>{sample.title}</td>
-                <td>Example</td>
-                <td>Worksheet</td>
-                <td>General</td>
-              </tr>
-              <tr>
-                <th scope="row">2</th>
-                <td>Line items</td>
-                <td>{sample.rows.length}</td>
-                <td>Reviewed</td>
-                <td>Count</td>
-                <td>Sample</td>
-              </tr>
-              <tr>
-                <th scope="row">3</th>
-                <td>Currency</td>
-                <td>USD</td>
-                <td>Illustrative</td>
-                <td>Money</td>
-                <td>Sample</td>
-              </tr>
-              <tr className="ws-total-row">
-                <th scope="row">4</th>
-                <td>Example subtotal</td>
-                <td>{currency.format(total)}</td>
-                <td>Not a quote</td>
-                <td>Total</td>
-                <td>Sample</td>
-              </tr>
-            </>
-          ) : (
-            sample.rows.map(([item, unit, count, rate], index) => (
-              <tr key={`${sample.id}-${item}`}>
-                <th scope="row">{index + 1}</th>
-                <td>{item}</td>
-                {sheet === "estimate" ? (
-                  <>
-                    <td>{unit}</td>
-                    <td className="ws-number">{quantity.format(count)}</td>
-                    <td className="ws-number">{currency.format(rate)}</td>
-                    <td className="ws-number">
-                      {currency.format(count * rate)}
-                    </td>
-                  </>
-                ) : (
-                  <>
-                    <td>Measured scope</td>
-                    <td>{unit}</td>
-                    <td className="ws-number">{quantity.format(count)}</td>
-                    <td>Drawing / schedule</td>
-                  </>
-                )}
-              </tr>
-            ))
-          )}
-          {sheet === "estimate" && (
-            <tr className="ws-total-row">
-              <th scope="row">{sample.rows.length + 1}</th>
-              <td colSpan={4}>Illustrative subtotal</td>
-              <td className="ws-number">{currency.format(total)}</td>
-            </tr>
-          )}
-          {sheet === "takeoff" && (
-            <tr className="ws-note-row">
-              <th scope="row">{sample.rows.length + 1}</th>
-              <td colSpan={5}>
-                Quantities are illustrative examples, not measured client
-                project data.
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
+        Details
+      </button>
+      <button
+        type="button"
+        aria-pressed={summary}
+        onClick={() => onChange(true)}
+      >
+        Summary
+      </button>
     </div>
   );
 }
 
-function TabStrip({
-  active,
-  onChange,
-  idPrefix,
-}: {
-  active: Sheet;
-  onChange: (sheet: Sheet) => void;
-  idPrefix: string;
-}) {
-  function onTabKeyDown(
-    event: KeyboardEvent<HTMLButtonElement>,
-    index: number,
-  ) {
-    if (
-      event.key !== "ArrowRight" &&
-      event.key !== "ArrowLeft" &&
-      event.key !== "Home" &&
-      event.key !== "End"
-    )
-      return;
-    event.preventDefault();
-    const next =
-      event.key === "Home"
-        ? 0
-        : event.key === "End"
-          ? sheets.length - 1
-          : (index + (event.key === "ArrowRight" ? 1 : -1) + sheets.length) %
-            sheets.length;
-    const nextSheet = sheets[next];
-    if (!nextSheet) return;
-    onChange(nextSheet.key);
-    const buttons =
-      event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
-        "[role='tab']",
-      );
-    buttons?.[next]?.focus();
-  }
+function SheetTable({ sheet, zoom }: { sheet: PreviewSheet; zoom: number }) {
+  const header = sheet.header ? sheet.rows[0] : undefined;
+  const rows = header ? sheet.rows.slice(1) : sheet.rows;
+  const widths = sheet.columns.map((_, index) => {
+    const values = sheet.rows.map((row) => row.cells[index] ?? "");
+    const longest = Math.max(...values.map((value) => value.length));
+    return longest > 42 ? 290 : longest > 22 ? 190 : longest > 12 ? 136 : 92;
+  });
   return (
-    <div className="ws-sheet-tabs" role="tablist" aria-label="Worksheet tabs">
-      {sheets.map(({ key, label }, index) => (
-        <button
-          data-ui-press="button"
-          key={key}
-          type="button"
-          role="tab"
-          id={`${idPrefix}-${key}-tab`}
-          aria-controls={`${idPrefix}-panel`}
-          aria-selected={active === key}
-          tabIndex={active === key ? 0 : -1}
-          onClick={() => onChange(key)}
-          onKeyDown={(event) => onTabKeyDown(event, index)}
-        >
-          {label}
-        </button>
-      ))}
+    <div
+      className="ws-grid-scroll"
+      tabIndex={0}
+      aria-label={`${sheet.label}, scroll to inspect the worksheet excerpt`}
+    >
+      <table
+        className="ws-sheet ws-real-sheet"
+        style={{
+          fontSize: `${13 * zoom}px`,
+          width: 48 + widths.reduce((sum, width) => sum + width * zoom, 0),
+        }}
+      >
+        <caption className="ws-sr-only">
+          {sheet.label}: selected source worksheet rows
+        </caption>
+        <colgroup>
+          <col style={{ width: 48 }} />
+          {widths.map((width, index) => (
+            <col key={sheet.columns[index]} style={{ width: width * zoom }} />
+          ))}
+        </colgroup>
+        <thead>
+          <tr className="ws-column-letters">
+            <th scope="col">Row</th>
+            {sheet.columns.map((column) => (
+              <th scope="col" key={column}>
+                {column}
+              </th>
+            ))}
+          </tr>
+          {header && (
+            <tr>
+              <th scope="row">{header.number}</th>
+              {header.cells.map((cell, index) => (
+                <th
+                  scope="col"
+                  key={sheet.columns[index]}
+                  style={sourceStyle(header.styles?.[index])}
+                >
+                  <CellText value={cell} style={header.styles?.[index]} />
+                </th>
+              ))}
+            </tr>
+          )}
+        </thead>
+        <tbody>
+          {rows.map((row) => {
+            const populated = row.cells.filter(Boolean);
+            const section =
+              populated.length === 1 &&
+              /[A-Za-z]/.test(populated[0] ?? "") &&
+              !/^[-+]?\d/.test(populated[0] ?? "");
+            return (
+              <tr
+                key={row.number}
+                className={section ? "ws-source-section" : undefined}
+              >
+                <th scope="row">{row.number}</th>
+                {row.cells.map((cell, index) => (
+                  <td
+                    key={sheet.columns[index]}
+                    className={
+                      /^-?[$]?[\d,.]+%?$/.test(cell) ? "ws-number" : undefined
+                    }
+                    style={sourceStyle(row.styles?.[index])}
+                  >
+                    <CellText value={cell} style={row.styles?.[index]} />
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -458,11 +198,14 @@ function lockPageScroll() {
 }
 
 export default function WorkSamplesViewer() {
-  const [group, setGroup] = useState<SampleGroup>("general");
+  const [category, setCategory] = useState("All samples");
   const [query, setQuery] = useState("");
-  const [sampleId, setSampleId] = useState(examples[0].id);
-  const [sheet, setSheet] = useState<Sheet>("estimate");
+  const [sampleId, setSampleId] = useState(initialSample.id);
+  const [preview, setPreview] = useState<WorkbookPreview | null>(null);
+  const [failedId, setFailedId] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
   const [zoomIndex, setZoomIndex] = useState(1);
+  const [summaryView, setSummaryView] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const libraryToggleRef = useRef<HTMLButtonElement>(null);
@@ -470,18 +213,43 @@ export default function WorkSamplesViewer() {
   const unlockScrollRef = useRef<(() => void) | null>(null);
   const openButtonRef = useRef<HTMLButtonElement>(null);
   const current =
-    examples.find((sample) => sample.id === sampleId) ?? examples[0]!;
+    samples.find((sample) => sample.id === sampleId) ?? initialSample;
   const visibleSamples = useMemo(
-    () =>
-      examples.filter(
-        (sample) =>
-          sample.group === group &&
-          `${sample.title} ${sample.description}`
-            .toLowerCase()
-            .includes(query.trim().toLowerCase()),
-      ),
-    [group, query],
+    () => filterSamples(category, query),
+    [category, query],
   );
+  const activePreview = preview?.id === current.id ? preview : null;
+  const showSummary = summaryView && current.hasSummary;
+  const selectedSheet = showSummary
+    ? activePreview?.summary
+    : activePreview?.sheets[0];
+  const failed = failedId === current.id && !activePreview;
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`/work-sample-previews/${sampleId}.json`, {
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("Preview unavailable");
+        return response.json() as Promise<WorkbookPreview>;
+      })
+      .then((data) => {
+        if (
+          data.id !== sampleId ||
+          data.sheets.length !== 1 ||
+          Boolean(data.summary) !==
+            Boolean(
+              samples.find((sample) => sample.id === sampleId)?.hasSummary,
+            )
+        )
+          throw new Error("Invalid preview");
+        if (!controller.signal.aborted) setPreview(data);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailedId(sampleId);
+      });
+    return () => controller.abort();
+  }, [sampleId, retry]);
   const zoom = zoomValues[zoomIndex] ?? 1;
 
   useEffect(
@@ -506,8 +274,12 @@ export default function WorkSamplesViewer() {
   }, [isExpanded]);
 
   function selectSample(id: string) {
+    const next = samples.find((sample) => sample.id === id);
+    if (!next) return;
+    if (id === sampleId && failed) setRetry((value) => value + 1);
+    if (id !== sampleId) setSummaryView(false);
     setSampleId(id);
-    setSheet("estimate");
+    setFailedId(null);
     // Only collapse on the narrow layout. On desktop the library remains available.
     if (libraryToggleRef.current?.getClientRects().length) {
       setLibraryOpen(false);
@@ -545,8 +317,10 @@ export default function WorkSamplesViewer() {
         <div className="ws-wrap">
           <div className="ws-workspace-heading">
             <div>
-              <p className="ws-eyebrow">WORKBOOK PREVIEW</p>
-              <h2 id="ws-viewer-title">Explore sample worksheets</h2>
+              <h2 id="ws-viewer-title">Explore work samples</h2>
+              <p className="ws-intro-note">
+                Choose a project or trade to see a representative excerpt.
+              </p>
             </div>
           </div>
 
@@ -579,28 +353,38 @@ export default function WorkSamplesViewer() {
               <div className="ws-library-controls" id="ws-library-controls">
                 <div className="ws-library-heading">
                   <h3>Select a sample</h3>
-                  <p>Browse available examples</p>
+                  <p>{samples.length} samples by project or trade</p>
                 </div>
-                <div
-                  className="ws-category-filters"
-                  aria-label="Sample categories"
-                >
-                  <button
-                    data-ui-press="button"
-                    type="button"
-                    aria-pressed={group === "general"}
-                    onClick={() => setGroup("general")}
+                <div className="ws-category-select">
+                  <label htmlFor="ws-category">Project or trade</label>
+                  <select
+                    id="ws-category"
+                    value={category}
+                    onChange={(event) => {
+                      const nextCategory = event.target.value;
+                      setCategory(nextCategory);
+                      const matches = filterSamples(nextCategory, query);
+                      if (
+                        matches.length &&
+                        !matches.some((item) => item.id === sampleId)
+                      ) {
+                        setSummaryView(false);
+                        setSampleId(matches[0]!.id);
+                        setFailedId(null);
+                      }
+                    }}
                   >
-                    General
-                  </button>
-                  <button
-                    data-ui-press="button"
-                    type="button"
-                    aria-pressed={group === "division"}
-                    onClick={() => setGroup("division")}
-                  >
-                    Divisions
-                  </button>
+                    {categories.map((item) => (
+                      <option key={item} value={item}>
+                        {item} (
+                        {item === "All samples"
+                          ? samples.length
+                          : samples.filter((sample) => sample.category === item)
+                              .length}
+                        )
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 <div className="ws-search">
                   <Search size={17} aria-hidden="true" />
@@ -610,7 +394,7 @@ export default function WorkSamplesViewer() {
                   <input
                     id="ws-search-input"
                     type="search"
-                    placeholder="Find a sample"
+                    placeholder="Search samples"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     autoComplete="off"
@@ -619,15 +403,34 @@ export default function WorkSamplesViewer() {
                 <div className="ws-list-meta" aria-live="polite">
                   {visibleSamples.length}{" "}
                   {visibleSamples.length === 1 ? "sample" : "samples"} available
+                  {!visibleSamples.some(
+                    (sample) => sample.id === current.id,
+                  ) && (
+                    <span className="ws-filter-note">
+                      {" "}
+                      · Current preview retained
+                    </span>
+                  )}
                 </div>
                 <div
                   className="ws-library-list"
                   aria-label="Available work samples"
                 >
                   {visibleSamples.length === 0 && (
-                    <p className="ws-empty">
-                      No matching examples. Try another search.
-                    </p>
+                    <div className="ws-empty">
+                      No matching samples. Try a different search or clear the
+                      filters.
+                      <button
+                        type="button"
+                        className="ws-reset"
+                        onClick={() => {
+                          setQuery("");
+                          setCategory("All samples");
+                        }}
+                      >
+                        Clear filters
+                      </button>
+                    </div>
                   )}
                   {visibleSamples.map((sample) => (
                     <button
@@ -643,7 +446,7 @@ export default function WorkSamplesViewer() {
                       </span>
                       <span>
                         <strong>{sample.title}</strong>
-                        <small>{sample.description}</small>
+                        <small>{sample.category}</small>
                       </span>
                       <ChevronRight
                         size={15}
@@ -659,15 +462,19 @@ export default function WorkSamplesViewer() {
             <section className="ws-viewer" aria-label="Selected worksheet">
               <div className="ws-viewer-heading">
                 <div>
-                  <p className="ws-viewer-kicker">
-                    {current.group === "general"
-                      ? "GENERAL ESTIMATE"
-                      : "CONSTRUCTION DIVISION"}
-                  </p>
                   <h3>{current.title}</h3>
-                  <p>{current.description}</p>
+                  <dl className="ws-project-meta">
+                    <div>
+                      <dt>Project ID</dt>
+                      <dd>{current.projectId}</dd>
+                    </div>
+                    <div>
+                      <dt>Scope</dt>
+                      <dd>{current.scope}</dd>
+                    </div>
+                  </dl>
                 </div>
-                <span className="ws-read-only">READ-ONLY PREVIEW</span>
+                <span className="ws-read-only">Read-only excerpt</span>
               </div>
               <div className="ws-viewer-toolbar">
                 <div className="ws-file-label">
@@ -679,8 +486,17 @@ export default function WorkSamplesViewer() {
                     />
                   </span>
                   <div>
-                    <strong>{current.id}.xlsx</strong>
-                    <small>Example workbook · not a client file</small>
+                    {current.hasSummary ? (
+                      <ViewSwitch
+                        summary={showSummary}
+                        onChange={setSummaryView}
+                      />
+                    ) : (
+                      <>
+                        <strong>{current.sheets[0]?.label}</strong>
+                        <small>Worksheet excerpt</small>
+                      </>
+                    )}
                   </div>
                 </div>
                 <div className="ws-actions">
@@ -719,6 +535,7 @@ export default function WorkSamplesViewer() {
                     className="ws-fullscreen-button"
                     type="button"
                     onClick={openDialog}
+                    disabled={!selectedSheet}
                     aria-label="Expand worksheet"
                     title="Expand worksheet"
                   >
@@ -728,29 +545,58 @@ export default function WorkSamplesViewer() {
               </div>
               <div
                 className="ws-content-panel"
-                role="tabpanel"
-                id="ws-inline-panel"
-                aria-labelledby={`ws-inline-${sheet}-tab`}
+                role="region"
+                aria-label="Worksheet preview"
               >
-                <SheetTable sample={current} sheet={sheet} zoom={zoom} />
+                {selectedSheet ? (
+                  <SheetTable
+                    key={`${current.id}-${showSummary ? "summary" : "details"}`}
+                    sheet={selectedSheet}
+                    zoom={zoom}
+                  />
+                ) : (
+                  <div className="ws-load-state" role="status">
+                    {failed ? (
+                      <>
+                        <p>We couldn’t load this worksheet preview.</p>
+                        <button
+                          type="button"
+                          className="ws-reset"
+                          onClick={() => {
+                            setFailedId(null);
+                            setRetry((value) => value + 1);
+                          }}
+                        >
+                          Try again
+                        </button>
+                      </>
+                    ) : (
+                      <p>Loading worksheet…</p>
+                    )}
+                  </div>
+                )}
               </div>
-              <TabStrip
-                active={sheet}
-                onChange={setSheet}
-                idPrefix="ws-inline"
-              />
               <div className="ws-viewer-footnote">
-                <span>Horizontal and vertical scrolling supported</span>
-                <span>Illustrative data only</span>
+                <span>
+                  {showSummary
+                    ? "Source totals · Not a sum of preview rows"
+                    : "Representative excerpt · Scroll to explore"}
+                </span>
+                {selectedSheet && (
+                  <span>
+                    {selectedSheet.rows.length - (selectedSheet.header ? 1 : 0)}{" "}
+                    sample rows
+                  </span>
+                )}
               </div>
             </section>
           </div>
           <p className="ws-disclaimer">
-            These worksheets are demonstrations of layout and scope only.
-            Quantities and rates are illustrative, not actual customer records,
-            bids, or pricing proposals. Division examples include concrete,
-            demolition, MEP, metal and wood framing, roofing, millwork, masonry,
-            finishes and sitework.
+            Selected worksheet excerpts, not complete project estimates. Row and
+            column references are retained; identifying details may be omitted.
+            Project IDs are public sample references, not original client IDs.
+            Historical values are for reference only, not current quotations.
+            Blank or zero costs may indicate unpriced items.
           </p>
         </div>
       </section>
@@ -772,7 +618,9 @@ export default function WorkSamplesViewer() {
           <div className="ws-dialog-header">
             <div>
               <h2 id="ws-dialog-title">{current.title}</h2>
-              <p>Expanded read-only worksheet</p>
+              <p>
+                {current.projectId} · {current.scope}
+              </p>
             </div>
             <button
               data-ui-press="button"
@@ -786,19 +634,27 @@ export default function WorkSamplesViewer() {
           </div>
           {isExpanded && (
             <div className="ws-dialog-viewer">
+              {current.hasSummary && (
+                <div className="ws-dialog-switch">
+                  <ViewSwitch summary={showSummary} onChange={setSummaryView} />
+                  <span>
+                    {showSummary ? "Source totals" : "Worksheet excerpt"}
+                  </span>
+                </div>
+              )}
               <div
                 className="ws-content-panel"
-                role="tabpanel"
-                id="ws-expanded-panel"
-                aria-labelledby={`ws-expanded-${sheet}-tab`}
+                role="region"
+                aria-label="Expanded worksheet preview"
               >
-                <SheetTable sample={current} sheet={sheet} zoom={zoom} />
+                {selectedSheet && (
+                  <SheetTable
+                    key={`${current.id}-${showSummary ? "summary" : "details"}`}
+                    sheet={selectedSheet}
+                    zoom={zoom}
+                  />
+                )}
               </div>
-              <TabStrip
-                active={sheet}
-                onChange={setSheet}
-                idPrefix="ws-expanded"
-              />
             </div>
           )}
         </div>

@@ -4,6 +4,13 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { renderCustomerAcknowledgement, renderInternalNotification, type EmailInquiry } from "./inquiry-email-templates";
 
 import { renderCustomerAcknowledgementV4, renderInternalNotificationV4 } from "./inquiry-email-templates-v4";
+import { renderCustomerAcknowledgementV5, renderInternalNotificationV5 } from "./inquiry-email-templates-v5";
+import { renderCustomerAcknowledgementV6, renderInternalNotificationV6, inlineBrandLogoV6 } from "./inquiry-email-templates-v6";
+import { renderCustomerAcknowledgementV7, renderInternalNotificationV7 } from "./inquiry-email-templates-v7";
+
+import { renderCustomerAcknowledgementV8, renderInternalNotificationV8, inlineBrandLogoV8 } from "./inquiry-email-templates-v8";
+import { renderCustomerAcknowledgementV9, renderInternalNotificationV9 } from "./inquiry-email-templates-v9";
+import { renderCustomerAcknowledgementV10, renderInternalNotificationV10 } from "./inquiry-email-templates-v10";
 
 export const sha256 = (value: string) => createHash("sha256").update(value, "utf8").digest("hex");
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -102,9 +109,15 @@ export function prepareEmail(job: EmailJob, row: Record<string, unknown>, config
   const metadata = kind === "quote" ? validateAttachments(parent!, row.attachments) : [];
   if (metadata.length !== attachments.length || metadata.some((a, i) => a.original_name !== attachments[i].filename || a.content_type !== attachments[i].content_type || Buffer.from(attachments[i].content, "base64").length !== a.size_bytes)) throw new Error("incomplete_attachments");
   if (kind === "quote" && (!metadata.length && !planLink || row.documents_deleted_at)) throw new Error("quote_documents_unavailable");
-  let current, legacy;
+  let current, legacy, branded, embedded, compact, optimized, resized, widened;
   if (!internal) {
     current = renderCustomerAcknowledgementV4(kind, row.reference, attachments.length, planLink);
+    compact = () => renderCustomerAcknowledgementV7(kind, row.reference as string, attachments.length, planLink);
+    optimized = () => renderCustomerAcknowledgementV8(kind, row.reference as string, attachments.length, planLink);
+    resized = () => renderCustomerAcknowledgementV9(kind, row.reference as string, attachments.length, planLink);
+    widened = () => renderCustomerAcknowledgementV10(kind, row.reference as string, attachments.length, planLink);
+    embedded = () => renderCustomerAcknowledgementV6(kind, row.reference as string, attachments.length, planLink);
+    branded = () => renderCustomerAcknowledgementV5(kind, row.reference as string, attachments.length, planLink);
     legacy = () => renderCustomerAcknowledgement(kind, row.reference as string, attachments.length, planLink);
   } else {
     const base = { fullName: textField(row.full_name, 120) ?? "Not supplied", email: row.email, phone: optionalPhone(row.phone) };
@@ -116,23 +129,43 @@ export function prepareEmail(job: EmailJob, row: Record<string, unknown>, config
       trades: textField(row.trades, 400), planLink, notes: textField(row.notes, 3000),
     };
     current = renderInternalNotificationV4(inquiry, row.reference, attachments.length);
+    compact = () => renderInternalNotificationV7(inquiry, row.reference as string, attachments.length);
+    optimized = () => renderInternalNotificationV8(inquiry, row.reference as string, attachments.length);
+    resized = () => renderInternalNotificationV9(inquiry, row.reference as string, attachments.length);
+    widened = () => renderInternalNotificationV10(inquiry, row.reference as string, attachments.length);
+    embedded = () => renderInternalNotificationV6(inquiry, row.reference as string, attachments.length);
+    branded = () => renderInternalNotificationV5(inquiry, row.reference as string, attachments.length);
     legacy = () => renderInternalNotification(inquiry, row.reference as string, attachments.length);
   }
   // Hash the exact wire body, including attachment bytes and recipient. Never persist the body.
-  const serialize = (template: typeof current) => {
+  const serialize = (template: typeof current, inlineLogo?: typeof inlineBrandLogoV6 | typeof inlineBrandLogoV8) => {
+    const outgoingAttachments = inlineLogo ? [...attachments, inlineLogo] : attachments;
     const body = JSON.stringify({ from: config.from, to: [internal ? config.notifyTo : row.email], reply_to: internal ? row.email : config.replyTo, ...template,
-      ...(attachments.length ? { attachments } : {}), tags: [{ name: "inquiry_job", value: job.id }] });
+      ...(outgoingAttachments.length ? { attachments: outgoingAttachments } : {}), tags: [{ name: "inquiry_job", value: job.id }] });
     return { body, digest: sha256(body) };
   };
-  const prepared = serialize(current);
+  // New sends use the branded renderer; retries reproduce their original payload.
+  const preferred = serialize(widened(), inlineBrandLogoV8);
   if (job.attempt_count > 0) {
     if (!priorDigest || !/^[0-9a-f]{64}$/.test(priorDigest)) throw new Error("missing_retry_digest");
-    if (prepared.digest === priorDigest) return prepared;
+    if (preferred.digest === priorDigest) return preferred;
+    const previousResized = serialize(resized(), inlineBrandLogoV8);
+    if (previousResized.digest === priorDigest) return previousResized;
+    const previousOptimized = serialize(optimized(), inlineBrandLogoV8);
+    if (previousOptimized.digest === priorDigest) return previousOptimized;
+    const previousCompact = serialize(compact(), inlineBrandLogoV6);
+    if (previousCompact.digest === priorDigest) return previousCompact;
+    const previousInline = serialize(embedded(), inlineBrandLogoV6);
+    if (previousInline.digest === priorDigest) return previousInline;
+    const hostedBrand = serialize(branded());
+    if (hostedBrand.digest === priorDigest) return hostedBrand;
+    const alternate = serialize(current);
+    if (alternate.digest === priorDigest) return alternate;
     const previous = serialize(legacy());
     if (previous.digest === priorDigest) return previous;
-    // Return the new digest to the existing database retry guard. It fences any mismatch.
+    // Existing database retry guard fences any unmatched digest.
   }
-  return prepared;
+  return preferred;
 }
 export type SendOutcome = { outcome: "accepted" | "retry" | "failed_permanent" | "ambiguous"; providerId?: string; errorCode?: string; retryAfter?: number; stop?: boolean };
 const retryDelay = (attempts: number) => Math.min(3600, 60 * 2 ** Math.min(attempts, 5));

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
 const links = [
@@ -34,20 +35,20 @@ export default function SiteFooter() {
   return (
     <footer id="footer" className="global-footer border-t border-[#c8d7e2] bg-[#e8eff4] text-[#405d72]">
       <div className="shell-container">
-        <div className="grid gap-y-3 py-4 sm:grid-cols-2 sm:gap-y-4 sm:py-5 sm:gap-x-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start lg:gap-x-8 lg:py-7">
-          <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-            <Link href="/" prefetch={false} className={`inline-flex items-center gap-2.5 text-[#173b57] ${interactionClass}`}>
-              <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-md border-[1.5px] border-[#235e8c] bg-white/50 text-[11px] font-black">US</span>
-              <span className="text-[15px] font-extrabold tracking-tight">US ESTIMATING</span>
+        <div className="footer-primary-grid grid gap-y-3 py-4 sm:grid-cols-2 sm:gap-y-4 sm:py-5 sm:gap-x-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start lg:gap-x-8 lg:py-7">
+          <div className="footer-brand-block min-w-0 sm:col-span-2 lg:col-span-1">
+            <Link href="/" prefetch={false} className={`inline-flex min-h-11 items-center gap-2.5 text-[#173b57] ${interactionClass}`}>
+              <Image src="/brand/logo.svg" alt="US Estimating home" width={332} height={109}
+                unoptimized className="h-[34.14px] w-[110px] max-w-full object-fill sm:h-[36.77px] sm:w-[120px]" />
             </Link>
             <p className="mt-2 max-w-sm text-[13px] leading-[1.6] text-[#405d72] lg:max-w-[280px]">
               Construction cost estimates, takeoffs, scheduling and planning support.
             </p>
           </div>
 
-          <nav aria-label="Footer navigation" className="min-w-0 border-t border-[#c8d7e2] pt-3 sm:border-0 sm:pt-0">
+          <nav aria-label="Footer navigation" className="footer-nav min-w-0 border-t border-[#c8d7e2] pt-3 sm:border-0 sm:pt-0">
             <FooterHeading>Quick links</FooterHeading>
-            <ul className="grid grid-cols-3 gap-x-2 gap-y-0.5 sm:gap-x-3">
+            <ul className="footer-nav-list grid grid-cols-3 gap-x-2 gap-y-0.5 sm:gap-x-3">
               {links.map((link) => (
                 <li key={link.href} className="min-w-0">
                   <Link
@@ -64,7 +65,7 @@ export default function SiteFooter() {
             </ul>
           </nav>
 
-          <div className="min-w-0 border-t border-[#c8d7e2] pt-3 sm:border-0 sm:pt-0">
+          <div className="footer-contact min-w-0 border-t border-[#c8d7e2] pt-3 sm:border-0 sm:pt-0">
             <FooterHeading>Get in touch</FooterHeading>
             <address className="footer-contact-details space-y-0.5 not-italic">
               <a href="tel:+17187178306" className={`${contactClass} ${interactionClass}`}>
@@ -85,7 +86,7 @@ export default function SiteFooter() {
       </div>
 
       <div className="border-t border-[#c8d7e2] bg-[#dce6ee]">
-        <div className="shell-container flex flex-wrap items-center justify-between gap-x-5 gap-y-0.5 py-2 text-[12px] leading-5">
+        <div className="shell-container footer-legal flex flex-wrap items-center justify-between gap-x-5 gap-y-0.5 py-2 text-[12px] leading-5">
           <p className="py-1">© {new Date().getFullYear()} US Estimating</p>
           <div className="flex flex-wrap items-center gap-x-4">
             <Link href="/privacy" prefetch={false} className={`inline-flex min-h-11 items-center lg:min-h-7 ${interactionClass}`}>

@@ -155,27 +155,31 @@
   background: #c77b3d;
   opacity: .85;
 }
-#global-mobile-menu :is(.global-mobile-sub, .global-mobile-link, .global-mobile-services-overview):hover {
-  background: transparent;
-  box-shadow: none;
-  color: #a35320;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
+@media (hover: hover) and (pointer: fine) {
+  #global-mobile-menu :is(.global-mobile-sub, .global-mobile-link, .global-mobile-services-overview):hover {
+    background: transparent;
+    box-shadow: none;
+    color: #a35320;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
 }
 #global-mobile-menu :is(.global-mobile-sub, .global-mobile-link, .global-mobile-services-overview):is([aria-current="page"], [data-section-active="true"]) {
   background: transparent;
   box-shadow: none;
-  color: #164d73;
-  font-weight: 700;
+  color: #a35320;
   text-decoration: underline;
-  text-decoration-color: #c67a3e;
+  text-decoration-color: #f3a150;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 6px;
 }
 #global-mobile-menu :is(.global-mobile-sub, .global-mobile-link, .global-mobile-services-overview):active {
   color: #a35320;
   background-color: #edf4f8;
+}
+#global-mobile-menu :is([aria-current="page"], [data-section-active="true"]) .global-mobile-link-icon {
+  color: #a35320;
 }
 #global-mobile-menu [aria-current="page"].global-mobile-sub::before {
   background: #a35320;
@@ -189,6 +193,33 @@
 @media (max-width: 360px) {
   #global-mobile-menu .global-mobile-inner { padding: 18px 14px 24px; }
   #global-mobile-menu .global-mobile-services-list { margin-left: 26px; }
+}
+
+/* Let contact values use the full phone width; navigation alone uses columns. */
+@media (max-width: 639px) {
+  .global-footer .footer-primary-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 20px;
+  }
+  .global-footer .footer-brand-block,
+  .global-footer .footer-nav,
+  .global-footer .footer-contact { grid-column: 1 / -1; min-width: 0; }
+  .global-footer .footer-brand-block p { font-size: 14px; line-height: 1.6; }
+  .global-footer :is(.footer-nav, .footer-contact) { padding-top: 12px; }
+  .global-footer :is(.footer-nav, .footer-contact) h2 { font-size: 16px; margin-bottom: 4px; }
+  .global-footer .footer-nav-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .global-footer .footer-nav-list a { font-size: 15px; min-height: 44px; }
+  .global-footer .footer-contact-details { display: block; }
+  .global-footer .footer-contact-details > * {
+    min-width: 0; min-height: 44px; font-size: 15px; line-height: 1.5;
+  }
+  .global-footer .footer-contact-details > div { min-height: 32px; }
+  .global-footer .footer-contact-details svg { width: 18px; height: 18px; }
+  .global-footer .footer-contact-details span { min-width: 0; overflow-wrap: anywhere; }
+  .global-footer .footer-legal { display: grid; justify-content: start; gap: 0; padding-block: 8px; }
+  .global-footer .footer-legal p { font-size: 13px; }
+  .global-footer .footer-legal a { font-size: 14px; min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .global-services-dropzone, .global-services-dropzone > #global-services-dropdown,

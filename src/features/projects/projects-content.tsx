@@ -14,7 +14,7 @@ export default function ProjectsContent() {
     settled: number[];
   }>({ index: 0, target: 0, requested: [0], settled: [] });
   const { index, target, requested } = selection;
-  const touchStart = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const project = portfolioRecords[index];
   const move = useCallback((delta: number) => {
     setSelection(previous => {
@@ -44,12 +44,24 @@ export default function ProjectsContent() {
         <Link href="/request-quote" className="pv6-intro-link">Plan your next project <Send size={17} strokeWidth={1.8} aria-hidden="true"/></Link>
       </header>
 
-      <section className="pv6-feature" aria-label="Featured project" onTouchStart={event => {touchStart.current = event.touches[0]?.clientX ?? null;}} onTouchEnd={event => {
-        if(touchStart.current===null) return;
-        const dx = (event.changedTouches[0]?.clientX ?? touchStart.current) - touchStart.current;
-        touchStart.current = null;
-        if(Math.abs(dx)>65) move(dx<0?1:-1);
-      }}>
+      <section className="pv6-feature" aria-label="Featured project"
+        onTouchStart={event => {
+          const touch = event.touches[0];
+          const interactive = (event.target as Element).closest("a, button, input, textarea, select");
+          touchStart.current = event.touches.length === 1 && touch && !interactive
+            ? { x: touch.clientX, y: touch.clientY }
+            : null;
+        }}
+        onTouchEnd={event => {
+          const start = touchStart.current;
+          touchStart.current = null;
+          const touch = event.changedTouches[0];
+          if (!start || !touch || event.touches.length) return;
+          const dx = touch.clientX - start.x;
+          const dy = touch.clientY - start.y;
+          if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
+        }}
+        onTouchCancel={() => { touchStart.current = null; }}>
         <div className={`pv6-media ${project.id==='commercial'?'is-wide':'is-portrait'}`} aria-busy={target !== index}>
           {portfolioRecords.map((item,i)=>requested.includes(i) && <div key={item.id} className={`pv6-image-layer ${i===index?'is-current':''}`} aria-hidden={i!==index}>
             <ImageLoadingPlaceholder />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import PageShell from "@/components/layout/page-shell";
 import { pageMetadata } from "@/lib/seo";
 import WorkSamplesViewer from "@/features/work-samples/work-samples-viewer";
@@ -9,7 +9,7 @@ import "./work-samples.css";
 
 const title = "Construction Estimating Work Samples";
 const description =
-  "Browse illustrative construction cost estimates and quantity takeoffs, including concrete, roofing, framing, finishes and MEP worksheets.";
+  "Explore construction cost estimate and quantity takeoff excerpts by project type and trade, including concrete, framing, finishes and MEP.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -26,10 +26,9 @@ export default function WorkSamplesPage() {
             <div className="ws-hero-copy">
               <nav className="design-breadcrumb ws-breadcrumb" aria-label="Breadcrumb"><Link href="/" prefetch={false}>Home</Link><span aria-hidden="true">/</span><span aria-current="page">Work Samples</span></nav>
               <div className="ws-hero-message">
-                <p className="ws-eyebrow">CONSTRUCTION ESTIMATES & QUANTITY TAKEOFFS</p>
+                
                 <h1 id="ws-page-title">See the work <span>behind the numbers.</span></h1>
-                <p className="ws-hero-description">Explore read-only examples of the worksheets we prepare for construction projects. Browse sample scopes, review quantities, and switch between worksheet views.</p>
-                <a className="ws-hero-link" href="#sample-viewer">Explore sample worksheets <span aria-hidden="true" className="site-inline-icon site-action-icon site-action-icon--down"><ArrowDown size={16} strokeWidth={1.8} /></span></a>
+                <p className="ws-hero-description">See representative excerpts from project estimates and trade takeoffs, including quantities, cost breakdowns and the level of detail you can expect.</p>
               </div>
             </div>
             <picture className="ws-hero-graphic">

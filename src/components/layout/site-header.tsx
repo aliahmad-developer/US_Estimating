@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowUpRight, BriefcaseBusiness, Building2, ChevronDown, FileSpreadsheet, Info, Layers3, Mail, Menu, X, Send } from "lucide-react";
@@ -194,10 +195,10 @@ export default function SiteHeader() {
     <header ref={header} id="site-header" data-hidden="false" data-scrolled="false"
       className="global-header fixed inset-x-0 top-0 z-[90] h-[76px] border-b border-[#d9e3eb]/85 bg-white/95 backdrop-blur-lg transition-transform duration-300 data-[hidden=true]:-translate-y-full data-[scrolled=true]:shadow-[0_12px_36px_rgba(16,44,73,.08)]">
       <div className="shell-container flex h-full items-center justify-between gap-5">
-        <Link href="/" prefetch={false} className="global-brand flex shrink-0 items-center gap-3 text-[#153b5a]">
+        <Link href="/" prefetch={false} className="global-brand flex min-h-11 shrink-0 items-center gap-3 text-[#153b5a]">
           <span className="sr-only">US Estimating home</span>
-          <span aria-hidden="true" className="grid size-10 place-items-center rounded-lg border-2 border-[#245b85] text-[14px] font-extrabold tracking-[-.03em]">US</span>
-          <span aria-hidden="true" className="global-brand-copy flex flex-col leading-tight"><strong className="text-[17px] font-extrabold tracking-[-.025em]">US ESTIMATING</strong><small className="mt-[3px] text-[9px] font-bold uppercase tracking-[.15em] text-[#6f8799]">Construction Services</small></span>
+          <Image src="/brand/logo.svg" alt="" width={332} height={109}
+            unoptimized className="h-[31.52px] w-[102px] object-fill sm:h-[36.77px] sm:w-[120px]" />
         </Link>
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 xl:flex">
           <div ref={servicesGroup} className="global-services-group relative flex items-center"

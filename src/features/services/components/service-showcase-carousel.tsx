@@ -48,7 +48,7 @@ export default function ServiceShowcaseCarousel() {
   const [reduceMotion, setReduceMotion] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const touchStart = useRef<{ x: number; y: number; identifier: number } | null>(null);
 
   // Clear idle timeouts on unmount; each interaction refreshes its own timer.
   useEffect(() => () => {
@@ -174,14 +174,18 @@ export default function ServiceShowcaseCarousel() {
       onTouchStart={(event) => {
         setTouching(true);
         const t = event.touches[0];
-        touchStart.current = { x: t.clientX, y: t.clientY };
+        const interactive = (event.target as Element).closest("a, button, input, textarea, select, summary");
+        touchStart.current = event.touches.length === 1 && t && !interactive
+          ? { x: t.clientX, y: t.clientY, identifier: t.identifier }
+          : null;
       }}
       onTouchEnd={(event) => {
-        setTouching(false);
+        setTouching(event.touches.length > 0);
         const start = touchStart.current;
         touchStart.current = null;
-        if (!start) return;
-        const t = event.changedTouches[0];
+        if (!start || event.touches.length) return;
+        const t = Array.from(event.changedTouches).find((touch) => touch.identifier === start.identifier);
+        if (!t) return;
         const dx = t.clientX - start.x;
         const dy = t.clientY - start.y;
         if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);

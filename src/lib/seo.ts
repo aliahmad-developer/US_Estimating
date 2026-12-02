@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { canonicalUrl, isIndexablePage } from "@/lib/seo-policy";
 
-const socialImage = {
-  url: "/visuals/estimating-desk.webp",
-  width: 1536,
-  height: 1024,
-  alt: "Construction plans, measuring tools, and estimating documents on a worktable",
+export const socialImage = {
+  url: "/brand/open-graph.png",
+  width: 1200,
+  height: 630,
+  alt: "US Estimating — construction estimating and quantity takeoffs",
 };
 
 type PageMetadataOptions = {
