@@ -1,65 +1,122 @@
-US ESTIMATING — DEEP OPTIMIZATION / RELEASE CANDIDATE
+# US Estimating
 
-BASELINE
-Reconstructed from src.rar + public.rar + last Evidence-Based Optimization patch,
-and the uploaded Next configuration. Latest Lighthouse reports are desktop and
-contain development-only chunks; they are not production baseline measurements.
+A responsive website for US Estimating, providing construction estimating services, trade-specific information, work sample previews and online project inquiries.
 
-INSTALLATION (Windows PowerShell, project root)
-1. Stop dev/start, review your working tree, commit the restored baseline, and
-   create a dedicated optimization branch. Extract this ZIP OUTSIDE the project.
-2. Preview: node "C:\path\to\patch\apply.mjs" . --remove-legacy
-3. Apply:   node "C:\path\to\patch\apply.mjs" . --apply --remove-legacy
-   This verifies the audited source hashes (including normalized CRLF variants),
-   backs up changed/deleted files in .usestimating-deep-backup-*, and refuses to
-   modify unexpected files. Leave off --remove-legacy to retain the unimported files.
-   Do not bypass a refusal: new or modified source may invalidate the CSS audit.
-4. Run npm run typecheck, npm run lint, npm run build, separately. Stop on failure.
-5. Run npm run start -- --port 3100. Open http://localhost:3100, /about, /services.
-6. Read-only HTTP verification:
-   node "C:\path\to\patch\verify-release.mjs" http://localhost:3100
-   The script verifies canonical URLs, sitemap, published/staged status, invalid
-   trade 404, metadata, legacy redirects, and absence of known dev runtime markers.
-   The local noindex header is intentional. Only after deployment, the same
-   script can be run with https://usestimating.com explicitly.
-7. Compare all layouts and real client interactions against the baseline, then
-   run Lighthouse three times on desktop and mobile and compare medians.
+The application uses Next.js App Router with statically generated public pages and server-side API routes for inquiry processing.
 
-CSS
-Global source: 2,347,863 -> 569,572 bytes (75.74% reduction).
-Gzip of source (Node zlib defaults): 397,093 -> 105,679 bytes.
-Removed 12,339 unreachable whole rules, 13,407
-unreachable selector branches (including those in removed whole rules),
-83 exact earlier duplicate rules, 385 empty media blocks.
-Route-scoped simple selectors were analyzed against their transitive TS/TSX source
-inventory. Dynamic class prefixes, functional pseudos, escaped/attribute selectors,
-keyframes, global rules, and ambiguous selectors were conservatively retained.
-No CSS was moved or reimported. All other active stylesheets are unchanged.
-14 unimported src/styles/routes/*.css leftovers total 2,382,106 source bytes;
-removing them improves repository cleanliness, not loaded CSS by itself.
+## Website
 
-PERFORMANCE / SEO
-Persistent nav/footer auto-prefetch disabled; link URLs, sticky behavior and markup
-preserved. Trade-off: a cold link click can be slower. Home scroll-story layout
-reads grouped before writes; repeated class, text and style writes avoided; RAF
-cancelled on unmount. Homepage hero uses existing quality tier 75 rather than 82;
-original artwork untouched. Header/footer accessible names corrected. Breadcrumb
-JSON-LD added to 32 published inner URLs (8 general, 4 service, 20 trade).
-10 exact legacy PHP URLs permanently redirected to relevant current pages; existing
-3 redirects preserved. Payment PHP path deliberately left unmapped because payments
-are outside redesign scope. No broad wildcard redirects or indexability expansion.
+- Production domain: [usestimating.com](https://usestimating.com/)
+- Development preview: [dev.usestimating.com](https://dev.usestimating.com/)
 
-VALIDATION
-56 TS/TSX modules transpiled for syntax, 15 retained CSS files parsed, all local
-imports resolved, existing JSX class attributes unchanged, 33 unique sitemap URLs
-and breadcrumb schema verified, 13 redirect definitions checked.
-35 page fixtures x 3 viewport widths (390, 768, 1440) = 105 matched comparisons,
-with two states per fixture. Chromium computed-style/geometry comparison after
-layout stabilization, using the source's rendered markup and local assets, mocked
-React/Next components and initial state; reduced-motion mode. Four representative
-screenshots were pixel-identical in a targeted CSS-only comparison.
-This is not a full Next browser/runtime regression test. Actual interactive states,
-production hydration, animations and final Lighthouse remain to be tested locally.
-The pinned npm install failed offline: zod-validation-error@4.0.2 not cached.
-No production build or new Lighthouse score was obtained in this environment.
-No user source was changed directly; only this changes-only archive is delivered.
+## Features
+
+- Construction cost estimating, quantity takeoffs, scheduling and planning.
+- Trade directory covering 20 construction categories.
+- Interactive work sample previews and project showcase.
+- Contact and quote request forms with document submission support.
+- Supabase-backed inquiry persistence and private document storage.
+- Transactional email notifications through Resend.
+- Server-side input validation, rate limiting and Cloudflare Turnstile integration.
+- Responsive layouts, route-specific metadata, social sharing previews and legacy URL redirects.
+
+## Technology stack
+
+| Technology | Purpose |
+| --- | --- |
+| Next.js (App Router) | Application framework and server-side API routes |
+| React and TypeScript | User interface and type safety |
+| Tailwind CSS and CSS | Styling and responsive layouts |
+| Supabase | PostgreSQL database and private file storage |
+| Resend | Transactional email |
+| Cloudflare Turnstile | Automated submission protection |
+| Zod | Input validation |
+| Lucide React | Interface icons |
+
+## Getting started
+
+### Prerequisites
+
+- Node.js — use the version specified in `.nvmrc`.
+- npm.
+- Configured Supabase, Resend and Turnstile credentials for end-to-end inquiry functionality.
+
+### Installation
+
+From the repository root:
+
+```bash
+npm ci
+```
+
+Copy `.env.example` to `.env.local` and configure the required values.
+
+```bash
+# macOS / Linux
+cp .env.example .env.local
+```
+
+```powershell
+# Windows PowerShell
+Copy-Item .env.example .env.local
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Project structure
+
+```text
+public/             Static assets, branding and work sample data
+src/
+  app/              Pages, layouts, metadata and API routes
+  components/       Shared UI and layout components
+  features/         Feature-specific UI and application logic
+  lib/              Shared utilities and server integrations
+  styles/           Shared styles
+  proxy.ts          Canonical redirects and indexing controls
+supabase/
+  migrations/       Database migration files
+  functions/        Edge function source and documentation
+docs/               Backend configuration and operational documentation
+```
+
+## Validation and production build
+
+```bash
+npm run lint
+npm run build
+npm run typecheck
+npm run start
+```
+
+`npm run start` serves the optimized build. Deploy to a hosting environment that supports the Next.js Node.js runtime; static-only hosting is not sufficient for the inquiry API routes.
+
+## Deployment configuration
+
+Configure environment variables in the target hosting environment before building. Refer to [`.env.example`](.env.example) for the full configuration reference. Keep server credentials private and never commit populated environment files.
+
+| Setting | Development preview | Production |
+| --- | --- | --- |
+| `SITE_SOCIAL_IMAGE_ORIGIN` | `https://dev.usestimating.com` | `https://usestimating.com` |
+| `SITE_INDEXING_ENABLED` | `false` | `true` only after release approval |
+
+Canonical search URLs use the main domain. Social image origin is configured separately to support sharing links from the preview deployment.
+
+Before enabling inquiry submissions and email dispatch, verify the target database schema, access policies, private storage, trusted proxy IP header, allowed origins, Turnstile configuration, email delivery and document retention. Use approved test data and recipients. Do not assume the repository's migrations alone provision all existing backend services.
+
+Additional operational references:
+
+- [Database baseline](docs/database/production-baseline.md)
+- [Transactional email configuration](docs/email/resend-outbox-plan.md)
+
+## Repository policy
+
+The repository contains application source, required assets, dependency lockfiles, configuration templates and relevant backend definitions. Local agent tooling, test artifacts, build output and credentials are excluded from version control.
+
+Review changes and validate the production build before deployment.
