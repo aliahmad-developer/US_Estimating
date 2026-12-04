@@ -2286,3 +2286,27 @@
     transform: none !important;
   }
 }
+
+@media (width > 1920px) {
+  .route-home .hero .hero-content {
+    width: min(calc(1180px + var(--site-wide-growth) + var(--site-hero-extra)), calc(100% - 80px));
+    max-inline-size: none;
+    grid-template-columns: minmax(0, clamp(600px, 24vw, 740px)) minmax(0, 1fr);
+    gap: clamp(52px, calc(52px + var(--site-hero-extra) * .09), 116px);
+  }
+
+  .route-home .hero .hero-art {
+    height: clamp(350px, 61svh, calc(492px + var(--site-hero-extra) * .2));
+  }
+
+  .route-home .services > .container {
+    width: min(calc(1180px + var(--site-wide-growth) + var(--site-grid-extra)), calc(100% - 80px));
+    max-inline-size: none;
+  }
+}
+
+@media (min-width: 2300px) {
+  .route-home .services .home-service-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

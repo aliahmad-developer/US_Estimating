@@ -2,10 +2,12 @@
   "/index.php": "/",
   "/about.php": "/about",
   "/contact.php": "/contact",
+  "/privacy.php": "/privacy",
   "/constructioncostestiomation.php": "/services/construction-cost-estimating",
   "/quantitytakeoff.php": "/services/quantity-takeoff",
   "/scheduling.php": "/services/construction-scheduling",
   "/planning.php": "/services/construction-planning",
+  "/planing.php": "/services/construction-planning",
   "/worksample.php": "/work-samples",
   "/testimonials.php": "/testimonials",
   "/estimatingfee.php": "/request-quote"

@@ -119,14 +119,14 @@ export default function QuoteContent() {
 
             <div className="quote-rail-support">
               <div className="rail-note">
-                <h4>Need to ask a general question?</h4>
+                <h3>Need to ask a general question?</h3>
                 <p>
                   Use the <Link href="/contact" prefetch={false}>Contact page</Link> instead
                   of preparing a project quotation request.
                 </p>
               </div>
               <div className="rail-note">
-                <h4>No published fixed fee</h4>
+                <h3>No published fixed fee</h3>
                 <p>
                   Quotes are tailored to the project&apos;s scope and drawings, with
                   no obligation to proceed. Custom breakdowns and formats can

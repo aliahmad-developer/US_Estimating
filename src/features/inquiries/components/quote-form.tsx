@@ -6,13 +6,14 @@ import interaction from "@/styles/base/interaction.module.css";
 import { useInquiry } from "@/features/inquiries/hooks/use-inquiry";
 import InquirySuccessDialog from "./inquiry-success-dialog";
 import InquiryErrorDialog from "./inquiry-error-dialog";
+import InquiryTurnstile from "./inquiry-turnstile";
 const MAX_BYTES = 4 * 1024 * 1024;
 export default function QuoteForm() {
   const form = useRef<HTMLFormElement>(null);
   const [scope, setScope] = useState("");
   const [fileNames, setFileNames] = useState<string[]>([]);
   const [fileError, setFileError] = useState("");
-  const { pending, result, submit, setResult } = useInquiry();
+  const { pending, result, submit, setResult, turnstile } = useInquiry();
 
   function dismissFeedback() {
     setResult({ status: "idle", message: "" });
@@ -307,6 +308,7 @@ export default function QuoteForm() {
             </Link>
           </div>
         </div>
+        <InquiryTurnstile action="quote" ref={turnstile} />
         <div className="form-footer">
           <button
             type="submit"

@@ -142,3 +142,9 @@ a:active .site-action-icon { transform: translateX(0); }
   [data-ui-press]:is(:hover, :active) { transform: none !important; translate: none !important; }
 }
 
+
+@media (width > 1920px) {
+  .shell-container {
+    width: min(calc(1192px + var(--site-wide-growth) + var(--site-hero-extra) * .3), calc(100% - 64px));
+  }
+}

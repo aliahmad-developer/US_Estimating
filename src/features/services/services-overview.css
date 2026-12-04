@@ -379,3 +379,23 @@
   .route-services .sov-carousel-dots { gap: 0; }
   .route-services .sov-carousel-dot { width: 44px; flex: 0 1 44px; min-width: 0; }
 }
+
+@media (width > 1920px) {
+  .route-services .shero .shero-grid,
+  .route-services .services-core > .container,
+  .route-services .services-additional > .container {
+    width: min(calc(1180px + var(--site-wide-growth) + var(--site-hero-extra)), calc(100% - 80px));
+    max-inline-size: none;
+  }
+
+  .route-services .shero .shero-grid,
+  .route-services .sov-slide {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  }
+}
+
+@media (min-width: 2450px) {
+  .route-services .services-additional .cap-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

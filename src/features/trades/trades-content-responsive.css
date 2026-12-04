@@ -544,3 +544,25 @@
 @media (max-width: 680px) {
   .tv12-page .tv12-breadcrumbs { gap: 7px; padding-top: 12px; font-size: 11px; }
 }
+
+@media (width > 1920px) {
+  .route-trades .tv6-hero .tv6-hero-layout {
+    width: min(calc(1280px + var(--site-wide-growth) + var(--site-hero-extra) * .65), calc(100% - 84px));
+  }
+
+  .route-trades .tv12-page .tv12-directory .tv6-wrap {
+    width: min(calc(1280px + var(--site-wide-growth) + var(--site-grid-extra)), calc(100% - 84px));
+    max-width: none;
+  }
+
+  .tv12-page .tv12-material-grid {
+    max-width: calc(1296px + var(--site-grid-extra));
+  }
+}
+
+@media (min-width: 2300px) {
+  .tv12-page .tv12-material-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+  }
+}

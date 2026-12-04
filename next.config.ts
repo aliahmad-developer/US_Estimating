@@ -11,7 +11,8 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
-  `script-src 'self' 'unsafe-inline'${isProduction ? "" : " 'unsafe-eval'"}`,
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${isProduction ? "" : " 'unsafe-eval'"}`,
+  "frame-src 'self' https://challenges.cloudflare.com",
   `connect-src 'self' https://*.supabase.co${
     isProduction
       ? ""
@@ -24,6 +25,7 @@ const contentSecurityPolicy = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // output: "standalone",
   images: {
     formats: ["image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
@@ -102,6 +104,7 @@ const nextConfig: NextConfig = {
       { source: "/index.php", destination: "/", permanent: true },
       { source: "/about.php", destination: "/about", permanent: true },
       { source: "/contact.php", destination: "/contact", permanent: true },
+      { source: "/privacy.php", destination: "/privacy", permanent: true },
       {
         source: "/constructioncostestiomation.php",
         destination: "/services/construction-cost-estimating",
@@ -119,6 +122,11 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/planning.php",
+        destination: "/services/construction-planning",
+        permanent: true,
+      },
+      {
+        source: "/planing.php",
         destination: "/services/construction-planning",
         permanent: true,
       },

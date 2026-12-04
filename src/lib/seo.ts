@@ -1,8 +1,39 @@
 import type { Metadata } from "next";
-import { canonicalUrl, isIndexablePage } from "@/lib/seo-policy";
+import { canonicalUrl, isIndexablePage, SITE_URL } from "@/lib/seo-policy";
+
+// The currently approved deployment is staging. Keep social sharing on that
+// host by default until the new website is deployed on the canonical domain.
+// The optional build-time override allows the production build to switch both
+// social URLs without changing search canonicals or reading request headers.
+const DEFAULT_SOCIAL_ORIGIN = "https://dev.usestimating.com";
+
+function getSocialOrigin(): string {
+  const configured = process.env.SITE_SOCIAL_IMAGE_ORIGIN?.trim() || DEFAULT_SOCIAL_ORIGIN;
+  const errorMessage = "SITE_SOCIAL_IMAGE_ORIGIN must be an HTTPS origin without credentials, path, query or fragment.";
+  let origin: URL;
+  try {
+    origin = new URL(configured);
+  } catch {
+    throw new Error(errorMessage);
+  }
+  if (origin.protocol !== "https:" || origin.href !== `${origin.origin}/`) {
+    throw new Error(errorMessage);
+  }
+  return origin.origin;
+}
+
+const socialOrigin = getSocialOrigin();
+const socialImageUrl = `${socialOrigin}/brand/open-graph.png`;
+
+/** Social object URL for this build, independent of the search canonical. */
+export function socialPageUrl(path: string): string {
+  return `${socialOrigin}${canonicalUrl(path).slice(SITE_URL.length)}`;
+}
 
 export const socialImage = {
-  url: "/brand/open-graph.png",
+  url: socialImageUrl,
+  secureUrl: socialImageUrl,
+  type: "image/png",
   width: 1200,
   height: 630,
   alt: "US Estimating — construction estimating and quantity takeoffs",
@@ -45,7 +76,7 @@ export function pageMetadata({
     openGraph: {
       title: fullTitle,
       description,
-      url: canonical,
+      url: socialPageUrl(path),
       type: "website",
       siteName: "US Estimating",
       locale: "en_US",
@@ -55,7 +86,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [socialImage.url],
+      images: [{ url: socialImage.url, alt: socialImage.alt }],
     },
   };
 }

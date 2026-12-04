@@ -6,7 +6,7 @@ import "@/styles/base/inner-page-typography.css";
 import "@/styles/base/breadcrumb-typography.css";
 import "@/styles/base/site-shell.css";
 import type { Metadata } from "next";
-import { socialImage } from "@/lib/seo";
+import { socialImage, socialPageUrl } from "@/lib/seo";
 import type { ReactNode } from "react";
 import SiteHeader from "@/components/layout/site-header";
 import SiteFooter from "@/components/layout/site-footer";
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Construction Estimating & Quantity Takeoffs | US Estimating",
     description,
-    url: "/",
+    url: socialPageUrl("/"),
     siteName: "US Estimating",
     type: "website",
     locale: "en_US",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Construction Estimating & Quantity Takeoffs | US Estimating",
     description,
-    images: [socialImage.url],
+    images: [{ url: socialImage.url, alt: socialImage.alt }],
   },
 };
 
@@ -69,7 +69,7 @@ const organizationSchema = {
   name: "US Estimating",
   url: "https://usestimating.com",
   logo: "https://usestimating.com/brand/logo-email-v1.png",
-  image: "https://usestimating.com/brand/open-graph.png",
+  image: socialImage.url,
   email: "mf@usestimating.com",
   telephone: "+1-718-717-8306",
   address: {

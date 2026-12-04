@@ -298,3 +298,18 @@
     justify-self: start;
   }
 }
+/* Keep these below-fold sections in the DOM, but defer their layout and paint.
+   Placeholder block sizes match the mobile section measures and are replaced
+   with the browser's remembered size after each section has rendered. */
+@media (max-width: 620px) {
+  .route-home main > :is(.services, .samples, .process, .testimonials, .closing) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--home-section-estimate);
+  }
+
+  .route-home main > .services { --home-section-estimate: clamp(1270px, calc(2050px - 194vw), 1435px); }
+  .route-home main > .samples { --home-section-estimate: 825px; }
+  .route-home main > .process { --home-section-estimate: clamp(485px, calc(860px - 62vw), 635px); }
+  .route-home main > .testimonials { --home-section-estimate: 640px; }
+  .route-home main > .closing { --home-section-estimate: 250px; }
+}

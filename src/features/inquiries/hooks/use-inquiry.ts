@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import type { InquiryTurnstileHandle } from "../components/inquiry-turnstile";
 
 export type SubmissionResult = {
   status: "success" | "failure" | "idle";
@@ -15,6 +16,7 @@ export function useInquiry() {
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<SubmissionResult>({ status: "idle", message: "" });
   const busy = useRef(false);
+  const turnstile = useRef<InquiryTurnstileHandle>(null);
   const attempt = useRef<{ fingerprint: string; key: string } | null>(null);
 
   async function submit(form: HTMLFormElement) {
@@ -37,6 +39,15 @@ export function useInquiry() {
         attempt.current = { fingerprint, key: crypto.randomUUID() };
       }
       body.set("submissionKey", attempt.current.key);
+      // Start the challenge only when ready to send, so long form sessions never
+      // hold an expiring token. Keep it out of the submission fingerprint.
+      const token = await turnstile.current?.verify();
+      if (!form.isConnected) return false;
+      if (!token) {
+        setResult({ status: "failure", message: "Security verification could not be completed. Your details are still here. Please try again.", httpStatus: 400 });
+        return false;
+      }
+      body.set("turnstileToken", token);
       const response = await fetch("/api/inquiries", { method: "POST", body, cache: "no-store" });
       // Hosting gateways can return HTML or an empty response on failure.
       const data = await response.json().catch(() => null) as {
@@ -71,5 +82,5 @@ export function useInquiry() {
       setPending(false);
     }
   }
-  return { pending, result, submit, setResult };
+  return { pending, result, submit, setResult, turnstile };
 }

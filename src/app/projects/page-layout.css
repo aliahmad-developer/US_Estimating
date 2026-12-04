@@ -869,3 +869,14 @@
   line-height: 1.45 !important;
   letter-spacing: 0 !important;
 }
+
+@media (width > 1920px) {
+  .route-projects .pv6-page > .pv6-wrap {
+    width: min(calc(1280px + var(--site-wide-growth) + var(--site-hero-extra) * .85), calc(100% - 84px));
+  }
+
+  .route-projects .pv6-wrap > .pv6-feature {
+    grid-template-columns: minmax(0, 1fr) clamp(460px, 22vw, 600px);
+    height: clamp(552px, 24vw, 730px);
+  }
+}

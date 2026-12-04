@@ -12,6 +12,11 @@
 
 :root {
   color-scheme: light;
+  /* Keep the existing composition through 1536px, then widen visual layouts. */
+  --site-wide-growth: clamp(0px, calc((100vw - 1536px) * .28), 360px);
+  --site-hero-extra: clamp(0px, calc((100vw - 1920px) * .38), 710px);
+  --site-grid-extra: clamp(0px, calc((100vw - 1920px) * .45), 850px);
+  --site-workspace-extra: clamp(0px, calc((100vw - 1920px) * .53), 1000px);
 }
 
 html {
@@ -1065,7 +1070,7 @@ img {
 }
 
 .route-home .container {
-  width: min(1180px, calc(100% - 80px));
+  width: min(calc(1180px + var(--site-wide-growth)), calc(100% - 80px));
   margin: auto;
 }
 
@@ -4005,7 +4010,7 @@ img {
 }
 
 .route-services .container {
-  width: min(1180px, calc(100% - 80px));
+  width: min(calc(1180px + var(--site-wide-growth)), calc(100% - 80px));
   margin-inline: auto;
 }
 
@@ -5096,7 +5101,7 @@ body {
 }
 
 .shell-container {
-  width: min(1192px, calc(100% - 64px));
+  width: min(calc(1192px + var(--site-wide-growth)), calc(100% - 64px));
   margin-inline: auto;
 }
 
@@ -5513,7 +5518,7 @@ body {
 
 .route-projects .pv6-wrap,
 .route-trades .tv6-wrap {
-  width: min(1280px, calc(100% - 84px));
+  width: min(calc(1280px + var(--site-wide-growth)), calc(100% - 84px));
   margin: 0 auto;
   min-width: 0;
 }

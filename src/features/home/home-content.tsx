@@ -65,7 +65,7 @@ export default function HomeContent() {
                   blurDataURL="data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoKAAcAAwBSJaACdAD0pfW2Y/AA/u/gRGKQ7MxAlHSwFqVcxHoD2H3ETMcys5+ZRhIApQFjPIa+ASScZl/+HcUifarGTfAkAAA="
                   style={{ zIndex: 1 }}
                   quality={75}
-                  sizes="(max-width: 870px) calc(100vw - 38px), (max-width: 1280px) 48vw, 590px"
+                  sizes="(max-width: 870px) calc(100vw - 38px), (max-width: 1280px) 48vw, (max-width: 1920px) 590px, (max-width: 2800px) 34vw, 1260px"
                   src={"/visuals/estimating-desk.webp"}
                 />
               </div>
@@ -263,15 +263,18 @@ export default function HomeContent() {
                     {"Review drawings, specifications and the scope of work."}
                   </p>
                   <div className={"story-mobile-art"}>
-                    <img
-                      src={"/visuals/story-architectural-plan.svg"}
-                      alt={
-                        "Measured floor plan showing dimensions of 36 by 24 feet"
-                      }
-                      decoding={"async"}
-                      draggable={false}
-                      loading={"lazy"}
-                    />
+                    <picture>
+                      <source media="(max-width: 870px)" srcSet="/visuals/story-architectural-plan-mobile.webp" />
+                      <img
+                        src="/visuals/story-architectural-plan.svg"
+                        alt={
+                          "Measured floor plan showing dimensions of 36 by 24 feet"
+                        }
+                        decoding={"async"}
+                        draggable={false}
+                        loading={"lazy"}
+                      />
+                    </picture>
                   </div>
                 </article>
                 <article>
@@ -283,15 +286,18 @@ export default function HomeContent() {
                     }
                   </p>
                   <div className={"story-mobile-art"}>
-                    <img
-                      src={"/visuals/story-quantity-takeoff.svg"}
-                      alt={
-                        "Annotated floor plan with quantity takeoff register"
-                      }
-                      decoding={"async"}
-                      draggable={false}
-                      loading={"lazy"}
-                    />
+                    <picture>
+                      <source media="(max-width: 870px)" srcSet="/visuals/story-quantity-takeoff-mobile.webp" />
+                      <img
+                        src="/visuals/story-quantity-takeoff.svg"
+                        alt={
+                          "Annotated floor plan with quantity takeoff register"
+                        }
+                        decoding={"async"}
+                        draggable={false}
+                        loading={"lazy"}
+                      />
+                    </picture>
                   </div>
                 </article>
                 <article>
@@ -362,15 +368,16 @@ export default function HomeContent() {
             </div>
             <div className={"estimating-proof"} data-reveal={""}>
               <div className={"estimating-proof-art"}>
-                <img
-                  alt={
-                    "Example dimensioned building plan with highlighted takeoff zones and itemized quantity measurements"
-                  }
-                  decoding={"async"}
-                  draggable={false}
-                  loading={"lazy"}
-                  src={"/visuals/takeoff-plan.svg"}
-                />
+                <picture>
+                  <source media="(max-width: 870px)" srcSet="/visuals/takeoff-plan-mobile.webp" />
+                  <img
+                    alt="Example dimensioned building plan with highlighted takeoff zones and itemized quantity measurements"
+                    decoding="async"
+                    draggable={false}
+                    loading="lazy"
+                    src="/visuals/takeoff-plan.svg"
+                  />
+                </picture>
               </div>
               <div className={"estimating-proof-copy"}>
                 <span className={"proof-eyebrow"}>

@@ -40,7 +40,7 @@ export default function ProjectsContent() {
     <div className="pv6-wrap">
       <nav className="pv6-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><ChevronRight size={14} strokeWidth={1.8} aria-hidden="true"/><span aria-current="page">Projects</span></nav>
       <header className="pv6-intro">
-        <div><h1>Projects we&apos;re <em>proud to support.</em></h1><p>Buildings tell the story. Our estimating work helps make the decisions behind them clearer.</p></div>
+        <div><h1>See how estimating <em>supports projects.</em></h1><p>These are illustrative examples, not client case studies. Project images, construction values and estimating contributions are illustrative.</p></div>
         <Link href="/request-quote" className="pv6-intro-link">Plan your next project <Send size={17} strokeWidth={1.8} aria-hidden="true"/></Link>
       </header>
 
@@ -65,7 +65,7 @@ export default function ProjectsContent() {
         <div className={`pv6-media ${project.id==='commercial'?'is-wide':'is-portrait'}`} aria-busy={target !== index}>
           {portfolioRecords.map((item,i)=>requested.includes(i) && <div key={item.id} className={`pv6-image-layer ${i===index?'is-current':''}`} aria-hidden={i!==index}>
             <ImageLoadingPlaceholder />
-            <Image src={item.visual} alt={i===index?item.visualAlt:""} fill preload={i===0} loading={i===0 ? undefined : "eager"} onLoad={()=>settleImage(i)} onError={()=>settleImage(i)} sizes="(max-width: 850px) 100vw, 60vw" quality={80} draggable={false} className={item.id==='commercial'?'pv6-image-wide':'pv6-image-portrait'}/>
+            <Image src={item.visual} alt={i===index?item.visualAlt:""} fill preload={i===0} loading={i===0 ? undefined : "eager"} onLoad={()=>settleImage(i)} onError={()=>settleImage(i)} sizes="(max-width: 850px) 100vw, (max-width: 1920px) 60vw, (max-width: 2800px) 46vw, 1640px" quality={80} draggable={false} className={item.id==='commercial'?'pv6-image-wide':'pv6-image-portrait'}/>
           </div>)}
           <span className="pv6-photo-label">{project.sector} / {project.kind}</span>
           <span className="pv6-photo-rule" aria-hidden="true"/>
@@ -77,7 +77,7 @@ export default function ProjectsContent() {
             <p className="pv6-headline">{project.headline}</p>
             <p className="pv6-narrative">{project.narrative}</p>
             <div className="pv6-value"><span>Construction value</span><strong>${project.projectValueMillions.toFixed(1)}<em>M</em></strong><small>USD · Construction value</small></div>
-            <div className="pv6-contribution"><span><ClipboardCheck size={17} strokeWidth={1.8} aria-hidden="true"/> OUR ESTIMATING CONTRIBUTION</span><p>{project.contribution}</p></div>
+            <div className="pv6-contribution"><span><ClipboardCheck size={17} strokeWidth={1.8} aria-hidden="true"/> EXAMPLE ESTIMATING CONTRIBUTION</span><p>{project.contribution}</p></div>
           </div>
           <div className="pv6-information-bottom">
             <div className="pv6-progress" aria-hidden="true">{portfolioRecords.map((item,i)=><span key={item.id} className={i===index?'is-current':''}/>)}</div>

@@ -42,7 +42,7 @@ export default function ServicesContent() {
                 width={1586}
                 height={992}
                 preload
-                sizes="(max-width: 870px) 100vw, (max-width: 1260px) 48vw, 550px"
+                sizes="(max-width: 870px) 100vw, (max-width: 1260px) 48vw, (max-width: 1920px) 550px, (max-width: 2800px) 38vw, 1320px"
                 quality={80}
                 draggable={false}
                 className="shero-graphic-image"

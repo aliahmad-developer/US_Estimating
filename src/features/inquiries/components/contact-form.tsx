@@ -5,9 +5,10 @@ import interaction from "@/styles/base/interaction.module.css";
 import { useInquiry } from "@/features/inquiries/hooks/use-inquiry";
 import InquirySuccessDialog from "./inquiry-success-dialog";
 import InquiryErrorDialog from "./inquiry-error-dialog";
+import InquiryTurnstile from "./inquiry-turnstile";
 export default function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
-  const { pending, result, submit, setResult } = useInquiry();
+  const { pending, result, submit, setResult, turnstile } = useInquiry();
   function dismissFeedback() {
     setResult({ status: "idle", message: "" });
   }
@@ -127,6 +128,7 @@ export default function ContactForm() {
           I agree to US Estimating processing these details to respond to my
           enquiry.{" "}
         </label>
+        <InquiryTurnstile action="contact" ref={turnstile} />
         <div className="form-footer">
           <button
             className={`button button-primary ${interaction.action}`}

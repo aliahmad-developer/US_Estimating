@@ -84,7 +84,7 @@
   .route-quote .quote-rail .rail-steps li { padding-bottom: 6px; font-size: 11.5px; line-height: 1.35; }
   .route-quote .quote-rail .rail-steps li b { width: 23px; height: 23px; }
   .route-quote .quote-rail .rail-note { padding: 8px 11px; }
-  .route-quote .quote-rail .rail-note h4 { font-size: 11.5px; margin-bottom: 3px; }
+  .route-quote .quote-rail .rail-note h3 { font-size: 11.5px; margin-bottom: 3px; }
   .route-quote .quote-rail .rail-note p { font-size: 11px; line-height: 1.4; }
   .route-quote .quote-rail-support { gap: 7px; margin-top: 8px; }
 }
@@ -361,7 +361,7 @@
   padding: 12px 15px;
   box-shadow: none;
 }
-.quote-main .quote-rail .rail-note h4 {
+.quote-main .quote-rail .rail-note h3 {
   font-size: 12.5px;
   line-height: 1.3;
   color: #24415a;
@@ -479,7 +479,7 @@
   .quote-main .quote-rail .rail-steps { margin-top: 12px; }
   .quote-main .quote-rail .rail-steps li { padding-bottom: 9px; font-size: 12px; }
   .quote-main .quote-rail .rail-note { padding: 10px 13px; }
-  .quote-main .quote-rail .rail-note h4 { font-size: 12px; }
+  .quote-main .quote-rail .rail-note h3 { font-size: 12px; }
   .quote-main .quote-rail .rail-note p { font-size: 11.5px; line-height: 1.5; }
 }
 
@@ -494,7 +494,7 @@
   .route-quote .quote-rail .rail-steps { margin-top: 9px; }
   .route-quote .quote-rail .rail-steps li { padding-bottom: 6px; font-size: 11.75px; line-height: 1.38; }
   .route-quote .quote-rail .rail-note { padding: 9px 11px; }
-  .route-quote .quote-rail .rail-note h4 { font-size: 11.75px; margin-bottom: 3px; }
+  .route-quote .quote-rail .rail-note h3 { font-size: 11.75px; margin-bottom: 3px; }
   .route-quote .quote-rail .rail-note p { font-size: 11.25px; line-height: 1.43; }
   .route-quote .quote-rail-support { gap: 8px; margin-top: 8px; }
 }
@@ -509,7 +509,7 @@
   .route-quote .quote-rail .rail-steps li { padding-bottom: 4px; font-size: 11px; line-height: 1.28; }
   .route-quote .quote-rail .rail-steps li b { width: 23px; height: 23px; font-size: 9px; }
   .route-quote .quote-rail .rail-note { padding: 6px 9px; }
-  .route-quote .quote-rail .rail-note h4 { font-size: 11.25px; margin-bottom: 2px; }
+  .route-quote .quote-rail .rail-note h3 { font-size: 11.25px; margin-bottom: 2px; }
   .route-quote .quote-rail .rail-note p { font-size: 10.75px; line-height: 1.33; }
   .route-quote .quote-rail-support { gap: 6px; margin-top: 6px; }
 }
@@ -586,7 +586,7 @@
   .route-quote .quote-rail .quote-rail-process { display: none !important; }
   .route-quote .quote-rail-support { margin-top: 0; }
   .route-quote .quote-rail-support .rail-note p { font-size: 14px; line-height: 1.55; }
-  .route-quote .quote-rail-support .rail-note h4 { font-size: 15px; }
+  .route-quote .quote-rail-support .rail-note h3 { font-size: 15px; }
   .route-quote .quote-main .document-grid { border: 1px solid #d2e0e9; border-radius: 10px; background: #f8fbfd; gap: 0 !important; }
   .route-quote .quote-main .document-grid .document-method { background: transparent; border: 0; box-shadow: none; border-radius: 0; min-width: 0; padding: 18px !important; }
   .route-quote .quote-main .document-grid .document-method + .document-method { border-left: 1px solid #d2e0e9; }

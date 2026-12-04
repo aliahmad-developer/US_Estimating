@@ -5,6 +5,7 @@ import { after, NextResponse } from "next/server";
 import { createInquiryReference } from "@/features/inquiries/server/inquiry-reference";
 import { readDispatchConfig } from "@/features/inquiries/server/inquiry-email-delivery";
 import { dispatchInquiryEmails } from "@/features/inquiries/server/inquiry-email";
+import { verifyTurnstile } from "@/features/inquiries/server/verify-turnstile";
 import { adminDb } from "@/lib/supabase";
 import {
   contactSchema,
@@ -29,6 +30,7 @@ const common = [
   "consent",
   "submissionKey",
 ];
+const CAPTCHA_FIELD = "turnstileToken";
 const nullIfEmpty = (value: string) => value || null;
 
 class RequestError extends Error {
@@ -142,7 +144,10 @@ function identifier(request: Request) {
       503,
       "Submission service is temporarily unavailable.",
     );
-  return createHmac("sha256", secret).update(ip).digest("hex");
+  return {
+    ipKey: createHmac("sha256", secret).update(ip).digest("hex"),
+    hostname: new URL(origin).hostname,
+  };
 }
 
 async function readForm(request: Request) {
@@ -262,7 +267,7 @@ export async function POST(request: Request) {
   const diagnosticId = randomUUID();
   let stage = "request-security";
   try {
-    const ipKey = identifier(request);
+    const { ipKey, hostname } = identifier(request);
     stage = "database-client";
     const db = adminDb();
     stage = "rate-limit";
@@ -302,7 +307,7 @@ export async function POST(request: Request) {
         ? [...common, "topic", "message"]
         : [...common, "projectName", "scope", "trades", "planLink", "notes"];
     for (const key of form.keys())
-      if (!names.includes(key) && !(kind === "quote" && key === "files"))
+      if (!names.includes(key) && key !== CAPTCHA_FIELD && !(kind === "quote" && key === "files"))
         throw new RequestError(400, "Unexpected form field.");
     if (textField(form, "website") || textField(form, "consent") !== "yes")
       throw new RequestError(
@@ -351,6 +356,12 @@ export async function POST(request: Request) {
         "Provide project documents or an HTTPS link.",
       );
     const checked = await Promise.all(files.map(inspectFile));
+    stage = "captcha-verification";
+    const verification = await verifyTurnstile(textField(form, CAPTCHA_FIELD), kind, hostname);
+    if (verification === "invalid")
+      return fail(400, "Security verification did not pass. Your details are still here; please submit again.");
+    if (verification === "unavailable")
+      return fail(503, "Security verification is temporarily unavailable. Please try again.");
     const lookup = () =>
       db
         .from(table)

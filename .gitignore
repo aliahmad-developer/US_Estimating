@@ -114,3 +114,31 @@ graphify-out/.needs_update
 .claude/settings.local.json
 .cursor/debug.log
 .aider*
+
+# Local testing scripts and test suites
+scripts/test-*
+scripts/benchmark-*
+scripts/audit-*
+tests/
+__tests__/
+*.test.*
+*.spec.*
+.playwright-mcp/
+
+# Local AI development tools and agents
+.agents/
+.agent/
+.codex/
+.claude/
+.cursor/
+.github/agents/
+.github/prompts/
+.github/instructions/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.mcp.json
+
+# Graphify generated output
+graphify-out/
