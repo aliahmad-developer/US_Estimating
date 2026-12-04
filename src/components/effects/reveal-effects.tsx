@@ -7,12 +7,12 @@ type RevealRoute = "about" | "home";
 /** Adds progressive reveal and homepage story motion without owning page content. */
 export default function RevealEffects({ route }: { route: RevealRoute }) {
   useEffect(() => {
-    const root = document.querySelector(`.route-${route}`) as HTMLElement | null;
+    const root = document.querySelector(
+      `.route-${route}`,
+    ) as HTMLElement | null;
     if (!root) return;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const reveals = [...root.querySelectorAll<HTMLElement>("[data-reveal]")];
     let revealObserver: IntersectionObserver | undefined;
 
@@ -54,16 +54,22 @@ export default function RevealEffects({ route }: { route: RevealRoute }) {
     }
 
     // About has reveal observers but no homepage scroll-story.
-    const story = route === "home" ? root.querySelector<HTMLElement>("[data-scroll-story]") : null;
+    const story =
+      route === "home"
+        ? root.querySelector<HTMLElement>("[data-scroll-story]")
+        : null;
     const hero = story ? root.querySelector<HTMLElement>(".hero") : null;
     const narrowViewport = window.matchMedia("(max-width: 870px)");
     let frame = 0;
-    const chapters = story ? [...story.querySelectorAll("[data-story-chapter]")] : [];
+    const chapters = story
+      ? [...story.querySelectorAll("[data-story-chapter]")]
+      : [];
     const current = story?.querySelector(".story-progress-current");
     let lastChapter = -1;
     const write = (element: HTMLElement, name: string, value: number) => {
       const next = value.toFixed(3);
-      if (element.style.getPropertyValue(name) !== next) element.style.setProperty(name, next);
+      if (element.style.getPropertyValue(name) !== next)
+        element.style.setProperty(name, next);
     };
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
@@ -71,7 +77,8 @@ export default function RevealEffects({ route }: { route: RevealRoute }) {
       frame = 0;
       if (!story || !hero) return;
       if (narrowViewport.matches || reducedMotion.matches) {
-        if (hero.style.getPropertyValue("--hero-p")) hero.style.removeProperty("--hero-p");
+        if (hero.style.getPropertyValue("--hero-p"))
+          hero.style.removeProperty("--hero-p");
         return;
       }
 
@@ -100,7 +107,8 @@ export default function RevealEffects({ route }: { route: RevealRoute }) {
         chapters.forEach((element, index) =>
           element.classList.toggle("is-active", index === activeChapter),
         );
-        if (current) current.textContent = `${String(activeChapter + 1).padStart(2, "0")} / 03`;
+        if (current)
+          current.textContent = `${String(activeChapter + 1).padStart(2, "0")} / 03`;
         lastChapter = activeChapter;
       }
     }

@@ -307,7 +307,11 @@ export async function POST(request: Request) {
         ? [...common, "topic", "message"]
         : [...common, "projectName", "scope", "trades", "planLink", "notes"];
     for (const key of form.keys())
-      if (!names.includes(key) && key !== CAPTCHA_FIELD && !(kind === "quote" && key === "files"))
+      if (
+        !names.includes(key) &&
+        key !== CAPTCHA_FIELD &&
+        !(kind === "quote" && key === "files")
+      )
         throw new RequestError(400, "Unexpected form field.");
     if (textField(form, "website") || textField(form, "consent") !== "yes")
       throw new RequestError(
@@ -357,11 +361,21 @@ export async function POST(request: Request) {
       );
     const checked = await Promise.all(files.map(inspectFile));
     stage = "captcha-verification";
-    const verification = await verifyTurnstile(textField(form, CAPTCHA_FIELD), kind, hostname);
+    const verification = await verifyTurnstile(
+      textField(form, CAPTCHA_FIELD),
+      kind,
+      hostname,
+    );
     if (verification === "invalid")
-      return fail(400, "Security verification did not pass. Your details are still here; please submit again.");
+      return fail(
+        400,
+        "Security verification did not pass. Your details are still here; please submit again.",
+      );
     if (verification === "unavailable")
-      return fail(503, "Security verification is temporarily unavailable. Please try again.");
+      return fail(
+        503,
+        "Security verification is temporarily unavailable. Please try again.",
+      );
     const lookup = () =>
       db
         .from(table)

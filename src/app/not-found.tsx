@@ -10,7 +10,11 @@ import ImageLoadingPlaceholder from "@/components/ui/image-loading-placeholder";
  */
 export default function NotFound() {
   return (
-    <main id="main-content" tabIndex={-1} className="relative isolate w-full overflow-hidden bg-[#f9f7f1] text-[#173b57]">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="relative isolate w-full overflow-hidden bg-[#f9f7f1] text-[#173b57]"
+    >
       {/* Homepage-style blueprint paper; decorative layers never intercept taps. */}
       <div
         aria-hidden="true"
@@ -31,17 +35,21 @@ export default function NotFound() {
         <div className="grid w-full min-w-0 items-center gap-9 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 xl:gap-14">
           <section className="min-w-0 max-w-[620px]">
             <div className="inline-flex items-center gap-3 text-[11px] font-extrabold uppercase tracking-[0.19em] text-[#2b668f] sm:text-xs">
-              <span aria-hidden="true" className="h-[2px] w-8 shrink-0 bg-[#f18a2b] sm:w-10" />
+              <span
+                aria-hidden="true"
+                className="h-[2px] w-8 shrink-0 bg-[#f18a2b] sm:w-10"
+              />
               404 / Page not found
             </div>
 
             <h1 className="mt-5 max-w-[14ch] text-balance text-[clamp(2.5rem,4.7vw,4.65rem)] font-extrabold leading-[1.04] tracking-[-0.045em] text-[#173b57] sm:mt-6">
-              We couldn’t find that <span className="text-[#d86618]">drawing.</span>
+              We couldn’t find that{" "}
+              <span className="text-[#d86618]">drawing.</span>
             </h1>
 
             <p className="mt-5 max-w-[49ch] text-[15px] leading-[1.75] text-[#5c7589] sm:mt-6 sm:text-[17px]">
-              The page may have moved, or the link may be outdated. Head back
-              to the homepage or explore our completed estimating work.
+              The page may have moved, or the link may be outdated. Head back to
+              the homepage or explore our completed estimating work.
             </p>
 
             <nav
@@ -50,7 +58,8 @@ export default function NotFound() {
             >
               <Link
                 href="/"
-                data-ui-press="button" className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#143c5a] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_25px_-18px_rgba(20,60,90,0.8)] transition-[background-color,transform,scale] duration-200 hover:bg-[#245c7c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c7c] min-[420px]:w-auto"
+                data-ui-press="button"
+                className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#143c5a] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_25px_-18px_rgba(20,60,90,0.8)] transition-[background-color,transform,scale] duration-200 hover:bg-[#245c7c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c7c] min-[420px]:w-auto"
               >
                 <ArrowLeft
                   aria-hidden="true"
@@ -61,7 +70,8 @@ export default function NotFound() {
 
               <Link
                 href="/work-samples"
-                data-ui-press="button" className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-[#b7cbd7] bg-white/80 px-6 py-3 text-sm font-bold text-[#173b57] transition-[border-color,background-color,scale] duration-200 hover:border-[#739db4] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c7c] min-[420px]:w-auto"
+                data-ui-press="button"
+                className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-[#b7cbd7] bg-white/80 px-6 py-3 text-sm font-bold text-[#173b57] transition-[border-color,background-color,scale] duration-200 hover:border-[#739db4] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#245c7c] min-[420px]:w-auto"
               >
                 View work samples
                 <ArrowUpRight

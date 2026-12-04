@@ -7,13 +7,20 @@ import "@/features/services/services-overview.css";
 
 export const metadata: Metadata = pageMetadata({
   title: "Construction Estimating Services",
-  description: "Explore US Estimating's construction cost estimating, quantity takeoff, construction scheduling, and project planning services.",
+  description:
+    "Explore US Estimating's construction cost estimating, quantity takeoff, construction scheduling, and project planning services.",
   path: "/services",
 });
 
 export default function ServicesPage() {
   return (
-    <PageShell className="route-services" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]}>
+    <PageShell
+      className="route-services"
+      breadcrumbs={[
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+      ]}
+    >
       <ServicesContent />
     </PageShell>
   );

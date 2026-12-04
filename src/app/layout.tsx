@@ -93,7 +93,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="site-body">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+          }}
         />
         <a className="skip-to-content" href="#main-content">
           Skip to content

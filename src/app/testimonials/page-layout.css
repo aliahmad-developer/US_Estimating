@@ -220,7 +220,7 @@
   }
 
   .route-testimonials *::before,
-.route-testimonials *::after {
+  .route-testimonials *::after {
     animation: none !important;
     transition: none !important;
   }
@@ -466,35 +466,51 @@
   padding-top: var(--site-breadcrumb-top) !important;
 }
 
-.route-testimonials { --site-crumb-local-gutter: max(40px, calc((100cqi - 1180px) / 2)); }
+.route-testimonials {
+  --site-crumb-local-gutter: max(40px, calc((100cqi - 1180px) / 2));
+}
 
 @media (max-width: 820px) {
-  .route-testimonials { --site-crumb-local-gutter: 24px; }
+  .route-testimonials {
+    --site-crumb-local-gutter: 24px;
+  }
 }
 
 @media (max-width: 620px) {
-  .route-testimonials { --site-crumb-local-gutter: 18px; }
+  .route-testimonials {
+    --site-crumb-local-gutter: 18px;
+  }
 }
 
 .route-testimonials .utr-hero .utr-breadcrumb {
   position: relative;
-  inset-inline-start: calc(var(--site-breadcrumb-gutter) - var(--site-crumb-local-gutter));
+  inset-inline-start: calc(
+    var(--site-breadcrumb-gutter) - var(--site-crumb-local-gutter)
+  );
   inline-size: fit-content;
   max-inline-size: calc(100% - var(--site-breadcrumb-gutter));
 }
 
 @media (min-width: 640px) and (max-width: 767px) {
-  .route-testimonials { --site-crumb-local-gutter: max(24px, calc((100cqi - 640px) / 2)); }
+  .route-testimonials {
+    --site-crumb-local-gutter: max(24px, calc((100cqi - 640px) / 2));
+  }
 }
 
 @media (min-width: 768px) and (max-width: 820px) {
-  .route-testimonials { --site-crumb-local-gutter: max(24px, calc((100cqi - 768px) / 2)); }
+  .route-testimonials {
+    --site-crumb-local-gutter: max(24px, calc((100cqi - 768px) / 2));
+  }
 }
 
 @media (min-width: 821px) and (max-width: 1023px) {
-  .route-testimonials { --site-crumb-local-gutter: max(40px, calc((100cqi - 768px) / 2)); }
+  .route-testimonials {
+    --site-crumb-local-gutter: max(40px, calc((100cqi - 768px) / 2));
+  }
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .route-testimonials { --site-crumb-local-gutter: var(--site-breadcrumb-gutter); }
+  .route-testimonials {
+    --site-crumb-local-gutter: var(--site-breadcrumb-gutter);
+  }
 }

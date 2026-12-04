@@ -25,9 +25,25 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const handling = [
-  { number: "01", label: "Received", detail: "You send an inquiry and any project documents.", Icon: FileText },
-  { number: "02", label: "Reviewed", detail: "We use the information to respond to your request.", Icon: FileCheck2 },
-  { number: "03", label: "Deleted", detail: "Uploaded files are removed from website storage within seven days.", Icon: Trash2 },
+  {
+    number: "01",
+    label: "Received",
+    detail: "You send an inquiry and any project documents.",
+    Icon: FileText,
+  },
+  {
+    number: "02",
+    label: "Reviewed",
+    detail: "We use the information to respond to your request.",
+    Icon: FileCheck2,
+  },
+  {
+    number: "03",
+    label: "Deleted",
+    detail:
+      "Uploaded files are removed from website storage within seven days.",
+    Icon: Trash2,
+  },
 ] as const;
 
 const policy = [
@@ -68,48 +84,109 @@ const policy = [
 
 export default function PrivacyPage() {
   return (
-    <PageShell className="route-privacy" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Privacy Policy", path: "/privacy" }]}>
+    <PageShell
+      className="route-privacy"
+      breadcrumbs={[
+        { name: "Home", path: "/" },
+        { name: "Privacy Policy", path: "/privacy" },
+      ]}
+    >
       <main className="privacy-page" id="top">
         <header className="privacy-hero" aria-labelledby="privacy-title">
           <div className="privacy-wrap">
-            <nav className="design-breadcrumb privacy-breadcrumb" aria-label="Breadcrumb">
-              <Link href="/" prefetch={false}>Home</Link>
+            <nav
+              className="design-breadcrumb privacy-breadcrumb"
+              aria-label="Breadcrumb"
+            >
+              <Link href="/" prefetch={false}>
+                Home
+              </Link>
               <span aria-hidden="true">/</span>
               <span aria-current="page">Privacy Policy</span>
             </nav>
             <div className="privacy-hero-layout">
               <div className="privacy-hero-copy">
-                <p className="privacy-kicker"><ShieldCheck size={15} aria-hidden="true"/> PRIVACY POLICY · HANDLING YOUR INFORMATION</p>
-                <h1 id="privacy-title">Built on plans.<br /><span>Grounded in trust.</span></h1>
-                <p className="privacy-intro">Your drawings and project details deserve the same precision and care as the estimates we prepare. Here is how we handle what you share with us.</p>
-                <p className="privacy-date">Effective <time dateTime="2026-11-30">November 30, 2026</time> <span aria-hidden="true">·</span> US Estimating</p>
+                <p className="privacy-kicker">
+                  <ShieldCheck size={15} aria-hidden="true" /> PRIVACY POLICY ·
+                  HANDLING YOUR INFORMATION
+                </p>
+                <h1 id="privacy-title">
+                  Built on plans.
+                  <br />
+                  <span>Grounded in trust.</span>
+                </h1>
+                <p className="privacy-intro">
+                  Your drawings and project details deserve the same precision
+                  and care as the estimates we prepare. Here is how we handle
+                  what you share with us.
+                </p>
+                <p className="privacy-date">
+                  Effective <time dateTime="2026-11-30">November 30, 2026</time>{" "}
+                  <span aria-hidden="true">·</span> US Estimating
+                </p>
               </div>
               <div className="privacy-drawing" aria-hidden="true">
                 <svg viewBox="0 0 360 240" fill="none" role="presentation">
-                  <path className="privacy-drawing-grid" d="M20 0V240M60 0V240M100 0V240M140 0V240M180 0V240M220 0V240M260 0V240M300 0V240M340 0V240M0 20H360M0 60H360M0 100H360M0 140H360M0 180H360M0 220H360"/>
-                  <path className="privacy-drawing-foundation" d="M70 42H265V197H70V42ZM92 64H242V174H92V64ZM167 64V174M92 119H242"/>
-                  <path className="privacy-drawing-detail" d="M49 42H40V197H49M70 215V224H265V215M281 64H304M281 174H304M101 22H234"/>
-                  <circle className="privacy-drawing-point" cx="167" cy="119" r="37" />
-                  <circle className="privacy-drawing-point privacy-drawing-point-inner" cx="167" cy="119" r="28" />
-                  <path className="privacy-drawing-check" d="M153 119L164 130L183 108" />
-                  <path className="privacy-drawing-measure" d="M76 34H260M76 31V37M260 31V37"/>
+                  <path
+                    className="privacy-drawing-grid"
+                    d="M20 0V240M60 0V240M100 0V240M140 0V240M180 0V240M220 0V240M260 0V240M300 0V240M340 0V240M0 20H360M0 60H360M0 100H360M0 140H360M0 180H360M0 220H360"
+                  />
+                  <path
+                    className="privacy-drawing-foundation"
+                    d="M70 42H265V197H70V42ZM92 64H242V174H92V64ZM167 64V174M92 119H242"
+                  />
+                  <path
+                    className="privacy-drawing-detail"
+                    d="M49 42H40V197H49M70 215V224H265V215M281 64H304M281 174H304M101 22H234"
+                  />
+                  <circle
+                    className="privacy-drawing-point"
+                    cx="167"
+                    cy="119"
+                    r="37"
+                  />
+                  <circle
+                    className="privacy-drawing-point privacy-drawing-point-inner"
+                    cx="167"
+                    cy="119"
+                    r="28"
+                  />
+                  <path
+                    className="privacy-drawing-check"
+                    d="M153 119L164 130L183 108"
+                  />
+                  <path
+                    className="privacy-drawing-measure"
+                    d="M76 34H260M76 31V37M260 31V37"
+                  />
                 </svg>
-                <div className="privacy-drawing-caption"><LockKeyhole size={15} aria-hidden="true"/> Project information, handled with care</div>
+                <div className="privacy-drawing-caption">
+                  <LockKeyhole size={15} aria-hidden="true" /> Project
+                  information, handled with care
+                </div>
               </div>
             </div>
           </div>
         </header>
 
         <div className="privacy-wrap privacy-content">
-          <section className="privacy-handling" aria-labelledby="privacy-handling-title">
+          <section
+            className="privacy-handling"
+            aria-labelledby="privacy-handling-title"
+          >
             <div className="privacy-heading-line">
               <span className="privacy-kicker">OUR PROCESS</span>
-              <h2 id="privacy-handling-title">A limited purpose. A clear lifecycle.</h2>
+              <h2 id="privacy-handling-title">
+                A limited purpose. A clear lifecycle.
+              </h2>
             </div>
             <ol className="privacy-process">
               {handling.map(({ number, label, detail, Icon }) => (
                 <li key={number}>
-                  <div className="privacy-process-marker"><span>{number}</span><Icon size={20} aria-hidden="true" strokeWidth={1.7}/></div>
+                  <div className="privacy-process-marker">
+                    <span>{number}</span>
+                    <Icon size={20} aria-hidden="true" strokeWidth={1.7} />
+                  </div>
                   <h3>{label}</h3>
                   <p>{detail}</p>
                 </li>
@@ -119,21 +196,38 @@ export default function PrivacyPage() {
 
           <div className="privacy-policy" aria-label="Privacy details">
             {policy.map(({ number, title: heading, paragraphs }) => (
-              <section className="privacy-policy-row" aria-labelledby={`privacy-policy-${number}`} key={number}>
-                <div className="privacy-policy-index" aria-hidden="true">{number}<span /></div>
+              <section
+                className="privacy-policy-row"
+                aria-labelledby={`privacy-policy-${number}`}
+                key={number}
+              >
+                <div className="privacy-policy-index" aria-hidden="true">
+                  {number}
+                  <span />
+                </div>
                 <h2 id={`privacy-policy-${number}`}>{heading}</h2>
                 <div className="privacy-policy-copy">
-                  {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                  {paragraphs.map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
                 </div>
               </section>
             ))}
           </div>
 
-          <aside className="privacy-brand-note" aria-label="Software brand acknowledgements">
+          <aside
+            className="privacy-brand-note"
+            aria-label="Software brand acknowledgements"
+          >
             <CheckCheck size={20} aria-hidden="true" strokeWidth={1.7} />
             <div>
               <h2>Software names and trademarks</h2>
-              <p>Bluebeam, PlanSwift, RSMeans (Gordian), AutoCAD (Autodesk), and Microsoft Project names, logos, and icons belong to their respective owners. Their appearance identifies tools we use, not sponsorship, endorsement, or affiliation.</p>
+              <p>
+                Bluebeam, PlanSwift, RSMeans (Gordian), AutoCAD (Autodesk), and
+                Microsoft Project names, logos, and icons belong to their
+                respective owners. Their appearance identifies tools we use, not
+                sponsorship, endorsement, or affiliation.
+              </p>
             </div>
           </aside>
 
@@ -144,9 +238,9 @@ export default function PrivacyPage() {
               <p>Get in touch about a submission or your information.</p>
             </div>
             <a href="mailto:mf@usestimating.com?subject=Privacy%20request">
-              <Mail size={18} aria-hidden="true"/>
+              <Mail size={18} aria-hidden="true" />
               mf@usestimating.com
-              <ArrowUpRight size={18} aria-hidden="true"/>
+              <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </footer>
         </div>

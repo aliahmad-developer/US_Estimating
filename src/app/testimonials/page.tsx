@@ -14,7 +14,13 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TestimonialsPage() {
   return (
-    <PageShell className="route-testimonials" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Client Reviews", path: "/testimonials" }]}>
+    <PageShell
+      className="route-testimonials"
+      breadcrumbs={[
+        { name: "Home", path: "/" },
+        { name: "Client Reviews", path: "/testimonials" },
+      ]}
+    >
       <TestimonialsContent />
     </PageShell>
   );
