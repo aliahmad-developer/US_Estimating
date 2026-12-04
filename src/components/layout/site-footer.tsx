@@ -39,7 +39,7 @@ export default function SiteFooter() {
           <div className="footer-brand-block min-w-0 sm:col-span-2 lg:col-span-1">
             <Link href="/" prefetch={false} className={`inline-flex min-h-11 items-center gap-2.5 text-[#173b57] ${interactionClass}`}>
               <Image src="/brand/logo.svg" alt="US Estimating home" width={332} height={109}
-                unoptimized className="h-[34.14px] w-[110px] max-w-full object-fill sm:h-[36.77px] sm:w-[120px]" />
+                unoptimized loading="eager" className="h-[34.14px] w-[110px] max-w-full object-fill sm:h-[36.77px] sm:w-[120px]" />
             </Link>
             <p className="mt-2 max-w-sm text-[13px] leading-[1.6] text-[#405d72] lg:max-w-[280px]">
               Construction cost estimates, takeoffs, scheduling and planning support.
