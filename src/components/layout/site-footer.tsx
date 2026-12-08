@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import packageInfo from "../../../package.json";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
 const links = [
@@ -136,7 +137,7 @@ export default function SiteFooter() {
 
       <div className="border-t border-[#c8d7e2] bg-[#dce6ee]">
         <div className="shell-container footer-legal flex flex-wrap items-center justify-between gap-x-5 gap-y-0.5 py-2 text-[12px] leading-5">
-          <p className="py-1">© {new Date().getFullYear()} US Estimating</p>
+          <p className="py-1">© {new Date().getFullYear()} US Estimating<span className="ml-2 whitespace-nowrap">{`v${packageInfo.version}`}</span></p>
           <div className="flex flex-wrap items-center gap-x-4">
             <Link
               href="/privacy"

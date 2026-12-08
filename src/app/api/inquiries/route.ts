@@ -366,16 +366,22 @@ export async function POST(request: Request) {
       kind,
       hostname,
     );
-    if (verification === "invalid")
+    if (verification !== "verified") {
+      console.error("Inquiry security verification rejected", {
+        diagnosticId,
+        reason: verification,
+        kind,
+      });
+      if (verification === "missing_configuration" || verification === "provider_error" || verification === "connectivity_error")
+        return fail(503, "Security check is temporarily unavailable. Please try again.", {}, diagnosticId);
       return fail(
         400,
-        "Security verification did not pass. Your details are still here; please submit again.",
+        verification === "expired_or_duplicate"
+          ? "Your security check expired. Please verify again."
+          : "Please complete the security check to continue.",
+        {}, diagnosticId,
       );
-    if (verification === "unavailable")
-      return fail(
-        503,
-        "Security verification is temporarily unavailable. Please try again.",
-      );
+    }
     const lookup = () =>
       db
         .from(table)

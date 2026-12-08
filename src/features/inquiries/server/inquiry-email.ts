@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { adminDb } from "@/lib/supabase";
+import { adminDb, downloadQuoteDocument } from "@/lib/supabase";
 import { prepareEmail, sendPreparedEmail, validateJob, validateAttachments, loadEmailAttachments, type DispatchConfig } from "./inquiry-email-delivery";
 
 // Small bounded runs: each claim has its own fencing ID and a 120-second lease.
@@ -20,7 +20,7 @@ export async function dispatchInquiryEmails(config: DispatchConfig) {
     counts.claimed++;
     const isContact = !!job.contact_inquiry_id;
     const table = isContact ? "contact_inquiries" : "quote_requests";
-    const fields = isContact ? (job.message_kind === "customer_acknowledgement" ? "id,reference,email" : "id,reference,email,full_name,phone,topic,message") : "id,reference,email,full_name,phone,project_name,scope,trades,document_link,notes,attachments,documents_deleted_at";
+    const fields = isContact ? (job.message_kind === "customer_acknowledgement" ? "id,reference,email,created_at" : "id,reference,email,created_at,full_name,phone,topic,message") : "id,reference,email,created_at,full_name,phone,project_name,scope,trades,document_link,notes,attachments,documents_deleted_at";
     const result = await db.from(table).select(fields).eq("id", job.contact_inquiry_id ?? job.quote_request_id!).abortSignal(dbSignal()).maybeSingle();
     if (result.error) throw new Error("inquiry_read_failed");
     const row = (result.data ?? {}) as unknown as Record<string, unknown>;
@@ -34,11 +34,7 @@ export async function dispatchInquiryEmails(config: DispatchConfig) {
     catch { await failPreparation(); continue; }
     // Only read from the private bucket and only the exact inquiry's validated paths.
     // A temporary storage failure leaves the claim to expire; no provider call occurred.
-    const attachments = await loadEmailAttachments(metadata, async (path, signal) => {
-      const { data, error } = await db.storage.from("quote-documents").download(path, {}, { signal, cache: "no-store" });
-      if (error || !data) throw new Error("attachment_download_failed");
-      return data;
-    });
+    const attachments = await loadEmailAttachments(metadata, downloadQuoteDocument);
     let priorDigest: string | undefined;
     if (job.attempt_count > 0) {
       const prior = await db.from("inquiry_email_jobs").select("payload_sha256").eq("id", job.id).abortSignal(dbSignal()).maybeSingle();

@@ -12,7 +12,7 @@ async function main() {
   if (process.argv.length > 2 && !send) throw new Error('unknown_flag');
   fs.mkdirSync(path.join(temp, 'node_modules/server-only'), { recursive: true });
   fs.writeFileSync(path.join(temp, 'node_modules/server-only/index.js'), 'module.exports = {};');
-  for (const name of ['inquiry-reference.ts', 'inquiry-email-templates.ts', 'inquiry-email-templates-v4.ts', 'inquiry-email-delivery.ts']) {
+  for (const name of ['inquiry-reference.ts', 'email-templates/legacy/inquiry-email-templates.ts', 'email-templates/legacy/inquiry-email-templates-v4.ts', 'inquiry-email-delivery.ts']) {
     const source = fs.readFileSync(path.join(root, 'src/features/inquiries/server', name), 'utf8');
     const out = ts.transpileModule(source, { fileName: name, compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS }, reportDiagnostics: true });
     if (out.diagnostics?.some(d => d.category === ts.DiagnosticCategory.Error)) throw new Error('transpile_failed');

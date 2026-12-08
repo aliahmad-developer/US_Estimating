@@ -1,0 +1,53 @@
+.inquiry-submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; min-width: 0; container-type: inline-size; }
+.inquiry-security-check { flex: 0 0 auto; width: 300px; max-width: 100%; min-width: 0; min-height: 65px; }
+.inquiry-security-check > div { width: 100%; }
+.inquiry-security-check .inquiry-security-status { color: #475569; font-size: .8125rem; line-height: 1.4; margin: .25rem 0 0; }
+.inquiry-security-status:empty { display: none; }
+.inquiry-submit-row .button { flex: 0 0 auto; }
+@container (max-width: 299px) { .inquiry-security-check { min-height: 120px; } }
+@media (max-width: 420px) { .inquiry-submit-row .button { max-width: 100%; } }
+.inquiry-text-action { display: inline-flex; align-items: center; gap: .35rem; color: #174864; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.inquiry-text-action:focus-visible { outline: 2px solid #c57a36; outline-offset: 3px; }
+.inquiry-field-error { margin: .35rem 0 0; color: #91420f; font-size: .82rem; }
+
+/* One feedback slot replaces the old helper text and stacked error panel. */
+:is(#contact-form, #quote-form) .form-footer { container-type: inline-size; }
+:is(#contact-form, #quote-form) .inquiry-submit-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: .375rem;
+  min-block-size: 1.4em;
+  margin-block-start: .625rem;
+  color: #475569;
+  font-size: .8125rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+:is(#contact-form, #quote-form) .inquiry-submit-feedback[data-tone="error"] { color: #91420f; }
+:is(#contact-form, #quote-form) .inquiry-submit-feedback[data-tone="cooldown"] { color: #744319; font-variant-numeric: tabular-nums; }
+.inquiry-submit-feedback > svg { flex: none; margin-top: .1em; }
+:is(#contact-form, #quote-form) .inquiry-submit-row .inquiry-submit-button {
+  min-inline-size: 187px;
+  min-block-size: 48px;
+  justify-content: center;
+}
+:is(#contact-form, #quote-form) .inquiry-submit-row .inquiry-submit-button:disabled {
+  background: #e7edf1;
+  border-color: #cbd5df;
+  color: #506170;
+  opacity: 1;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  cursor: not-allowed;
+}
+:is(#contact-form, #quote-form) .inquiry-submit-row .inquiry-submit-button[aria-busy="true"] { cursor: progress; }
+@media (max-width: 420px) {
+  :is(#contact-form, #quote-form) .inquiry-submit-row .inquiry-submit-button { min-inline-size: 0; }
+}
+@container (max-width: 520px) {
+  :is(#contact-form, #quote-form) .inquiry-submit-feedback { min-block-size: 2.8em; }
+}
+@container (max-width: 300px) {
+  :is(#contact-form, #quote-form) .inquiry-submit-feedback { min-block-size: 4.2em; }
+}

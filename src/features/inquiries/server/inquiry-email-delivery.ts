@@ -5,39 +5,43 @@ import {
   renderCustomerAcknowledgement,
   renderInternalNotification,
   type EmailInquiry,
-} from "./inquiry-email-templates";
+} from "./email-templates/legacy/inquiry-email-templates";
 
 import {
   renderCustomerAcknowledgementV4,
   renderInternalNotificationV4,
-} from "./inquiry-email-templates-v4";
+} from "./email-templates/legacy/inquiry-email-templates-v4";
 import {
   renderCustomerAcknowledgementV5,
   renderInternalNotificationV5,
-} from "./inquiry-email-templates-v5";
+} from "./email-templates/legacy/inquiry-email-templates-v5";
 import {
   renderCustomerAcknowledgementV6,
   renderInternalNotificationV6,
   inlineBrandLogoV6,
-} from "./inquiry-email-templates-v6";
+} from "./email-templates/legacy/inquiry-email-templates-v6";
 import {
   renderCustomerAcknowledgementV7,
   renderInternalNotificationV7,
-} from "./inquiry-email-templates-v7";
+} from "./email-templates/legacy/inquiry-email-templates-v7";
 
 import {
   renderCustomerAcknowledgementV8,
   renderInternalNotificationV8,
   inlineBrandLogoV8,
-} from "./inquiry-email-templates-v8";
+} from "./email-templates/legacy/inquiry-email-templates-v8";
 import {
   renderCustomerAcknowledgementV9,
   renderInternalNotificationV9,
-} from "./inquiry-email-templates-v9";
+} from "./email-templates/legacy/inquiry-email-templates-v9";
 import {
   renderCustomerAcknowledgementV10,
   renderInternalNotificationV10,
-} from "./inquiry-email-templates-v10";
+} from "./email-templates/legacy/inquiry-email-templates-v10";
+import {
+  renderCustomerAcknowledgementV11,
+  renderInternalNotificationV11,
+} from "./email-templates/current";
 
 export const sha256 = (value: string) =>
   createHash("sha256").update(value, "utf8").digest("hex");
@@ -103,12 +107,12 @@ export function authorizeWorker(
     const expected = createHmac("sha256", secret)
       .update(`usestimating:inquiry-email-dispatch:v1:${signed[1]}`, "utf8")
       .digest();
-    return timingSafeEqual(Buffer.from(signed[2], "hex"), expected);
+    return timingSafeEqual(new Uint8Array(Buffer.from(signed[2], "hex")), new Uint8Array(expected));
   }
   // Preserve existing manual worker invocation; never queue this bearer in pg_net.
   const expected = Buffer.from(`Bearer ${secret}`),
     actual = Buffer.from(header);
-  return actual.length === expected.length && timingSafeEqual(actual, expected);
+  return actual.length === expected.length && timingSafeEqual(new Uint8Array(actual), new Uint8Array(expected));
 }
 export type EmailJob = {
   id: string;
@@ -296,7 +300,7 @@ export function prepareEmail(
     ((!metadata.length && !planLink) || row.documents_deleted_at)
   )
     throw new Error("quote_documents_unavailable");
-  let current, legacy, branded, embedded, compact, optimized, resized, widened;
+  let current, legacy, branded, embedded, compact, optimized, resized, widened, latest;
   if (!internal) {
     current = renderCustomerAcknowledgementV4(
       kind,
@@ -332,6 +336,9 @@ export function prepareEmail(
         attachments.length,
         planLink,
       );
+    latest = () => renderCustomerAcknowledgementV11(
+      kind, row.reference as string, attachments.length, planLink, row.created_at,
+    );
     embedded = () =>
       renderCustomerAcknowledgementV6(
         kind,
@@ -413,6 +420,9 @@ export function prepareEmail(
         row.reference as string,
         attachments.length,
       );
+    latest = () => renderInternalNotificationV11(
+      inquiry, row.reference as string, attachments.length, row.created_at,
+    );
     embedded = () =>
       renderInternalNotificationV6(
         inquiry,
@@ -453,11 +463,13 @@ export function prepareEmail(
     return { body, digest: sha256(body) };
   };
   // New sends use the branded renderer; retries reproduce their original payload.
-  const preferred = serialize(widened(), inlineBrandLogoV8);
+  const preferred = serialize(latest(), inlineBrandLogoV8);
   if (job.attempt_count > 0) {
     if (!priorDigest || !/^[0-9a-f]{64}$/.test(priorDigest))
       throw new Error("missing_retry_digest");
     if (preferred.digest === priorDigest) return preferred;
+    const previousWidened = serialize(widened(), inlineBrandLogoV8);
+    if (previousWidened.digest === priorDigest) return previousWidened;
     const previousResized = serialize(resized(), inlineBrandLogoV8);
     if (previousResized.digest === priorDigest) return previousResized;
     const previousOptimized = serialize(optimized(), inlineBrandLogoV8);

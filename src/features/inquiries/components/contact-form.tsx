@@ -1,29 +1,29 @@
 "use client";
+import "./inquiry-feedback.css";
 import { useRef } from "react";
 import { LoaderCircle, Send } from "lucide-react";
 import interaction from "@/styles/base/interaction.module.css";
 import { useInquiry } from "@/features/inquiries/hooks/use-inquiry";
+import { useInquiryDraft } from "@/features/inquiries/hooks/use-inquiry-draft";
+import { useInquiryValidation } from "@/features/inquiries/hooks/use-inquiry-validation";
 import InquirySuccessDialog from "./inquiry-success-dialog";
-import InquiryErrorDialog from "./inquiry-error-dialog";
+import InquiryInlineFeedback from "./inquiry-inline-feedback";
 import InquiryTurnstile from "./inquiry-turnstile";
 export default function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
-  const { pending, result, submit, setResult, turnstile } = useInquiry();
+  const { pending, verificationReady, setVerificationReady, remainingCooldown, result, submit, setResult, turnstile } = useInquiry();
+  const { confirmedSuccess } = useInquiryDraft("contact", form);
+  const { onInvalidCapture, onInputCapture, errorFor, clearErrors } = useInquiryValidation();
   function dismissFeedback() {
     setResult({ status: "idle", message: "" });
   }
 
-  function retrySubmission() {
-    dismissFeedback();
-    // Let the modal release focus before running native form validation.
-    requestAnimationFrame(() => form.current?.requestSubmit());
-  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const currentForm = form.current;
     if (!currentForm || pending || !currentForm.reportValidity()) return;
-    await submit(currentForm);
+    if (await submit(currentForm)) { confirmedSuccess(); clearErrors(); }
   }
   return (
     <>
@@ -32,6 +32,8 @@ export default function ContactForm() {
         data-form-type="contact"
         ref={form}
         onSubmit={handleSubmit}
+        onInvalidCapture={onInvalidCapture}
+        onInputCapture={onInputCapture}
       >
         <input type="hidden" name="kind" value="contact" />
         <div className="hidden" aria-hidden="true">
@@ -56,6 +58,7 @@ export default function ContactForm() {
               placeholder="Your full name"
               required
             />
+            {errorFor("fullName")}
           </div>
           <div className="field">
             <label htmlFor="contact-email">
@@ -70,6 +73,7 @@ export default function ContactForm() {
               placeholder="you@company.com"
               required
             />
+            {errorFor("email")}
           </div>
           <div className="field">
             <label htmlFor="contact-phone">
@@ -112,6 +116,7 @@ export default function ContactForm() {
               placeholder="Tell us how we can help..."
               required
             />
+            {errorFor("message")}
             <span className="field-hint">
               Please do not include confidential drawings in this message.
             </span>
@@ -122,28 +127,33 @@ export default function ContactForm() {
             type="checkbox"
             name="consent"
             value="yes"
+            autoComplete="off"
             required
             className="mt-1 accent-orange-500"
           />{" "}
           I agree to US Estimating processing these details to respond to my
           enquiry.{" "}
         </label>
-        <InquiryTurnstile action="contact" ref={turnstile} />
+        {errorFor("consent")}
         <div className="form-footer">
-          <button
-            className={`button button-primary ${interaction.action}`}
-            type="submit"
-            disabled={pending}
-            aria-busy={pending}
-          >
-            <span>{pending ? "Sending…" : "Send message"}</span>
-            {pending ? (
-              <LoaderCircle className={interaction.spinner} size={19} strokeWidth={1.8} aria-hidden="true" />
-            ) : (
-              <Send className={interaction.actionIcon} size={19} strokeWidth={1.8} aria-hidden="true" />
-            )}
-          </button>
-          <p>Your message is sent only after the server confirms submission.</p>
+          <div className="inquiry-submit-row">
+            <InquiryTurnstile action="contact" ref={turnstile} onReadyChange={setVerificationReady} />
+            <button
+              className={`button button-primary inquiry-submit-button ${interaction.action}`}
+              type="submit"
+              disabled={pending || !verificationReady || remainingCooldown > 0}
+              aria-busy={pending}
+              aria-describedby="contact-submission-feedback"
+            >
+              <span>{pending ? "Sending…" : "Send message"}</span>
+              {pending ? (
+                <LoaderCircle className={interaction.spinner} size={19} strokeWidth={1.8} aria-hidden="true" />
+              ) : (
+                <Send className={interaction.actionIcon} size={19} strokeWidth={1.8} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+          <InquiryInlineFeedback kind="contact" result={result} pending={pending} remaining={remainingCooldown} />
         </div>
       </form>
       {result.status === "success" && (
@@ -152,13 +162,6 @@ export default function ContactForm() {
           kind="contact"
           result={result}
           onDismiss={dismissFeedback}
-        />
-      )}
-      {result.status === "failure" && (
-        <InquiryErrorDialog
-          result={result}
-          onDismiss={dismissFeedback}
-          onRetry={retrySubmission}
         />
       )}
     </>

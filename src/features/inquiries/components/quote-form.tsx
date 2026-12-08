@@ -1,29 +1,38 @@
 "use client";
-import { useRef, useState } from "react";
+import "./inquiry-feedback.css";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { FileUp, Link2, LoaderCircle, Send } from "lucide-react";
 import interaction from "@/styles/base/interaction.module.css";
 import { useInquiry } from "@/features/inquiries/hooks/use-inquiry";
+import { useInquiryDraft } from "@/features/inquiries/hooks/use-inquiry-draft";
+import { useInquiryValidation } from "@/features/inquiries/hooks/use-inquiry-validation";
 import InquirySuccessDialog from "./inquiry-success-dialog";
-import InquiryErrorDialog from "./inquiry-error-dialog";
+import InquiryInlineFeedback from "./inquiry-inline-feedback";
 import InquiryTurnstile from "./inquiry-turnstile";
 const MAX_BYTES = 4 * 1024 * 1024;
 export default function QuoteForm() {
   const form = useRef<HTMLFormElement>(null);
   const [scope, setScope] = useState("");
+  const [restoredTrades, setRestoredTrades] = useState("");
   const [fileNames, setFileNames] = useState<string[]>([]);
   const [fileError, setFileError] = useState("");
-  const { pending, result, submit, setResult, turnstile } = useInquiry();
+  const { pending, verificationReady, setVerificationReady, remainingCooldown, result, submit, setResult, turnstile } = useInquiry();
+  const { restored, confirmedSuccess } = useInquiryDraft("quote", form, (values) => {
+    if (values.scope === "Entire project / General contractor" || values.scope === "Selected trades") setScope(values.scope);
+    setRestoredTrades(values.trades ?? "");
+  });
+  const { onInvalidCapture, onInputCapture, errorFor, clearErrors } = useInquiryValidation();
+  useEffect(() => {
+    if (scope !== "Selected trades" || !restored) return;
+    const control = form.current?.elements.namedItem("trades");
+    if (control instanceof HTMLInputElement && !control.value) control.value = restoredTrades;
+  }, [scope, restored, restoredTrades]);
 
   function dismissFeedback() {
     setResult({ status: "idle", message: "" });
   }
 
-  function retrySubmission() {
-    dismissFeedback();
-    // Let the modal release focus before running native form validation.
-    requestAnimationFrame(() => form.current?.requestSubmit());
-  }
 
   const validateDocuments = () => {
     if (!form.current) return false;
@@ -71,6 +80,8 @@ export default function QuoteForm() {
 
     // The shared hook resets native fields only after server-confirmed success.
     if (await submit(currentForm)) {
+      confirmedSuccess();
+      clearErrors();
       setScope("");
       setFileNames([]);
       setFileError("");
@@ -84,6 +95,8 @@ export default function QuoteForm() {
         data-form-type="quote"
         ref={form}
         onSubmit={handleSubmit}
+        onInvalidCapture={onInvalidCapture}
+        onInputCapture={onInputCapture}
       >
         <input type="hidden" name="kind" value="quote" />
         <div className="hidden" aria-hidden>
@@ -112,6 +125,7 @@ export default function QuoteForm() {
                 placeholder="Your name"
                 required
               />
+              {errorFor("fullName")}
             </div>
             <div className="field">
               <label htmlFor="q-email">
@@ -127,6 +141,7 @@ export default function QuoteForm() {
                 aria-describedby="q-email-hint"
                 required
               />
+              {errorFor("email")}
               <span id="q-email-hint" className="field-hint">
                 Check your address; your confirmation may include project documents.
               </span>
@@ -163,6 +178,7 @@ export default function QuoteForm() {
                 placeholder="e.g. Commercial office renovation"
                 required
               />
+              {errorFor("projectName")}
             </div>
             <div className="field">
               <label htmlFor="q-scope">
@@ -259,6 +275,7 @@ export default function QuoteForm() {
                 placeholder="https://drive.google.com/..."
                 onChange={() => setFileError("")}
               />
+              {errorFor("planLink")}
               <span className="field-hint">
                 Google Drive, Dropbox or another accessible HTTPS link
               </span>
@@ -289,6 +306,7 @@ export default function QuoteForm() {
             type="checkbox"
             name="consent"
             value="yes"
+            autoComplete="off"
             aria-describedby="q-consent-policy"
             required
           />
@@ -308,25 +326,26 @@ export default function QuoteForm() {
             </Link>
           </div>
         </div>
-        <InquiryTurnstile action="quote" ref={turnstile} />
+        {errorFor("consent")}
         <div className="form-footer">
-          <button
-            type="submit"
-            className={`button button-primary quote-submit-button ${interaction.action}`}
-            disabled={pending}
-            aria-busy={pending}
-          >
-            <span>{pending ? "Submitting…" : "Submit request"}</span>
-            {pending ? (
-              <LoaderCircle className={interaction.spinner} size={19} strokeWidth={1.8} aria-hidden="true" />
-            ) : (
-              <Send className={interaction.actionIcon} size={19} strokeWidth={1.8} aria-hidden="true" />
-            )}
-          </button>
-          <p>
-            We will review your details and prepare a proposal for your
-            approval.
-          </p>
+          <div className="inquiry-submit-row">
+            <InquiryTurnstile action="quote" ref={turnstile} onReadyChange={setVerificationReady} />
+            <button
+              type="submit"
+              className={`button button-primary inquiry-submit-button quote-submit-button ${interaction.action}`}
+              disabled={pending || !verificationReady || remainingCooldown > 0}
+              aria-busy={pending}
+              aria-describedby="quote-submission-feedback"
+            >
+              <span>{pending ? "Submitting…" : "Submit request"}</span>
+              {pending ? (
+                <LoaderCircle className={interaction.spinner} size={19} strokeWidth={1.8} aria-hidden="true" />
+              ) : (
+                <Send className={interaction.actionIcon} size={19} strokeWidth={1.8} aria-hidden="true" />
+              )}
+            </button>
+          </div>
+          <InquiryInlineFeedback kind="quote" result={result} pending={pending} remaining={remainingCooldown} />
         </div>
       </form>
       {result.status === "success" && (
@@ -335,13 +354,6 @@ export default function QuoteForm() {
           kind="quote"
           result={result}
           onDismiss={dismissFeedback}
-        />
-      )}
-      {result.status === "failure" && (
-        <InquiryErrorDialog
-          result={result}
-          onDismiss={dismissFeedback}
-          onRetry={retrySubmission}
         />
       )}
     </>
